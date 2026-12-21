@@ -43,6 +43,7 @@ let deckCardIndex = 0;
 let hostCardRevealed = false;
 let hostCardTurnKey = "";
 let showClaimQr = false;
+let lobbySettingsDraft = null;
 
 // Relative clock state (immune to client/server clock skew)
 let clockAnchorMs = 0;
@@ -230,7 +231,7 @@ function claimUrlFor(code, playerId) {
 }
 
 function qrBlock(url, label = "Código QR") {
-  const svg = window.TrintinhaQR?.toSvg ? window.TrintinhaQR.toSvg(url, { size: 156, margin: 2 }) : null;
+  const svg = window.TrintinhaQR?.toSvg ? window.TrintinhaQR.toSvg(url, { size: 156, margin: 4 }) : null;
   if (!svg) {
     return `<div class="qr-fallback"><p class="helper">${esc(label)}: link longo demais para QR. Usa o botão de copiar.</p><code class="mono">${esc(url)}</code></div>`;
   }
@@ -438,6 +439,11 @@ function unassignedPlayers(room) {
 
 function hostLobby(room) {
   const teams = getTeams(room);
+  const draft = lobbySettingsDraft?.code === room.code ? lobbySettingsDraft : null;
+  const leoesNameDraft = draft?.leoes ?? teams.leoes.name;
+  const panterasNameDraft = draft?.panteras ?? teams.panteras.name;
+  const deckIdDraft = draft?.deckId ?? room.deckId;
+  const practiceDraft = draft?.practiceMode ?? room.practiceMode;
   const minPerTeam = room.practiceMode ? 1 : 2;
   const unassigned = unassignedPlayers(room);
   const leoes = teamMembers(room, "leoes");
@@ -534,10 +540,10 @@ function hostLobby(room) {
       <div class="team-columns">${renderTeamCard("leoes")}${renderTeamCard("panteras")}</div>
       <section class="panel settings-panel">
         <div class="settings-grid">
-          <div class="field"><label for="team-leoes-name">Nome da Equipa 1</label><input id="team-leoes-name" class="input input-sm" maxlength="24" value="${esc(teams.leoes.name)}"></div>
-          <div class="field"><label for="team-panteras-name">Nome da Equipa 2</label><input id="team-panteras-name" class="input input-sm" maxlength="24" value="${esc(teams.panteras.name)}"></div>
-          <div class="field"><label for="lobby-deck-select">Baralho</label><select id="lobby-deck-select" class="input input-sm"><option value="mz" ${room.deckId === "mz" ? "selected" : ""}>PT-MZ (60 cartas)</option><option value="intl" ${room.deckId === "intl" ? "selected" : ""}>Internacional (500)</option></select></div>
-          <label class="inline-toggle" style="align-self:end;min-height:44px" for="lobby-practice"><input id="lobby-practice" type="checkbox" ${room.practiceMode ? "checked" : ""}><span>Modo treino (1/equipa)</span></label>
+          <div class="field"><label for="team-leoes-name">Nome da Equipa 1</label><input id="team-leoes-name" class="input input-sm" maxlength="24" value="${esc(leoesNameDraft)}"></div>
+          <div class="field"><label for="team-panteras-name">Nome da Equipa 2</label><input id="team-panteras-name" class="input input-sm" maxlength="24" value="${esc(panterasNameDraft)}"></div>
+          <div class="field"><label for="lobby-deck-select">Baralho</label><select id="lobby-deck-select" class="input input-sm"><option value="mz" ${deckIdDraft === "mz" ? "selected" : ""}>PT-MZ (60 cartas)</option><option value="intl" ${deckIdDraft === "intl" ? "selected" : ""}>Internacional (500)</option></select></div>
+          <label class="inline-toggle" style="align-self:end;min-height:44px" for="lobby-practice"><input id="lobby-practice" type="checkbox" ${practiceDraft ? "checked" : ""}><span>Modo treino (1/equipa)</span></label>
         </div>
         <button class="button button-secondary button-small" data-action="save-settings" style="margin-top:12px">Guardar definições</button>
       </section>
@@ -834,8 +840,27 @@ function renderRoomState(room, role) {
     if (room.status !== "playing") hostCardRevealed = false;
     hostCardTurnKey = turnKey;
   }
+  if (room.status !== "lobby" && lobbySettingsDraft?.code === room.code) {
+    lobbySettingsDraft = null;
+  }
+  const activeEl = document.activeElement;
+  const focusId = activeEl && app.contains(activeEl) && ["team-leoes-name", "team-panteras-name", "lobby-deck-select", "lobby-practice"].includes(activeEl.id)
+    ? activeEl.id
+    : null;
+  const selStart = focusId && typeof activeEl.selectionStart === "number" ? activeEl.selectionStart : null;
+  const selEnd = focusId && typeof activeEl.selectionEnd === "number" ? activeEl.selectionEnd : null;
+
   syncClockAnchor(room);
   app.innerHTML = role === "host" ? hostView(room) : playerView(room);
+  if (focusId) {
+    const restored = document.getElementById(focusId);
+    if (restored) {
+      restored.focus();
+      if (selStart !== null && selEnd !== null && typeof restored.setSelectionRange === "function") {
+        restored.setSelectionRange(selStart, selEnd);
+      }
+    }
+  }
   updateClock();
 }
 
@@ -979,8 +1004,35 @@ app.addEventListener("submit", async (event) => {
   }
 });
 
+function captureLobbySettingsDraft() {
+  if (!currentCode || !currentRoom || currentRoom.status !== "lobby") return;
+  const leoesEl = document.querySelector("#team-leoes-name");
+  const panterasEl = document.querySelector("#team-panteras-name");
+  const deckEl = document.querySelector("#lobby-deck-select");
+  const practiceEl = document.querySelector("#lobby-practice");
+  if (!leoesEl && !panterasEl && !deckEl && !practiceEl) return;
+  lobbySettingsDraft = {
+    code: currentCode,
+    leoes: leoesEl?.value ?? getTeams(currentRoom).leoes.name,
+    panteras: panterasEl?.value ?? getTeams(currentRoom).panteras.name,
+    deckId: deckEl?.value ?? currentRoom.deckId,
+    practiceMode: practiceEl ? Boolean(practiceEl.checked) : currentRoom.practiceMode,
+  };
+}
+
+app.addEventListener("input", (event) => {
+  const id = event.target?.id;
+  if (id === "team-leoes-name" || id === "team-panteras-name") {
+    captureLobbySettingsDraft();
+  }
+});
+
 app.addEventListener("change", async (event) => {
   const target = event.target;
+  if (target.id === "lobby-deck-select" || target.id === "lobby-practice") {
+    captureLobbySettingsDraft();
+    return;
+  }
   if (target.dataset?.action === "toggle-host-mode" && currentCode) {
     try {
       await postRoom(currentCode, "host-mode", { hostPlays: target.checked });
@@ -1081,6 +1133,7 @@ app.addEventListener("click", async (event) => {
       const panteras = document.querySelector("#team-panteras-name")?.value;
       const deckId = document.querySelector("#lobby-deck-select")?.value;
       const practiceMode = Boolean(document.querySelector("#lobby-practice")?.checked);
+      lobbySettingsDraft = null;
       await postRoom(currentCode, "settings", {
         deckId,
         practiceMode,

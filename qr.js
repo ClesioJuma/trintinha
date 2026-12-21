@@ -213,14 +213,14 @@
     const bits = formatBitsFor(maskId);
     const getBit = (i) => Boolean((bits >>> i) & 1);
 
-    for (let i = 0; i <= 5; i += 1) modules[8][i] = getBit(i);
-    modules[8][7] = getBit(6);
+    for (let i = 0; i <= 5; i += 1) modules[8][i] = getBit(14 - i);
+    modules[8][7] = getBit(8);
     modules[8][8] = getBit(7);
-    modules[7][8] = getBit(8);
-    for (let i = 9; i <= 14; i += 1) modules[14 - i][8] = getBit(i);
+    modules[7][8] = getBit(6);
+    for (let i = 9; i <= 14; i += 1) modules[14 - i][8] = getBit(14 - i);
 
-    for (let i = 0; i <= 6; i += 1) modules[size - 1 - i][8] = getBit(i);
-    for (let i = 7; i <= 14; i += 1) modules[8][size - 15 + i] = getBit(i);
+    for (let i = 0; i <= 6; i += 1) modules[size - 1 - i][8] = getBit(14 - i);
+    for (let i = 7; i <= 14; i += 1) modules[8][size - 15 + i] = getBit(14 - i);
   }
 
   function maskFn(maskId, r, c) {
@@ -370,7 +370,7 @@
   function toSvg(text, options = {}) {
     const matrix = makeMatrix(text);
     if (!matrix) return null;
-    const quiet = options.margin ?? 2;
+    const quiet = options.margin ?? 4;
     const pixelSize = options.size ?? 168;
     const dark = options.dark || "#111318";
     const light = options.light || "#ffffff";

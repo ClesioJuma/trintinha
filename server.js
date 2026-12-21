@@ -332,8 +332,12 @@ function createAppServer(options = {}) {
       try {
         watcher.write(`event: state\ndata: ${JSON.stringify(snapshot(room, watcher.viewer))}\n\n`);
       } catch {
+        watcher.cleanup?.();
         watchers.delete(watcher);
       }
+    }
+    if (!watchers.size) {
+      subscribers.delete(room.code);
     }
   }
 
@@ -525,21 +529,32 @@ function createAppServer(options = {}) {
         "Content-Type": "text/event-stream; charset=utf-8",
         "X-Accel-Buffering": "no",
       });
-      const watcher = { write: (data) => res.write(data), viewer, res };
+      let keepAlive = null;
+      const cleanup = () => {
+        if (keepAlive) {
+          clearInterval(keepAlive);
+          keepAlive = null;
+        }
+      };
+      const watcher = { write: (data) => res.write(data), viewer, res, cleanup };
       const watchers = subscribers.get(room.code) || new Set();
       watchers.add(watcher);
       subscribers.set(room.code, watchers);
       broadcast(room);
 
-      const keepAlive = setInterval(() => {
+      keepAlive = setInterval(() => {
         try {
           res.write(": keep-alive\n\n");
-        } catch {}
+        } catch {
+          cleanup();
+          watchers.delete(watcher);
+          if (!watchers.size) subscribers.delete(room.code);
+        }
       }, 25_000);
       keepAlive.unref();
 
       res.on("close", () => {
-        clearInterval(keepAlive);
+        cleanup();
         watchers.delete(watcher);
         if (!watchers.size) {
           subscribers.delete(room.code);
