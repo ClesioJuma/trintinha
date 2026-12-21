@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img" aria-labelledby="title desc">
+  <title id="title">Amigos a jogar juntos</title>
+  <desc id="desc">Três amigos riem enquanto tentam adivinhar uma carta.</desc>
+  <rect width="600" height="700" fill="#202127"/>
+  <path d="M0 0h600v476H0z" fill="#29272a"/>
+  <rect x="34" y="48" width="168" height="156" rx="7" fill="#121720" stroke="#51484a" stroke-width="7"/>
+  <path d="M49 63h138v125H49z" fill="#263e5a"/>
+  <path d="M49 163q40-57 73-17 31-50 65-42v84H49z" fill="#405c77"/>
+  <circle cx="158" cy="94" r="15" fill="#f2c22e"/>
+  <path d="M119 63v125M49 143h138" stroke="#806648" stroke-width="4"/>
+  <rect x="0" y="392" width="600" height="190" rx="54" fill="#47444a"/>
+  <path d="M19 456q0-53 50-53h462q50 0 50 53v73H19z" fill="#595153"/>
+  <path d="M31 526h538v38H31z" fill="#665757"/>
+
+  <g>
+    <path d="M46 464q16-81 85-79 62 2 82 93l15 106H27z" fill="#72866e"/>
+    <path d="M63 555h68l-3 115H56zM140 555h64l36 115h-58z" fill="#252a30"/>
+    <path d="M76 361q3-56 54-57 50 0 58 58l-8 50q-18 28-51 24-35-3-49-35z" fill="#a86e4c"/>
+    <path d="M73 372q-7-59 40-78 55-16 78 39l-2 33q-18-17-31-42-21 23-73 26z" fill="#211a18"/>
+    <path d="M91 361h10m34 0h10" stroke="#201818" stroke-width="4" stroke-linecap="round"/>
+    <path d="M103 389q16 15 34 0" fill="none" stroke="#5b3028" stroke-width="4" stroke-linecap="round"/>
+    <path d="M194 466q42 20 58 49" fill="none" stroke="#a86e4c" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M216 426q23-73 90-71 69 2 87 90l18 139H202z" fill="#d7c8ad"/>
+    <path d="M231 555h69l-11 115h-58zM311 555h68l28 115h-58z" fill="#2a2a31"/>
+    <path d="M252 354q-1-56 54-60 51-3 61 53l-5 49q-18 29-52 27-36-4-52-37z" fill="#70462f"/>
+    <path d="M249 364q-8-59 37-81 57-16 82 41l-2 32q-23-16-31-40-26 20-76 21z" fill="#211a18"/>
+    <path d="M267 355h11m34 0h11" stroke="#191717" stroke-width="4" stroke-linecap="round"/>
+    <path d="M280 385q16 13 33 0" fill="none" stroke="#4b2b24" stroke-width="4" stroke-linecap="round"/>
+    <path d="M233 429q-31 21-46 48m184-45q28 25 38 51" fill="none" stroke="#70462f" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M390 466q18-78 82-77 64 1 86 82l17 113H380z" fill="#456b67"/>
+    <path d="M403 555h68l-6 115h-57zM482 555h65l32 115h-59z" fill="#292a31"/>
+    <path d="M418 362q0-54 51-59 48-4 59 51l-6 49q-18 29-50 27-35-3-51-36z" fill="#81533b"/>
+    <path d="M414 370q-8-58 37-79 55-17 80 39v36q-24-18-35-41-22 23-72 23z" fill="#1d1918"/>
+    <path d="M433 360h10m33 0h10" stroke="#171616" stroke-width="4" stroke-linecap="round"/>
+    <path d="M445 388q15 13 32 0" fill="none" stroke="#4e2d25" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M31 588h535l38 52H0z" fill="#604532"/>
+  <path d="M40 588h526l-21 16H57z" fill="#8b6545"/>
+  <rect x="237" y="570" width="116" height="66" rx="7" transform="rotate(-5 237 570)" fill="#f2c22e"/>
+  <path d="m251 584 25 34m14-38 23 35m15-37 21 32" stroke="#20252c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="382" y="586" width="42" height="28" rx="5" transform="rotate(9 382 586)" fill="#1747b0" stroke="#b8d2ff" stroke-width="2"/>
+  <circle cx="462" cy="587" r="12" fill="#e85d4a"/>
+</svg>

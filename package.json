@@ -1,0 +1,9 @@
+{
+  "name": "trintinha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de equipas TRINTINHA para anfitrião e jogadores em rede local",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

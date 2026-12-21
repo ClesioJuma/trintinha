@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Baralho inspirado em Moçambique</title>
+  <desc id="desc">Um pôr do sol sobre o Índico, uma palmeira e uma guitarra junto à praia.</desc>
+  <rect width="1280" height="720" fill="#14284c"/>
+  <path d="M0 0h1280v294H0z" fill="#203f70"/>
+  <circle cx="708" cy="283" r="91" fill="#f2c22e"/>
+  <path d="M0 266q168 26 317 0t312 0 316 0 335 0v59H0z" fill="#e88350"/>
+  <path d="M0 323q172-29 345 0t345 0 345 0 245 0v147H0z" fill="#b85f53"/>
+  <path d="M0 382q159-37 318 0t318 0 318 0 326 0v177H0z" fill="#24537b"/>
+  <path d="M0 468q162-28 324 0t324 0 324 0 308 0v252H0z" fill="#173c65"/>
+  <path d="M0 560q184-21 370 0t370 0 370 0 170 0v160H0z" fill="#102c50"/>
+  <path d="M650 390q87 19 164 0m-194 34q109 17 220 0m-277 41q168 22 325 0m-437 50q209 20 425 0" fill="none" stroke="#eaa16b" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+  <path d="M679 319q24 10 50 0m-91 37q69 15 140 0m-172 35q102 19 203 0" fill="none" stroke="#f2c22e" stroke-width="4" stroke-linecap="round" opacity=".78"/>
+
+  <path d="M247 550q-2-191 42-365" fill="none" stroke="#9b6b46" stroke-width="24" stroke-linecap="round"/>
+  <path d="M285 198Q208 80 87 92q100 15 181 132-109-86-193-74 96 26 202 108-91-49-173-33 92 35 189 76-63-11-129 1 74 28 142 47z" fill="#1d594e"/>
+  <path d="M291 205Q354 79 478 76q-102 21-186 145 116-83 195-66-104 25-212 108 95-50 174-31-92 35-177 81 67-14 132-2-77 29-143 50z" fill="#24705a"/>
+  <path d="M299 205Q295 92 315 38q22 76 8 165" fill="none" stroke="#367b5e" stroke-width="16" stroke-linecap="round"/>
+  <path d="M267 552h-81l-25 78h228l-28-78h-71" fill="#7b553f"/>
+  <path d="M169 616h221" stroke="#c28a57" stroke-width="11" stroke-linecap="round"/>
+
+  <path d="M565 356h260l-32 40H603z" fill="#102c50" stroke="#f2c22e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M687 355V224" stroke="#f2c22e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M679 235 585 343q49-20 94 1z" fill="#f2c22e"/>
+  <path d="M696 252 780 345q-47-19-84-4z" fill="#e88350"/>
+  <path d="M603 399h175" stroke="#eaa16b" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M1060 407 1124 222l29 10-65 187" fill="#d99152" stroke="#f4c078" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m1070 394 62-177 15 5-62 178z" fill="#17345a"/>
+  <path d="m1123 225 12-36 37 13-13 35z" fill="#e85d4a" stroke="#f4c078" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="1044" cy="434" rx="51" ry="48" transform="rotate(-18 1044 434)" fill="#d99152" stroke="#f4c078" stroke-width="7"/>
+  <ellipse cx="1070" cy="393" rx="38" ry="37" transform="rotate(-18 1070 393)" fill="#d99152" stroke="#f4c078" stroke-width="7"/>
+  <circle cx="1056" cy="411" r="15" fill="#17345a" stroke="#f2c22e" stroke-width="5"/>
+  <path d="m1054 427-4 35 30-10" fill="none" stroke="#f4c078" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m1060 405 65-181m-53 187 65-181m-77 187 65-181m-77 187 65-181" stroke="#f2c22e" stroke-width="2.5"/>
+  <path d="m1125 237-12-7m24 13-12-7m23 13-12-7m-31-20-12-7m24 13-12-7m23 13-12-7" stroke="#f4c078" stroke-width="4" stroke-linecap="round"/>
+  <path d="m548 116 10 22 24 4-17 16 4 23-21-11-21 11 4-23-17-16 24-4zM781 82l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f2c22e"/>
+  <path d="M517 182h31m-15-15v31" stroke="#e88350" stroke-width="5" stroke-linecap="round"/>
+  <path d="m596 634 15 9-15 9m45-18 15 9-15 9m45-18 15 9-15 9" fill="none" stroke="#d88c54" stroke-width="4"/>
+</svg>
