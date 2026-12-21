@@ -43,6 +43,7 @@ let deckCardIndex = 0;
 let hostCardRevealed = false;
 let hostCardTurnKey = "";
 let showClaimQr = false;
+let showLobbySettings = false;
 let lobbySettingsDraft = null;
 
 // Relative clock state (immune to client/server clock skew)
@@ -299,30 +300,25 @@ function homePage() {
     ${resumeBanner}
     <section class="hero hero-home">
       <div class="hero-copy">
-        <div class="hero-edition"><p class="eyebrow">Jogo de equipas · Maputo</p><span class="mono">TRILHA · 01—35</span></div>
-        <h1 class="page-title">30 segundos.<br>Cinco pistas.<br>Casa 35.</h1>
-        <p class="lede">Descreve sem dizer a palavra. A tua equipa adivinha; cada acerto pode fazê-la avançar pela trilha.</p>
+        <p class="eyebrow">Maputo · Rede local</p>
+        <h1 class="page-title">30 segundos.<br>Cinco pistas.</h1>
+        <p class="lede">Descreve sem dizer a palavra. A tua equipa adivinha em equipa; cada acerto move o peão até à meta.</p>
         <div class="hero-actions"><a class="button button-primary" href="#/create">Criar sala</a><a class="button button-secondary" href="#/join">Entrar com código</a></div>
-        <div class="host-note">${icon("users", 18)}Anfitrião flexível (joga ou só ecrã) · jogadores no telemóvel</div>
+        <p class="hero-meta">30s por turno · 2 equipas · Casa 35 · PT-MZ &amp; Internacional</p>
       </div>
       <div class="hero-art">
-        <picture><source media="(max-width: 680px)" srcset="/assets/hero-mobile.svg"><img src="/assets/hero-party.svg" alt="Amigos reunidos para uma noite de jogo"></picture>
-        <div class="timer-badge">${icon("clock", 27)}<strong>30s</strong><span>por turno</span></div>
-        <div class="image-caption"><span class="eyebrow">Dois baralhos</span><strong>PT-MZ (60) · Internacional (500)</strong></div>
+        <picture>
+          <source media="(max-width: 680px)" srcset="/assets/hero-mobile.jpg">
+          <img src="/assets/hero-party.jpg" alt="Amigos reunidos no sofá a jogar TRINTINHA">
+        </picture>
       </div>
     </section>
-    <section class="game-specs" aria-label="Formato do jogo">
-      <div class="game-spec"><span class="spec-label">Por turno</span><strong>30<span>s</span></strong></div>
-      <div class="game-spec"><span class="spec-label">Pistas na carta</span><strong>05</strong></div>
-      <div class="game-spec"><span class="spec-label">Meta da corrida</span><strong>35<span> casas</span></strong></div>
-    </section>
-    <section class="round-flow">
-      <div class="flow-heading"><p class="eyebrow">Ritmo da partida</p><h2>Uma ronda.<br>Três gestos.</h2><p>Sem menus no meio do jogo. Só a equipa, as pistas e o relógio.</p></div>
-      <div class="flow-steps">
-        <article class="flow-step"><span class="flow-index">01</span><h3>Prepara</h3><p>O jogador da vez toca em "Começar 30s" quando estiver pronto.</p></article>
-        <article class="flow-step"><span class="flow-index">02</span><h3>Adivinha</h3><p>Marca as palavras acertadas em qualquer ordem antes do tempo.</p></article>
-        <article class="flow-step"><span class="flow-index">03</span><h3>Avança</h3><p>Lança o dado de handicap e move o peão na trilha.</p></article>
-      </div>
+    <section class="round-strip" aria-label="Como funciona uma ronda">
+      <div class="round-step"><span class="step-num">01</span><div><strong>Prepara</strong><span>Quem descreve toca em "Começar 30s".</span></div></div>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <div class="round-step"><span class="step-num">02</span><div><strong>Descreve</strong><span>Marca as palavras em qualquer ordem.</span></div></div>
+      <span class="step-arrow" aria-hidden="true">→</span>
+      <div class="round-step"><span class="step-num">03</span><div><strong>Avança</strong><span>Lança o dado (0–2) e segue na trilha.</span></div></div>
     </section>`);
 }
 
@@ -414,7 +410,7 @@ async function decksPage() {
       </div>
     </div>
     <div class="deck-grid">${cardMarkup(blueCard, "blue")}${cardMarkup(yellowCard, "yellow")}
-      <aside class="deck-feature"><img src="/assets/mozambique-deck.svg" alt="Ilustração de uma praia moçambicana ao pôr do sol"><h3>${deckIdView === "mz" ? "Sabor de Moçambique" : "Baralho clássico"}</h3><p>${deckIdView === "mz" ? "30 cartas azuis e 30 amarelas com música, bairros, gastronomia e expressões locais. Reembaralha automaticamente cada cor." : "As 500 cartas originais fornecidas (em inglês), sorteadas para qualquer equipa."}</p><div class="panel privacy-note">${icon("book", 18)}<strong>A carta aparece só para quem descreve em jogo.</strong></div></aside>
+      <aside class="deck-feature"><div class="deck-art-frame"><img src="/assets/mozambique-deck.jpg" alt="Varanda moçambicana ao pôr do sol com cartas do TRINTINHA"></div><h3>${deckIdView === "mz" ? "Sabor de Moçambique" : "Baralho clássico"}</h3><p>${deckIdView === "mz" ? "30 cartas azuis e 30 amarelas com música, bairros, gastronomia e expressões locais. Reembaralha automaticamente cada cor." : "As 500 cartas originais fornecidas (em inglês), sorteadas para qualquer equipa."}</p><div class="panel privacy-note">${icon("book", 18)}<strong>A carta aparece só para quem descreve em jogo.</strong></div></aside>
     </div>
     <div class="content-footer"><span class="muted">${info.total} cartas (${deckLabel})</span><button class="button button-secondary button-small" data-action="next-deck">Ver outras cartas ${icon("arrow", 16)}</button></div>
   </section>${dock("decks")}`);
@@ -495,58 +491,66 @@ function hostLobby(room) {
         </div>`).join("")}</div>
     </section>` : "";
 
-  const claimPanel = claimLink ? `
-    <div class="claim-box">
-      <div class="row space-between" style="flex-wrap:wrap;gap:10px">
-        <div><strong>${icon("phone", 15)} O teu lugar de jogador</strong><span class="helper" style="display:block">Joga no telemóvel para manter as cartas fora deste ecrã, ou joga aqui com cortina de proteção.</span></div>
-        <div class="row" style="gap:8px">
-          <button class="button button-secondary button-small" data-action="toggle-claim-qr">${showClaimQr ? "Esconder QR" : "QR do meu lugar"}</button>
-          <button class="button button-secondary button-small" data-action="copy-claim">Copiar link</button>
+  const claimQrDrawer = claimLink && showClaimQr ? `
+    <div class="claim-qr-drawer panel">
+      ${qrBlock(claimLink, "QR do lugar do anfitrião")}
+      <div>
+        <strong>Abre o teu lugar no telemóvel</strong>
+        <p class="helper" style="margin:4px 0 10px">Assim este ecrã fica só como tabuleiro e nunca expõe as tuas cartas.</p>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <button class="button button-secondary button-small" data-action="copy-claim">${icon("copy", 14)}Copiar link</button>
+          <button class="button button-quiet button-small" data-action="toggle-claim-qr">Fechar</button>
         </div>
       </div>
-      ${showClaimQr ? `<div class="claim-qr-wrap">${qrBlock(claimLink, "QR do lugar do anfitrião")}<code class="mono helper">${esc(claimLink)}</code></div>` : ""}
     </div>` : "";
+
+  const settingsDrawer = showLobbySettings ? `
+    <section class="panel settings-panel">
+      <div class="settings-grid">
+        <div class="field"><label for="team-leoes-name">Equipa 1</label><input id="team-leoes-name" class="input input-sm" maxlength="24" value="${esc(leoesNameDraft)}"></div>
+        <div class="field"><label for="team-panteras-name">Equipa 2</label><input id="team-panteras-name" class="input input-sm" maxlength="24" value="${esc(panterasNameDraft)}"></div>
+        <div class="field"><label for="lobby-deck-select">Baralho</label><select id="lobby-deck-select" class="input input-sm"><option value="mz" ${deckIdDraft === "mz" ? "selected" : ""}>PT-MZ (60 cartas)</option><option value="intl" ${deckIdDraft === "intl" ? "selected" : ""}>Internacional (500)</option></select></div>
+        <label class="inline-toggle" style="align-self:end;min-height:44px" for="lobby-practice"><input id="lobby-practice" type="checkbox" ${practiceDraft ? "checked" : ""}><span>Modo treino (1/equipa)</span></label>
+      </div>
+      <div class="row" style="margin-top:14px;gap:10px;justify-content:flex-end">
+        <button class="button button-quiet button-small" data-action="toggle-lobby-settings">Fechar</button>
+        <button class="button button-primary button-small" data-action="save-settings">Guardar definições</button>
+      </div>
+    </section>` : "";
 
   return `<div class="shell"><header class="topbar">${logo()}<nav class="nav"><a href="#/rules">Como jogar</a><a href="#/decks">Baralhos</a>${soundButton()}${sseBadge()}<button class="button button-primary button-small" data-action="copy-room">Partilhar sala</button></nav><div class="mobile-header-actions">${soundButton()}${sseBadge()}</div></header>
     <section class="room-page">
-      <div class="room-heading">
-        <div class="row space-between" style="flex-wrap:wrap;gap:12px">
-          <div><h1>A sala está pronta.</h1><p>Anfitrião: <strong>${esc(room.hostName)}</strong> · ${room.hostPlays ? "a jogar" : "só ecrã"}</p></div>
-          <label class="inline-toggle" for="lobby-host-plays"><input id="lobby-host-plays" type="checkbox" data-action="toggle-host-mode" ${room.hostPlays ? "checked" : ""}><span>Também vou jogar</span></label>
+      <div class="host-bar">
+        <div class="host-bar-left">
+          <span class="host-label">Anfitrião: <strong>${esc(room.hostName)}</strong></span>
+          <label class="inline-toggle inline-toggle-compact" for="lobby-host-plays"><input id="lobby-host-plays" type="checkbox" data-action="toggle-host-mode" ${room.hostPlays ? "checked" : ""}><span>Também vou jogar</span></label>
+          ${claimLink ? `<button class="button button-secondary button-small" data-action="toggle-claim-qr">${icon("phone", 15)}${showClaimQr ? "Esconder QR" : "Jogar no telemóvel (QR)"}</button>` : ""}
         </div>
+        <button class="button button-quiet button-small" data-action="toggle-lobby-settings" aria-expanded="${showLobbySettings}">Configurar sala</button>
       </div>
-      <div class="lobby-top">
-        <article class="panel code-panel">
-          <p class="label-mono">Código da sala</p>
-          <div class="row space-between"><strong class="room-code">${esc(room.code)}</strong><button class="button button-icon button-secondary" data-action="copy-room" aria-label="Copiar código">${icon("copy", 21)}</button></div>
-          <p class="helper" style="margin:10px 0 0">${hasLan ? `Rede Wi-Fi: <code class="mono">${esc(lanBaseUrl())}</code>` : "Sem IP Wi-Fi detetado. Liga ao Wi-Fi ou usa localhost:4173."}</p>
-        </article>
-        <article class="panel panel-elevated invite-panel">
-          <div class="qr-invite-layout">
-            ${qrBlock(joinLink, "QR para entrar na sala")}
-            <div>
-              <h2>Convida a equipa</h2>
-              <p>Aponta a câmara do telemóvel para o QR Code ou abre o endereço abaixo.</p>
-              <div class="invite-url mono">${esc(joinLink)}</div>
-              <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">
-                <button class="button button-secondary button-small" data-action="copy-room">${icon("copy", 15)}Copiar link</button>
-              </div>
+      ${claimQrDrawer}
+      ${settingsDrawer}
+      <article class="panel invite-unified">
+        <div class="invite-unified-main">
+          <div class="invite-code-block">
+            <span class="label-mono">Código da sala</span>
+            <div class="row" style="gap:10px">
+              <strong class="room-code">${esc(room.code)}</strong>
+              <button class="button button-icon button-secondary button-small" data-action="copy-room" aria-label="Copiar código">${icon("copy", 18)}</button>
             </div>
+            <p class="helper invite-wifi">${hasLan ? `Wi-Fi: <code class="mono">${esc(joinLink)}</code>` : "Sem IP Wi-Fi detetado. Liga ao Wi-Fi ou usa localhost:4173."}</p>
           </div>
-        </article>
-      </div>
-      ${claimPanel}
-      ${unassignedSection}
-      <div class="team-columns">${renderTeamCard("leoes")}${renderTeamCard("panteras")}</div>
-      <section class="panel settings-panel">
-        <div class="settings-grid">
-          <div class="field"><label for="team-leoes-name">Nome da Equipa 1</label><input id="team-leoes-name" class="input input-sm" maxlength="24" value="${esc(leoesNameDraft)}"></div>
-          <div class="field"><label for="team-panteras-name">Nome da Equipa 2</label><input id="team-panteras-name" class="input input-sm" maxlength="24" value="${esc(panterasNameDraft)}"></div>
-          <div class="field"><label for="lobby-deck-select">Baralho</label><select id="lobby-deck-select" class="input input-sm"><option value="mz" ${deckIdDraft === "mz" ? "selected" : ""}>PT-MZ (60 cartas)</option><option value="intl" ${deckIdDraft === "intl" ? "selected" : ""}>Internacional (500)</option></select></div>
-          <label class="inline-toggle" style="align-self:end;min-height:44px" for="lobby-practice"><input id="lobby-practice" type="checkbox" ${practiceDraft ? "checked" : ""}><span>Modo treino (1/equipa)</span></label>
+          <div class="invite-qr-block">
+            ${qrBlock(joinLink, "QR para entrar na sala")}
+          </div>
         </div>
-        <button class="button button-secondary button-small" data-action="save-settings" style="margin-top:12px">Guardar definições</button>
-      </section>
+      </article>
+      ${unassignedSection}
+      <div class="team-matchup">
+        ${renderTeamCard("leoes")}
+        <div class="matchup-vs" aria-hidden="true">VS</div>
+        ${renderTeamCard("panteras")}
+      </div>
       <div class="lobby-bottom"><p><strong>${room.players.length} ${room.players.length === 1 ? "pessoa" : "pessoas"} na sala</strong>${esc(startReason)}</p><button class="button button-primary" data-action="host-start" ${ready ? "" : "disabled"}>${icon("play", 18)}Iniciar partida</button></div>
     </section>
   </div>`;
@@ -554,17 +558,36 @@ function hostLobby(room) {
 
 function board(room) {
   const teams = getTeams(room);
-  let tiles = "";
-  for (let n = 1; n <= 35; n += 1) {
-    const tokens = Object.keys(teams)
-      .filter((teamId) => room.positions[teamId] === n)
-      .map((teamId) => `<i class="token-dot ${teams[teamId].color}" title="${esc(teams[teamId].name)}"></i>`)
-      .join("");
-    const current = Object.keys(teams).includes(room.activeTeamId) && room.positions[room.activeTeamId] === n;
-    const parity = n % 2 === 1 ? "tile-blue" : "tile-yellow";
-    tiles += `<div class="board-tile ${parity} ${current ? "current" : ""} ${n === 35 ? "finish" : ""}"><span>${String(n).padStart(2, "0")}</span><span class="row" style="gap:4px">${tokens}</span></div>`;
+  let rowsHtml = "";
+  for (let row = 0; row < 5; row += 1) {
+    const start = row * 7 + 1;
+    const nums = [];
+    for (let i = 0; i < 7; i += 1) nums.push(start + i);
+    const reversed = row % 2 === 1;
+    const displayNums = reversed ? nums.reverse() : nums;
+    const rowTiles = displayNums.map((n) => {
+      const tokens = Object.keys(teams)
+        .filter((teamId) => room.positions[teamId] === n)
+        .map((teamId) => {
+          const initial = (teams[teamId].name || teamId).trim().replace(/^Os\s+|^As\s+/i, "").charAt(0).toUpperCase() || "?";
+          return `<span class="pawn ${teams[teamId].color}" title="${esc(teams[teamId].name)}">${esc(initial)}</span>`;
+        })
+        .join("");
+      const current = Object.keys(teams).includes(room.activeTeamId) && room.positions[room.activeTeamId] === n;
+      const parity = n % 2 === 1 ? "tile-blue" : "tile-yellow";
+      const badge = n === 1
+        ? `<span class="tile-flag">INÍCIO</span>`
+        : n === 35
+          ? `<span class="tile-flag finish-flag">${icon("trophy", 11)}META</span>`
+          : "";
+      return `<div class="board-tile ${parity} ${current ? "current" : ""} ${n === 35 ? "finish" : ""}">
+        <span class="tile-head"><span class="tile-num">${String(n).padStart(2, "0")}</span>${badge}</span>
+        <span class="pawn-rack">${tokens}</span>
+      </div>`;
+    }).join("");
+    rowsHtml += `<div class="board-row ${reversed ? "is-rev" : ""}">${rowTiles}</div>`;
   }
-  return tiles;
+  return rowsHtml;
 }
 
 function interactiveCardMarkup(room) {
@@ -696,13 +719,13 @@ function hostFinished(room) {
   const winner = teams[room.winner] || teams.leoes;
   return `<div class="shell">${hostTopbar(room)}<section class="content-page finished-layout">
     <div><p class="eyebrow">Fim da partida · ${esc(room.code)}</p><h1 class="page-title">Vitória de ${esc(winner.name)}!</h1><p class="lede">A casa 35 foi alcançada. Podes começar uma revanche mantendo todas as pessoas e equipas.</p>
-      <div class="panel result-panel" style="margin:28px 0;padding:24px"><h2 class="section-title">Resultado final</h2>${Object.keys(teams).sort((a, b) => room.positions[b] - room.positions[a]).map((id) => `<div class="result-detail"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>
+      <div class="panel final-score-panel"><h2 class="section-title">Resultado final</h2>${Object.keys(teams).sort((a, b) => room.positions[b] - room.positions[a]).map((id) => `<div class="result-detail"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>
       <div class="row" style="flex-wrap:wrap;gap:12px">
         <button class="button button-primary" data-action="rematch">Nova partida com estas equipas</button>
         <a class="button button-secondary" href="#/create">Nova sala</a>
         <a class="button button-secondary" href="#/home">Início</a>
       </div>
-    </div><img class="winner-image" style="height:440px" src="/assets/victory.svg" alt="Amigos a celebrar a vitória"></section></div>`;
+    </div><div class="winner-frame"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória do TRINTINHA"></div></section></div>`;
 }
 
 function playerTeamPicker(room, code) {
@@ -748,7 +771,7 @@ function playerInGame(room, me) {
 
   if (room.status === "finished") {
     const winner = teams[room.winner] || teams.leoes;
-    return playerShell(`<section class="player-content"><img class="winner-image" src="/assets/victory.svg" alt=""><p class="eyebrow">Partida terminada</p><h1 class="page-title">${esc(winner.name)} venceu!</h1><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div><p class="helper" style="text-align:center">Se o anfitrião iniciar revanche, voltas automaticamente à sala.</p><a class="button button-secondary button-wide" style="margin-top:12px" href="#/home">Voltar ao início</a></section>`);
+    return playerShell(`<section class="player-content"><div class="winner-frame winner-frame-mobile"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória"></div><p class="eyebrow">Partida terminada</p><h1 class="page-title">${esc(winner.name)} venceu!</h1><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div><p class="helper" style="text-align:center">Se o anfitrião iniciar revanche, voltas automaticamente à sala.</p><a class="button button-secondary button-wide" style="margin-top:12px" href="#/home">Voltar ao início</a></section>`);
   }
 
   if (room.status === "turnReady") {
@@ -823,12 +846,15 @@ function updateClock() {
   if (!clock) return;
   const remaining = currentRemainingMs();
   const seconds = Math.ceil(remaining / 1000);
+  const urgent = clockRunning && seconds > 0 && seconds <= 5;
   clock.textContent = formatMs(remaining);
+  const clockWrap = clock.closest(".clock-box, .mobile-clock");
+  if (clockWrap) clockWrap.classList.toggle("is-urgent", urgent);
   if (bar) {
     const total = currentRoom?.turnDurationMs || 30_000;
     bar.style.width = `${Math.max(0, Math.min(100, (remaining / total) * 100))}%`;
   }
-  if (clockRunning && seconds > 0 && seconds <= 5 && seconds !== lastBeepSecond) {
+  if (urgent && seconds !== lastBeepSecond) {
     lastBeepSecond = seconds;
     beep(seconds === 1 ? 1040 : 780, 0.06, 0.05);
   }
@@ -1079,6 +1105,11 @@ app.addEventListener("click", async (event) => {
       if (currentRoom) renderRoomState(currentRoom, currentRole);
       return;
     }
+    if (action === "toggle-lobby-settings") {
+      showLobbySettings = !showLobbySettings;
+      if (currentRoom) renderRoomState(currentRoom, currentRole);
+      return;
+    }
     if (action === "copy-claim") {
       if (currentRoom?.hostPlayerId) {
         await copyText(claimUrlFor(currentRoom.code, currentRoom.hostPlayerId));
@@ -1133,13 +1164,15 @@ app.addEventListener("click", async (event) => {
       const panteras = document.querySelector("#team-panteras-name")?.value;
       const deckId = document.querySelector("#lobby-deck-select")?.value;
       const practiceMode = Boolean(document.querySelector("#lobby-practice")?.checked);
-      lobbySettingsDraft = null;
       await postRoom(currentCode, "settings", {
         deckId,
         practiceMode,
         teamNames: { leoes, panteras },
       });
+      lobbySettingsDraft = null;
+      showLobbySettings = false;
       showToast("Definições guardadas.");
+      if (currentRoom) renderRoomState(currentRoom, currentRole);
       return;
     }
     if (action === "copy-room") {

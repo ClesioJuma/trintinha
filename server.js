@@ -33,10 +33,12 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
 };
 
 function httpError(message, status) {
@@ -937,8 +939,11 @@ function createAppServer(options = {}) {
     }
     fs.readFile(fullPath, (error, contents) => {
       if (error) return sendJson(res, 404, { error: "Ficheiro não encontrado." });
+      const cacheControl = pathname.startsWith("/assets/")
+        ? "public, max-age=86400"
+        : "no-store";
       res.writeHead(200, {
-        "Cache-Control": "no-store",
+        "Cache-Control": cacheControl,
         "Content-Length": contents.length,
         "Content-Type": MIME_TYPES[path.extname(fullPath)] || "application/octet-stream",
         "X-Content-Type-Options": "nosniff",

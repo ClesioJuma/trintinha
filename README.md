@@ -1,6 +1,6 @@
 # TRINTINHA
 
-Jogo de equipas em português de Moçambique, pensado para um anfitrião numa tela grande (ou no telemóvel) e cada participante no seu dispositivo. A aplicação usa Node.js sem dependências npm externas; as ilustrações SVG e o gerador de QR Code são offline e nativos.
+Jogo de equipas em português de Moçambique, pensado para um anfitrião numa tela grande (ou no telemóvel) e cada participante no seu dispositivo. A aplicação usa Node.js sem dependências npm externas; as ilustrações anime originais e o gerador de QR Code são servidos localmente.
 
 ## Iniciar
 
