@@ -65,11 +65,22 @@ function readBody(req) {
     });
     req.on("end", () => {
       const body = Buffer.concat(chunks).toString("utf8");
+      if (!body) {
+        resolve({});
+        return;
+      }
+      let parsed;
       try {
-        resolve(body ? JSON.parse(body) : {});
+        parsed = JSON.parse(body);
       } catch {
         reject(httpError("O conteúdo enviado não é JSON válido.", 400));
+        return;
       }
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        reject(httpError("Envia um objeto JSON válido.", 400));
+        return;
+      }
+      resolve(parsed);
     });
     req.on("error", reject);
   });

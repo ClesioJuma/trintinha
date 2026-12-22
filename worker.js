@@ -46,11 +46,16 @@ async function readJsonBody(request) {
   }
   if (!buffer.byteLength) return {};
   const text = new TextDecoder().decode(buffer);
+  let parsed;
   try {
-    return JSON.parse(text);
+    parsed = JSON.parse(text);
   } catch {
     throw httpError("O conteúdo enviado não é JSON válido.", 400);
   }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw httpError("Envia um objeto JSON válido.", 400);
+  }
+  return parsed;
 }
 
 function extractAuth(request, body = {}) {
@@ -323,6 +328,16 @@ export class RoomDO extends DurableObject {
     }
 
     if (!data || data.type !== "auth") {
+      return;
+    }
+
+    let currentAtt = null;
+    try {
+      currentAtt = ws.deserializeAttachment();
+    } catch {
+      currentAtt = null;
+    }
+    if (currentAtt?.authed === true) {
       return;
     }
 

@@ -435,3 +435,16 @@ test("8. expiração por TTL (finishedTtlMs e idleTtlMs) limpa rooms", async () 
     await app.close();
   }
 });
+
+test("9. POST /api/rooms rejeita JSON não-objeto (null, [], texto) com 400", async () => {
+  const { app, req } = await startTestServer();
+  try {
+    for (const invalidBody of [null, [], "texto"]) {
+      const res = await req("POST", "/api/rooms", invalidBody);
+      assert.equal(res.status, 400, `Esperado 400 para body ${JSON.stringify(invalidBody)}`);
+      assert.equal(res.data.error, "Envia um objeto JSON válido.");
+    }
+  } finally {
+    await app.close();
+  }
+});

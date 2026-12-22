@@ -304,7 +304,7 @@ function homePage() {
       <div class="hero-copy">
         <p class="eyebrow">Maputo · Rede local</p>
         <h1 class="page-title">30 segundos.<br>Cinco pistas.</h1>
-        <p class="lede">Descreve sem dizer a palavra. A tua equipa adivinha em equipa; cada acerto move o peão até à meta.</p>
+        <p class="lede">Descreve sem dizer a palavra. A tua equipa tenta adivinhar; cada acerto move o peão até à meta.</p>
         <div class="hero-actions"><a class="button button-primary" href="#/create">Criar sala</a><a class="button button-secondary" href="#/join">Entrar com código</a></div>
         <p class="hero-meta">30s por turno · 2 equipas · Casa 35 · PT-MZ &amp; Internacional</p>
       </div>
@@ -1014,7 +1014,7 @@ async function openRoom(role, code) {
   const norm = String(code || "").toUpperCase();
   const session = loadSession(norm);
   if (!session || session.role !== role || !session.id) {
-    sseStatus = "idle";
+    closeRoomStream();
     app.innerHTML = shell(`<section class="panel form-card"><p class="eyebrow">Sessão necessária</p><h1 class="page-title">Sem acesso a ${esc(norm)}.</h1><p class="lede" style="font-size:14px">Não encontrámos a tua sessão neste dispositivo. Entra novamente com o código da sala.</p><a class="button button-primary button-wide" href="#/join/${encodeURIComponent(norm)}">Entrar na sala</a></section>`);
     return;
   }
