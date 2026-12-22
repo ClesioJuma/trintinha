@@ -372,8 +372,11 @@ function playerShell(content) {
 
 function dock(active = "room", roomHref = "#/home") {
   const last = loadLastSession();
+  const hasSession = roomHref !== "#/home" || Boolean(last);
   const href = roomHref !== "#/home" ? roomHref : (last ? `#/${last.role}/${encodeURIComponent(last.code)}` : "#/home");
-  return `<nav class="mobile-dock" aria-label="Atalhos"><a class="${active === "room" ? "active" : ""}" href="${esc(href)}">${icon("users", 17)}Sala</a><a class="${active === "decks" ? "active" : ""}" href="#/decks">${icon("card", 17)}Baralhos</a><a class="${active === "rules" ? "active" : ""}" href="#/rules">${icon("book", 17)}Regras</a></nav>`;
+  const isFirstActive = active === "home" || active === "create" || active === "join" || active === "room";
+  const firstLabel = hasSession ? "Sala" : "Início";
+  return `<nav class="mobile-dock" aria-label="Atalhos"><a class="${isFirstActive ? "active" : ""}" href="${esc(href)}">${icon("users", 17)}${firstLabel}</a><a class="${active === "decks" ? "active" : ""}" href="#/decks">${icon("card", 17)}Baralhos</a><a class="${active === "rules" ? "active" : ""}" href="#/rules">${icon("book", 17)}Regras</a></nav>`;
 }
 
 function howToPlayMarkup() {
@@ -454,7 +457,7 @@ function homePage() {
         <a class="button button-primary" href="#/create">Criar sala agora</a>
         <a class="button button-secondary" href="#/decks">Ver baralhos</a>
       </div>
-    </section>`);
+    </section>${dock("home")}`);
 }
 
 function createPage() {
@@ -477,7 +480,7 @@ function createPage() {
       <button class="button button-primary button-wide" type="submit">Criar sala ${icon("arrow", 17)}</button>
       <p class="helper">${isLanMode() ? "Até 12 jogadores. Para jogar em telemóveis, liga todos os dispositivos à mesma rede Wi-Fi." : "Até 12 jogadores. Cada pessoa entra no seu telemóvel pelo código ou QR, em qualquer rede."}</p>
     </form>
-  </section>`);
+  </section>${dock("create")}`);
 }
 
 function joinPage(prefill = "") {
@@ -492,7 +495,7 @@ function joinPage(prefill = "") {
       <button class="button button-primary button-wide" type="submit">Encontrar sala ${icon("arrow", 17)}</button>
       <p class="helper">Não precisas de instalar uma aplicação. Mantém esta página aberta durante a partida.</p>
     </form>
-  </section>`);
+  </section>${dock("join")}`);
 }
 
 function rulesPage() {
@@ -515,7 +518,7 @@ async function decksPage() {
     }
     info = deckDataCache[deckIdView];
   } catch (error) {
-    return shell(`<section class="content-page"><p class="eyebrow">Baralhos</p><h1 class="page-title">As cartas não carregaram.</h1><p class="lede">${esc(error.message)}</p><a class="button button-secondary" href="#/home">Voltar</a></section>`);
+    return shell(`<section class="content-page"><p class="eyebrow">Baralhos</p><h1 class="page-title">As cartas não carregaram.</h1><p class="lede">${esc(error.message)}</p><a class="button button-secondary" href="#/home">Voltar</a></section>${dock("decks")}`);
   }
   const cards = info.cards || [];
   if (!cards.length) {
@@ -682,6 +685,7 @@ function hostLobby(room) {
       </div>
       <div class="lobby-bottom"><p><strong>${room.players.length} ${room.players.length === 1 ? "pessoa" : "pessoas"} na sala</strong>${esc(startReason)}</p><button class="button button-primary" data-action="host-start" ${ready ? "" : "disabled"}>${icon("play", 18)}Iniciar partida</button></div>
     </section>
+    ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}
   </div>`;
 }
 
@@ -870,7 +874,7 @@ function interactiveCardMarkup(room) {
 }
 
 function hostTopbar(room) {
-  return `<header class="topbar">${logo()}<nav class="nav"><a href="#/rules">Como jogar</a><a href="#/decks">Baralhos</a>${soundButton()}${sseBadge()}<span class="mono">${esc(room.code)}</span></nav><div class="mobile-header-actions">${soundButton()}${sseBadge()}</div></header>`;
+  return `<header class="topbar">${logo()}<nav class="nav"><a href="#/rules">Como jogar</a><a href="#/decks">Baralhos</a>${soundButton()}${sseBadge()}<span class="mono">${esc(room.code)}</span></nav><div class="mobile-header-actions"><span class="mono mobile-room-code">${esc(room.code)}</span>${soundButton()}${sseBadge()}</div></header>`;
 }
 
 function hostTurnReady(room) {
@@ -895,6 +899,7 @@ function hostTurnReady(room) {
         </div>
       </aside>
     </section>
+    ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}
   </div>`;
 }
 
@@ -912,6 +917,7 @@ function hostPlay(room) {
           <button class="button button-quiet button-wide" data-action="turn-skip">${icon("skip", 16)}Saltar este turno</button>
         </div>
       </section>
+      ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}
     </div>`;
   }
 
@@ -944,6 +950,7 @@ function hostPlay(room) {
         </div>
       </aside>
     </section>
+    ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}
   </div>`;
 }
 
@@ -978,7 +985,7 @@ function hostResult(room) {
     <div class="panel panel-elevated result-detail"><span>Avanço de ${esc(team.name)}</span><strong id="dice-projected-text" class="${team.color}-text">${projected !== null ? `${projected} ${projected === 1 ? "casa" : "casas"}` : (isAnimating ? "A calcular…" : "Lança o dado")}</strong></div>
     <button class="button button-primary button-wide" id="btn-confirm-score" style="margin-top:20px" data-action="confirm-score" ${confirmDisabled ? "disabled" : ""}>Confirmar e continuar ${icon("arrow", 17)}</button>
     <p class="helper" style="margin-top:10px;text-align:center">Ou clica em 0, 1 ou 2 acima se estiverem a usar um dado físico.</p>
-  </section></div>`;
+  </section>${dock("room", `#/host/${encodeURIComponent(room.code)}`)}</div>`;
 }
 
 function hostFinished(room) {
@@ -992,7 +999,7 @@ function hostFinished(room) {
         <a class="button button-secondary" href="#/create">Nova sala</a>
         <a class="button button-secondary" href="#/home">Início</a>
       </div>
-    </div><div class="winner-frame"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória do TRINTINHA"></div></section></div>`;
+    </div><div class="winner-frame"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória do TRINTINHA"></div></section>${dock("room", `#/host/${encodeURIComponent(room.code)}`)}</div>`;
 }
 
 function playerTeamPicker(room, code) {
@@ -1010,7 +1017,7 @@ function playerTeamPicker(room, code) {
     }).join("")}</div>
     <button class="button button-primary button-wide" style="margin-top:20px" data-action="confirm-team" ${chosenTeam ? "" : "disabled"}>Confirmar ${chosenTeam ? esc(teams[chosenTeam].name) : "equipa"}</button>
     <p class="helper" style="text-align:center;margin-top:12px">A equipa pode ser alterada até ao início.</p>
-  </section>`);
+  </section>${dock("room", `#/player/${encodeURIComponent(code)}`)}`);
 }
 
 function playerWaiting(room, me) {
@@ -1047,7 +1054,7 @@ function playerInGame(room, me) {
 
   if (room.status === "finished") {
     const winner = teams[room.winner] || teams.leoes;
-    return playerShell(`<section class="player-content"><div class="winner-frame winner-frame-mobile"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória"></div><p class="eyebrow">Partida terminada</p><h1 class="page-title">${esc(winner.name)} venceu!</h1><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>${playerBoardDrawerMarkup(room)}<p class="helper" style="text-align:center">Se o anfitrião iniciar revanche, voltas automaticamente à sala.</p><a class="button button-secondary button-wide" style="margin-top:12px" href="#/home">Voltar ao início</a></section>`);
+    return playerShell(`<section class="player-content"><div class="winner-frame winner-frame-mobile"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória"></div><p class="eyebrow">Partida terminada</p><h1 class="page-title">${esc(winner.name)} venceu!</h1><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>${playerBoardDrawerMarkup(room)}<p class="helper" style="text-align:center">Se o anfitrião iniciar revanche, voltas automaticamente à sala.</p><a class="button button-secondary button-wide" style="margin-top:12px" href="#/home">Voltar ao início</a></section>${dock("room", href)}`);
   }
 
   if (room.status === "turnReady") {

@@ -160,7 +160,8 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 .content-page { padding: 42px 0 88px; }
 .content-heading { margin-bottom: 30px; }
 .content-heading .lede { margin: 10px 0 0; }
-.deck-switcher { display: flex; gap: 8px; }
+.decks-heading { flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.deck-switcher { display: flex; flex-wrap: wrap; gap: 8px; }
 .rules-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: start; }
 .rules-clock { margin-top: 28px; padding: 20px 22px; display: flex; align-items: center; gap: 14px; }
 .rule-list { display: grid; gap: 12px; }
@@ -402,11 +403,11 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 .waiting-box strong { display: block; margin-bottom: 3px; font-size: 14px; }
 .waiting-box p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
-.mobile-dock { position: fixed; z-index: 5; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border: 1px solid var(--line-strong); border-radius: 30px; background: rgba(21, 22, 30, 0.96); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); }
-.mobile-dock a { min-width: 82px; display: grid; justify-items: center; gap: 3px; padding: 8px 9px; border-radius: 22px; color: var(--muted); font-size: 10px; font-weight: 600; }
+.mobile-dock { position: fixed; z-index: 5; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(calc(100% - 20px), 380px); display: flex; justify-content: space-around; gap: 2px; padding: 5px; border: 1px solid var(--line-strong); border-radius: 30px; background: rgba(21, 22, 30, 0.96); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42); }
+.mobile-dock a { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 3px; padding: 8px 9px; border-radius: 22px; color: var(--muted); font-size: 10px; font-weight: 600; }
 .mobile-dock a.active { color: var(--yellow); background: var(--elevated); }
 .mobile-dock svg { width: 17px; height: 17px; }
-@media (min-width: 681px) { .mobile-dock { display: none; } }
+@media (min-width: 721px) { .mobile-dock { display: none; } }
 
 .mobile-clock { margin: 16px 0; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--elevated); transition: border-color .2s ease, background .2s ease; }
 .mobile-clock strong { display: block; margin: 4px 0; font: 700 32px var(--mono); letter-spacing: .04em; }
@@ -485,8 +486,8 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
   .hero-copy .page-title { font-size: clamp(34px, 9.5vw, 42px); }
   .hero-copy .lede { margin: 14px 0 20px; font-size: 15px; }
   .hero-actions .button { flex: 1; min-height: 48px; padding: 0 12px; font-size: 13px; }
-  .hero-art { aspect-ratio: 3 / 4; border-radius: 22px; }
-  .content-page { padding: 28px 0 92px; }
+  .hero-art { aspect-ratio: 16 / 10; border-radius: 22px; }
+  .content-page { padding: 28px 0 calc(96px + env(safe-area-inset-bottom)); }
   .page-title { font-size: 32px; }
   .rules-layout { grid-template-columns: 1fr; gap: 22px; }
   .deck-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -495,11 +496,11 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
   .playing-card { min-height: 360px; padding: 22px; }
   .word-list li { min-height: 54px; font-size: 15px; }
   .content-footer { gap: 12px; align-items: stretch; flex-direction: column; }
-  .form-card { margin: 28px auto; padding: 22px; border-radius: 18px; }
-  .room-page { padding: 20px 0 40px; }
+  .form-card { margin: 28px auto calc(96px + env(safe-area-inset-bottom)); padding: 22px; border-radius: 18px; }
+  .room-page { padding: 20px 0 calc(96px + env(safe-area-inset-bottom)); }
   .invite-unified { padding: 18px; }
   .invite-unified-main { justify-content: center; text-align: center; }
-  .invite-code-block { display: flex; flex-direction: column; align-items: center; }
+  .invite-code-block { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; }
   .team-matchup { grid-template-columns: 1fr; gap: 10px; }
   .matchup-vs { margin: 0 auto; width: 36px; height: 36px; }
   .settings-grid { grid-template-columns: 1fr; }
@@ -719,9 +720,21 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 @media (max-width: 720px) {
   .board-row { gap: 5px; }
   .tile-arrow { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .howto-section { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .content-page { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .room-page { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .player-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .form-card { margin-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .deck-switcher { width: 100%; }
+  .deck-switcher .button { flex: 1 1 auto; min-width: 0; font-size: 12px; padding: 0 10px; }
+  .invite-unified-main { flex-direction: column; gap: 18px; }
+  .invite-code-block { flex: none; min-width: 0; width: 100%; align-items: center; }
+  .invite-code-block .row { justify-content: center; flex-wrap: nowrap; }
+  .room-code { font-size: clamp(28px, 9vw, 44px); white-space: nowrap; }
+  .mini-btn { min-width: 36px; height: 36px; font-size: 14px; }
+  .mobile-room-code { font-size: 11px; color: var(--muted); }
+  .hero-art { aspect-ratio: 16 / 10; }
 }
 
 /* ===== Mobile-First Home: Como Jogar & Regras da Casa ===== */
@@ -1105,4 +1118,11 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 .m-tile.is-landed {
   animation: tileLandPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   z-index: 3;
+}
+
+@media (max-width: 380px) {
+  .m-tile.is-start .m-tile-num,
+  .m-tile.is-finish .m-tile-num { display: none; }
+  .m-tile-flag { font-size: 6.5px; margin-top: 8px; }
+  .m-pawn { width: 18px; height: 18px; font-size: 9px; }
 }
