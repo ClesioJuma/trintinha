@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const ALLOWED_FILES = ["index.html", "style.css", "app.js", "qr.js"];
+const ALLOWED_FILES = ["index.html", "style.css", "app.js", "qr.js", "dice3d.js"];
 
 const HEADERS_CONTENT = `/*
   X-Content-Type-Options: nosniff
@@ -23,6 +23,9 @@ const HEADERS_CONTENT = `/*
   Cache-Control: no-store
 
 /qr.js
+  Cache-Control: no-store
+
+/dice3d.js
   Cache-Control: no-store
 
 /assets/*

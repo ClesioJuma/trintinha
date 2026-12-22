@@ -723,3 +723,386 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ===== Mobile-First Home: Como Jogar & Regras da Casa ===== */
+.howto-anchor {
+  border-color: transparent;
+  background: transparent;
+  color: var(--yellow);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.howto-anchor:hover:not(:disabled) {
+  background: rgba(242, 194, 46, 0.08);
+  color: #ffcf3d;
+}
+.howto-section {
+  padding: 36px 0 72px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+.howto-head {
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+.section-heading {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.howto-head .lede {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.howto-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.howto-card {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 18px 20px;
+  align-items: start;
+}
+.howto-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+.howto-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.howto-example {
+  margin-top: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.howto-formula {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 700 13px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.formula-pill {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--elevated);
+}
+.formula-pill.is-ok { color: #fafafa; border-color: rgba(255, 255, 255, 0.2); }
+.formula-pill.is-dice { color: var(--yellow); border-color: rgba(242, 194, 46, 0.35); background: rgba(242, 194, 46, 0.08); }
+.formula-pill.is-result { color: #052e1f; background: var(--emerald); border-color: var(--emerald); }
+.formula-op { color: var(--quiet); font-weight: 800; }
+
+.house-rules-box {
+  margin-top: 14px;
+  padding: 20px;
+}
+.house-rules-head h3 {
+  margin: 6px 0 14px;
+  font-size: 19px;
+}
+.house-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.house-rule-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+}
+.house-rule-item strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.house-rule-item span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.howto-cta-row {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== Trilha Mobile Serpentina 5x7 ===== */
+.mobile-board-track {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.m-board-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.m-tile {
+  position: relative;
+  min-height: 54px;
+  padding: 5px 4px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.m-tile.tile-blue { background: #1493e5; color: #062138; }
+.m-tile.tile-yellow { background: #f4c82d; color: #362800; }
+.m-tile.is-start { background: #1493e5; border-color: #ffffff; }
+.m-tile.is-finish { background: #1493e5; border-color: #ffffff; }
+.m-tile.current {
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px rgba(244, 200, 45, 0.95);
+  z-index: 2;
+}
+.m-tile-num {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font: 800 9px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+.m-tile-arrow {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font: 800 9px/1 var(--mono);
+  opacity: 0.65;
+}
+.m-tile-flag {
+  font: 800 7.5px/1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #062138;
+  margin-top: 10px;
+}
+.m-tile-flag.is-finish {
+  background: #f4c82d;
+  color: #09090b;
+}
+.m-tile-stamp {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  opacity: 0.34;
+  pointer-events: none;
+}
+.m-tile.tile-blue .m-tile-stamp { color: #06385e; }
+.m-tile.tile-yellow .m-tile-stamp { color: #8b4502; }
+.m-pawn-rack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: auto;
+  min-height: 22px;
+}
+.m-pawn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font: 800 10px var(--display);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.m-pawn.coral { background: #ef4444; color: #ffffff; }
+.m-pawn.emerald { background: #10b981; color: #052e1f; }
+
+.player-board-drawer {
+  margin-top: 12px;
+  padding: 12px;
+}
+.player-board-drawer .mobile-board-track {
+  display: flex;
+}
+
+@media (max-width: 720px) {
+  .classic-board-rail { display: none; }
+  .mobile-board-track { display: flex; }
+  .howto-steps { grid-template-columns: 1fr; }
+  .howto-example { flex-direction: column; align-items: flex-start; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .howto-anchor { flex: 1 1 100%; min-height: 40px; }
+}
+
+/* ===== Palco do Dado 3D ===== */
+.dice-arena {
+  margin: 18px 0 8px;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at 50% 42%, rgba(244, 200, 45, 0.11), rgba(17, 17, 20, 0.92) 70%);
+  border: 1px solid var(--line-strong);
+}
+.dice-stage-slot {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.dice-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dice-arena-status {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 22px;
+}
+.dice-rolling-label {
+  color: var(--yellow);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+.dice-result-num {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: #09090b;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fallback CSS 3D cube */
+.dice-scene {
+  width: 96px;
+  height: 96px;
+  perspective: 420px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dice-cube {
+  width: 78px;
+  height: 78px;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.dice-face {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
+  border: 2px solid #d4d4d8;
+  background: #fafafa;
+  color: #111114;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+.dice-face[data-val="2"] {
+  background: #f4c82d;
+  border-color: #ca9a08;
+  color: #09090b;
+}
+.dice-pips { width: 56px; height: 56px; }
+.face-front  { transform: translateZ(39px); }
+.face-back   { transform: rotateY(180deg) translateZ(39px); }
+.face-right  { transform: rotateY(90deg) translateZ(39px); }
+.face-left   { transform: rotateY(-90deg) translateZ(39px); }
+.face-top    { transform: rotateX(90deg) translateZ(39px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(39px); }
+.dice-shadow {
+  position: absolute;
+  bottom: -14px;
+  width: 70px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(5px);
+}
+.dice-stage.is-rolling .dice-shadow {
+  transform: scale(0.8);
+  opacity: 0.6;
+}
+@media (max-width: 720px) {
+  .dice-stage-slot { height: 150px; }
+  .button { min-height: 48px; }
+}
+
+/* ===== Tabuleiro visível para todos & animações de transição de casa ===== */
+.player-board-inline {
+  margin-top: 16px;
+  padding: 12px;
+}
+.player-board-inline .mobile-board-track {
+  display: flex;
+}
+
+@keyframes pawnHop {
+  0%   { transform: translateY(-16px) scale(0.7); opacity: 0.4; }
+  45%  { transform: translateY(3px) scale(1.18); opacity: 1; }
+  70%  { transform: translateY(-6px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes tileTrailGlow {
+  0%   { filter: brightness(1.0); }
+  35%  { filter: brightness(1.38); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 14px rgba(244, 200, 45, 0.7); }
+  100% { filter: brightness(1.0); }
+}
+
+@keyframes tileLandPop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.08); box-shadow: 0 0 0 3px #ffffff, 0 0 18px rgba(244, 200, 45, 0.9); }
+  100% { transform: scale(1); }
+}
+
+.pawn.is-arriving,
+.m-pawn.is-arriving {
+  animation: pawnHop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.board-tile.is-trail,
+.m-tile.is-trail {
+  animation: tileTrailGlow 0.9s ease-out both;
+}
+
+.board-tile.is-landed,
+.m-tile.is-landed {
+  animation: tileLandPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 3;
+}

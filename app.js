@@ -91,6 +91,11 @@ let hostCardTurnKey = "";
 let showClaimQr = false;
 let showLobbySettings = false;
 let lobbySettingsDraft = null;
+let lastBoardPositions = null;
+let boardMoveEffects = {}; // { leoes: { from, to, until }, panteras: { from, to, until } }
+let diceInstance = null;
+let diceStageEl = null;
+let diceAnimState = { phase: "idle", value: null, roundKey: "" };
 
 // Relative clock state (immune to client/server clock skew)
 let clockAnchorMs = 0;
@@ -130,6 +135,19 @@ function playEndSound() {
   beep(520, 0.14, 0.09);
   setTimeout(() => beep(390, 0.24, 0.09), 150);
   if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+}
+
+function playDiceRollSound() {
+  if (!soundEnabled) return;
+  beep(280, 0.04, 0.04);
+  setTimeout(() => beep(340, 0.04, 0.04), 80);
+  setTimeout(() => beep(310, 0.04, 0.04), 160);
+}
+
+function playDiceLandSound() {
+  if (!soundEnabled) return;
+  beep(520, 0.07, 0.07);
+  setTimeout(() => beep(740, 0.11, 0.06), 70);
 }
 
 function syncClockAnchor(room) {
@@ -358,6 +376,46 @@ function dock(active = "room", roomHref = "#/home") {
   return `<nav class="mobile-dock" aria-label="Atalhos"><a class="${active === "room" ? "active" : ""}" href="${esc(href)}">${icon("users", 17)}Sala</a><a class="${active === "decks" ? "active" : ""}" href="#/decks">${icon("card", 17)}Baralhos</a><a class="${active === "rules" ? "active" : ""}" href="#/rules">${icon("book", 17)}Regras</a></nav>`;
 }
 
+function howToPlayMarkup() {
+  const steps = [
+    ["01", "Cria ou entra", "O anfitrião abre a sala e partilha o código ou QR. Cada jogador entra no seu telemóvel."],
+    ["02", "Duas equipas", "Divide o grupo em duas equipas (mínimo 2 por equipa, ou 1 no Modo Treino)."],
+    ["03", "30s para 5 pistas", "Quem descreve toca em Abrir carta (inicia 30s), vê a carta (azul ou amarela) e marca cada palavra acertada sem dizer a palavra."],
+    ["04", "Dado 0–2 e Meta 35", "No fim dos 30s, lança-se o dado 3D. A equipa avança (acertos − dado). Quem chegar primeiro à casa 35 vence."],
+  ];
+  return `
+    <div class="howto-steps">
+      ${steps.map(([num, title, copy]) => `
+        <article class="panel howto-card">
+          <span class="rule-number">${num}</span>
+          <div><h3>${title}</h3><p>${copy}</p></div>
+        </article>`).join("")}
+    </div>
+    <div class="panel howto-example">
+      <span class="label-mono">Exemplo rápido de pontuação</span>
+      <div class="howto-formula">
+        <span class="formula-pill is-ok">4 acertos</span>
+        <span class="formula-op">−</span>
+        <span class="formula-pill is-dice">dado 1</span>
+        <span class="formula-op">=</span>
+        <span class="formula-pill is-result">avanças 3 casas</span>
+      </div>
+    </div>
+    <div class="panel house-rules-box">
+      <div class="house-rules-head">
+        <span class="label-mono">Regras da casa / Personalização</span>
+        <h3>Adapta ao jeito do teu grupo</h3>
+      </div>
+      <div class="house-rules-grid">
+        <div class="house-rule-item"><strong>Nomes das equipas</strong><span>Muda em Configurar sala no Lobby.</span></div>
+        <div class="house-rule-item"><strong>Baralho PT / EN / Mix</strong><span>Internacional PT, EN ou 50/50 com selo na carta.</span></div>
+        <div class="house-rule-item"><strong>Modo Treino (1/equipa)</strong><span>Ideal para testar ou jogar a dois.</span></div>
+        <div class="house-rule-item"><strong>Anfitrião flexível</strong><span>Fica só no ecrã grande ou também joga.</span></div>
+        <div class="house-rule-item"><strong>Dado físico manual</strong><span>Botões 0, 1 e 2 disponíveis se usarem dado real.</span></div>
+      </div>
+    </div>`;
+}
+
 function homePage() {
   const last = loadLastSession();
   const resumeBanner = last
@@ -370,23 +428,32 @@ function homePage() {
       <div class="hero-copy">
         <p class="eyebrow">${isLanMode() ? "Maputo · Rede local" : "Maputo · Jogo de equipas"}</p>
         <h1 class="page-title">30 segundos.<br>Cinco pistas.</h1>
-        <p class="lede">Descreve sem dizer a palavra. A tua equipa tenta adivinhar; cada acerto move o peão até à meta.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#/create">Criar sala</a><a class="button button-secondary" href="#/join">Entrar com código</a></div>
-        <p class="hero-meta">30s por turno · 2 equipas · Casa 35 · Internacional PT, EN &amp; Mix</p>
+        <p class="lede">O jogo dos 30 segundos no telemóvel: cria a sala, entra com código ou QR, descreve as 5 palavras e lança o dado 3D até à casa 35.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#/create">Criar sala</a>
+          <a class="button button-secondary" href="#/join">Entrar com código</a>
+          <a class="button button-quiet howto-anchor" href="#como-jogar" data-action="scroll-howto">Como jogar ↓</a>
+        </div>
+        <p class="hero-meta">30s por turno · 2 equipas · Casa 35 · PT, EN &amp; Mix</p>
       </div>
       <div class="hero-art">
         <picture>
           <source media="(max-width: 680px)" srcset="/assets/hero-mobile.jpg">
-          <img src="/assets/hero-party.jpg" alt="Amigos reunidos no sofá a jogar TRINTINHA">
+          <img src="/assets/hero-party.jpg" alt="Amigos reunidos a jogar TRINTINHA">
         </picture>
       </div>
     </section>
-    <section class="round-strip" aria-label="Como funciona uma ronda">
-      <div class="round-step"><span class="step-num">01</span><div><strong>Prepara</strong><span>Quem descreve toca em "Começar 30s".</span></div></div>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <div class="round-step"><span class="step-num">02</span><div><strong>Descreve</strong><span>Marca as palavras em qualquer ordem.</span></div></div>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <div class="round-step"><span class="step-num">03</span><div><strong>Avança</strong><span>Lança o dado (0–2) e segue na trilha.</span></div></div>
+    <section id="como-jogar" class="howto-section" aria-label="Como jogar">
+      <div class="howto-head">
+        <p class="eyebrow">Como jogar</p>
+        <h2 class="section-heading">Quatro passos para começar a partida</h2>
+        <p class="lede">Sem instalar nada. Tudo acontece no navegador, com cartas privadas no telemóvel de quem descreve.</p>
+      </div>
+      ${howToPlayMarkup()}
+      <div class="howto-cta-row">
+        <a class="button button-primary" href="#/create">Criar sala agora</a>
+        <a class="button button-secondary" href="#/decks">Ver baralhos</a>
+      </div>
     </section>`);
 }
 
@@ -429,18 +496,14 @@ function joinPage(prefill = "") {
 }
 
 function rulesPage() {
-  const rules = [
-    ["01", "Prepara o turno", "Quando for a vez da equipa, quem descreve toca em \"Começar 30s\" para revelar a carta e iniciar o relógio."],
-    ["02", "1 carta, 5 pistas em qualquer ordem", "Descreve sem dizer a palavra nem soletrar. Toca em cada palavra acertada para marcar ou desmarcar."],
-    ["03", "Cor da carta pela casa", "Casa ímpar puxa carta azul; casa par puxa carta amarela."],
-    ["04", "Dado de handicap (0–2) e casa 35", "No fim dos 30s, lança-se o dado. A equipa avança (acertos − handicap). A primeira a chegar à casa 35 vence."],
-  ];
-  return shell(`<section class="content-page rules-layout">
-    <div class="rules-intro"><p class="eyebrow">Regras da mesa</p><h1 class="page-title">Rápido de explicar.<br>Fácil de querer outra ronda.</h1>
-      <p class="lede">Mínimo de 2 jogadores por equipa (ou 1 no modo treino). O anfitrião pode jogar ou ficar só no ecrã grande.</p>
-      <div class="panel panel-elevated rules-clock">${icon("clock", 26)}<strong style="font-size:22px">30 segundos · 5 pistas</strong></div>
+  return shell(`<section class="content-page">
+    <div class="howto-head" style="margin-bottom:28px">
+      <p class="eyebrow">Regras da mesa</p>
+      <h1 class="page-title">Rápido de explicar.<br>Fácil de querer outra ronda.</h1>
+      <p class="lede">Mínimo de 2 jogadores por equipa (ou 1 no Modo Treino). O anfitrião pode jogar ou ficar só no ecrã grande.</p>
+      <div class="panel panel-elevated rules-clock" style="display:inline-flex;margin-top:18px">${icon("clock", 22)}<strong style="font-size:18px">30 segundos · 5 pistas · Casa 35</strong></div>
     </div>
-    <div class="rule-list">${rules.map(([n, title, copy]) => `<article class="panel rule-card"><span class="rule-number">${n}</span><div><h3>${title}</h3><p>${copy}</p></div></article>`).join("")}</div>
+    ${howToPlayMarkup()}
   </section>${dock("rules")}`);
 }
 
@@ -455,6 +518,9 @@ async function decksPage() {
     return shell(`<section class="content-page"><p class="eyebrow">Baralhos</p><h1 class="page-title">As cartas não carregaram.</h1><p class="lede">${esc(error.message)}</p><a class="button button-secondary" href="#/home">Voltar</a></section>`);
   }
   const cards = info.cards || [];
+  if (!cards.length) {
+    return shell(`<section class="content-page"><p class="eyebrow">Baralhos</p><h1 class="page-title">Sem cartas disponíveis.</h1><p class="lede">Este baralho está vazio neste momento. Tenta outro baralho.</p><a class="button button-secondary" href="#/home">Voltar</a></section>${dock("decks")}`);
+  }
   const meta = DECK_META[deckIdView] || DECK_META[DEFAULT_DECK_ID];
   const blueCard = cards[(deckCardIndex * 2) % cards.length];
   const yellowCard = cards[(deckCardIndex * 2 + 1) % cards.length];
@@ -664,6 +730,86 @@ const TILE_ICONS = {
   34: `<path d="M4 17l4-10 4 5 4-6 4 11M7 17h10"/>`, // ponte / horizonte
 };
 
+function tileMoveClasses(n) {
+  const now = Date.now();
+  const classes = [];
+  for (const [teamId, eff] of Object.entries(boardMoveEffects)) {
+    if (!eff || now > eff.until) continue;
+    const min = Math.min(eff.from, eff.to);
+    const max = Math.max(eff.from, eff.to);
+    if (n === eff.to) classes.push("is-landed");
+    else if (n >= min && n <= max) classes.push("is-trail");
+  }
+  return classes.join(" ");
+}
+
+function pawnMoveClass(teamId, n) {
+  const eff = boardMoveEffects[teamId];
+  if (!eff || Date.now() > eff.until || eff.to !== n) return "";
+  return "is-arriving";
+}
+
+function recordBoardMove(room) {
+  if (!room?.positions) return;
+  if (!lastBoardPositions || lastBoardPositions.code !== room.code) {
+    lastBoardPositions = {
+      code: room.code,
+      leoes: room.positions.leoes,
+      panteras: room.positions.panteras,
+    };
+    boardMoveEffects = {};
+    return;
+  }
+  const now = Date.now();
+  for (const teamId of ["leoes", "panteras"]) {
+    const prev = lastBoardPositions[teamId];
+    const next = room.positions[teamId];
+    if (typeof prev === "number" && typeof next === "number" && next !== prev) {
+      boardMoveEffects[teamId] = { from: prev, to: next, until: now + 1400 };
+    }
+    lastBoardPositions[teamId] = next;
+  }
+}
+
+function mobileBoard(room) {
+  const teams = getTeams(room);
+  const rows = [];
+  for (let r = 0; r < 7; r += 1) {
+    const start = r * 5 + 1;
+    const nums = [start, start + 1, start + 2, start + 3, start + 4];
+    const reversed = r % 2 === 1;
+    const displayNums = reversed ? [...nums].reverse() : nums;
+    const tiles = displayNums.map((n, col) => {
+      const tokens = Object.keys(teams)
+        .filter((teamId) => room.positions[teamId] === n)
+        .map((teamId) => {
+          const initial = (teams[teamId].name || teamId).trim().replace(/^Os\s+|^As\s+/i, "").charAt(0).toUpperCase() || "?";
+          return `<span class="m-pawn ${teams[teamId].color} ${pawnMoveClass(teamId, n)}" title="${esc(teams[teamId].name)}">${esc(initial)}</span>`;
+        })
+        .join("");
+      const current = Object.keys(teams).includes(room.activeTeamId) && room.positions[room.activeTeamId] === n;
+      const parity = n % 2 === 1 ? "tile-blue" : "tile-yellow";
+      const isStart = n === 1;
+      const isFinish = n === 35;
+      const stampSvg = (!isStart && !isFinish && TILE_ICONS[n])
+        ? `<svg class="m-tile-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_ICONS[n]}</svg>`
+        : "";
+      const isEndOfRow = (!reversed && col === 4) || (reversed && col === 0);
+      const arrow = n === 35 ? "" : (isEndOfRow ? "↓" : (reversed ? "←" : "→"));
+      const flag = isStart ? `<span class="m-tile-flag">INÍCIO</span>` : (isFinish ? `<span class="m-tile-flag is-finish">META</span>` : "");
+      return `<div class="m-tile ${parity} ${current ? "current" : ""} ${isStart ? "is-start" : ""} ${isFinish ? "is-finish" : ""} ${tileMoveClasses(n)}" style="--tile-step:${n}" aria-label="Casa ${n}${isStart ? " início" : isFinish ? " meta" : ""}">
+        <span class="m-tile-num">${String(n).padStart(2, "0")}</span>
+        ${flag}
+        ${stampSvg}
+        ${arrow ? `<span class="m-tile-arrow" aria-hidden="true">${arrow}</span>` : ""}
+        <span class="m-pawn-rack">${tokens}</span>
+      </div>`;
+    }).join("");
+    rows.push(`<div class="m-board-row">${tiles}</div>`);
+  }
+  return `<div class="mobile-board-track" aria-label="Trilha mobile 35 casas">${rows.join("")}</div>`;
+}
+
 function board(room) {
   const teams = getTeams(room);
   const tilesHtml = BOARD_PATH.map(([n, col, row]) => {
@@ -671,7 +817,7 @@ function board(room) {
       .filter((teamId) => room.positions[teamId] === n)
       .map((teamId) => {
         const initial = (teams[teamId].name || teamId).trim().replace(/^Os\s+|^As\s+/i, "").charAt(0).toUpperCase() || "?";
-        return `<span class="pawn ${teams[teamId].color}" title="${esc(teams[teamId].name)}">${esc(initial)}</span>`;
+        return `<span class="pawn ${teams[teamId].color} ${pawnMoveClass(teamId, n)}" title="${esc(teams[teamId].name)}">${esc(initial)}</span>`;
       })
       .join("");
     const current = Object.keys(teams).includes(room.activeTeamId) && room.positions[room.activeTeamId] === n;
@@ -686,7 +832,7 @@ function board(room) {
       : isFinish
         ? `<span class="tile-center-label">${icon("trophy", 12)}<span>META</span></span>`
         : "";
-    return `<div class="board-tile ${parity} ${current ? "current" : ""} ${isStart ? "is-start" : ""} ${isFinish ? "finish is-finish" : ""}" style="grid-column:${col + 1};grid-row:${row + 1}" aria-label="Casa ${n}${isStart ? " início" : isFinish ? " meta" : ""}">
+    return `<div class="board-tile ${parity} ${current ? "current" : ""} ${isStart ? "is-start" : ""} ${isFinish ? "finish is-finish" : ""} ${tileMoveClasses(n)}" style="grid-column:${col + 1};grid-row:${row + 1};--tile-step:${n}" aria-label="Casa ${n}${isStart ? " início" : isFinish ? " meta" : ""}">
       <span class="tile-num">${String(n).padStart(2, "0")}</span>
       ${stampSvg}
       ${centerLabel}
@@ -697,7 +843,7 @@ function board(room) {
     <div class="board-wing left-wing" aria-hidden="true"><span>TRINTINHA</span></div>
     <div class="board-wing right-wing" aria-hidden="true"><span>TRINTINHA</span></div>
     ${tilesHtml}
-  </div>`;
+  </div>${mobileBoard(room)}`;
 }
 
 function interactiveCardMarkup(room) {
@@ -741,10 +887,10 @@ function hostTurnReady(room) {
         <div class="row space-between"><span class="eyebrow" style="margin:0">Preparar turno</span><span class="${team.color}-text">${esc(team.name)}</span></div>
         <div class="score-mini">${Object.keys(teams).map((id) => `<div class="score-box"><span>${esc(teams[id].name)}</span><strong class="${teams[id].color}-text">${room.positions[id]}</strong></div>`).join("")}</div>
         <h2>É a vez de ${esc(room.activePlayerName)}</h2>
-        <p>${isHostDescriber ? "É a tua vez! Afasta a tela dos adversários e toca em Começar 30s." : "O relógio só arranca quando quem descreve estiver pronto."}</p>
-        <div class="reserved-card">${icon("clock", 20)}<div><strong>30 segundos parados</strong><span>Carta ${color === "blue" ? "azul" : "amarela"} pronta a ser revelada.</span></div></div>
+        <p>${isHostDescriber ? "É a tua vez! Afasta a tela dos adversários e abre a carta para iniciar os 30s." : `O relógio de 30s arranca assim que ${esc(room.activePlayerName)} abrir a carta no telemóvel.`}</p>
+        <div class="reserved-card">${icon("clock", 20)}<div><strong>30 segundos parados</strong><span>Carta ${color === "blue" ? "azul" : "amarela"} fechada e pronta para abrir.</span></div></div>
         <div class="turn-actions">
-          <button class="button button-primary button-wide" data-action="turn-start">${icon("play", 18)}Começar 30s</button>
+          <button class="button button-primary button-wide" data-action="turn-start">${icon("play", 18)}${isHostDescriber ? "Abrir carta (inicia 30s)" : "Abrir turno por aqui"}</button>
           <button class="button button-quiet button-wide" data-action="turn-skip">${icon("skip", 16)}Saltar turno</button>
         </div>
       </aside>
@@ -807,20 +953,30 @@ function hostResult(room) {
   const team = teams[room.activeTeamId];
   const rolled = summary.handicapRolled && summary.handicap !== null;
   const handicapVal = rolled ? summary.handicap : null;
-  const projected = handicapVal !== null ? Math.max(0, summary.correct - handicapVal) : null;
+  const roundKey = `${room.code}:${room.roundNumber}:${room.activeTeamId}`;
+  const isAnimating = diceAnimState.roundKey === roundKey && (diceAnimState.phase === "spinning" || diceAnimState.phase === "landing");
+  const displayVal = isAnimating ? null : handicapVal;
+  const projected = displayVal !== null ? Math.max(0, summary.correct - displayVal) : null;
+  const confirmDisabled = !rolled || isAnimating;
 
   return `<div class="shell">${hostTopbar(room)}<section class="panel result-panel">
     <p class="eyebrow">Fim da ronda · ${esc(team.name)}</p><h1>Boa ronda, ${esc(room.activePlayerName)}.</h1>
-    <p class="lede" style="font-size:14px">Lança o dado de handicap (0–2) e confirma o avanço na trilha.</p>
+    <p class="lede" style="font-size:14px">Lança o dado 3D de handicap (0–2) e confirma o avanço na trilha.</p>
+    <div class="dice-arena panel panel-elevated">
+      <div id="dice-stage-slot" class="dice-stage-slot"></div>
+      <div class="dice-arena-status" id="dice-status-text">
+        ${isAnimating ? `<span class="dice-rolling-label">A lançar dado…</span>` : (rolled ? `<span>Saiu <strong class="dice-result-num">${handicapVal}</strong> no dado</span>` : `<span class="muted">Pronto para lançar</span>`)}
+      </div>
+    </div>
     <div class="result-detail"><span>Palavras acertadas</span><strong>${summary.correct} / ${summary.total}</strong></div>
     <div class="result-detail"><span>Não acertadas</span><strong>${summary.missed}</strong></div>
-    <p class="label-mono" style="margin-top:24px">Dado de handicap</p>
+    <p class="label-mono" style="margin-top:20px">Dado de handicap</p>
     <div class="handicap-roll-row">
-      <button class="button button-primary" data-action="roll-handicap">${icon("dice", 18)}${rolled ? `Voltar a lançar (saiu ${handicapVal})` : "Lançar dado"}</button>
-      <div class="handicap-options" role="group" aria-label="Ajuste manual se usarem dado físico">${[0, 1, 2].map((n) => `<button class="handicap-option" data-action="confirm-score-manual" data-value="${n}" title="Usar dado físico: ${n}" aria-pressed="${handicapVal === n}">${n}</button>`).join("")}</div>
+      <button class="button button-primary" id="btn-roll-handicap" data-action="roll-handicap" ${isAnimating ? "disabled" : ""}>${icon("dice", 18)}${isAnimating ? "A rodar…" : (rolled ? `Voltar a lançar (saiu ${handicapVal})` : "Lançar dado")}</button>
+      <div class="handicap-options" role="group" aria-label="Ajuste manual se usarem dado físico">${[0, 1, 2].map((n) => `<button class="handicap-option" data-action="confirm-score-manual" data-value="${n}" title="Usar dado físico: ${n}" aria-pressed="${displayVal === n}" ${isAnimating ? "disabled" : ""}>${n}</button>`).join("")}</div>
     </div>
-    <div class="panel panel-elevated result-detail"><span>Avanço de ${esc(team.name)}</span><strong class="${team.color}-text">${projected !== null ? `${projected} ${projected === 1 ? "casa" : "casas"}` : "Lança o dado"}</strong></div>
-    <button class="button button-primary button-wide" style="margin-top:20px" data-action="confirm-score" ${rolled ? "" : "disabled"}>Confirmar e continuar ${icon("arrow", 17)}</button>
+    <div class="panel panel-elevated result-detail"><span>Avanço de ${esc(team.name)}</span><strong id="dice-projected-text" class="${team.color}-text">${projected !== null ? `${projected} ${projected === 1 ? "casa" : "casas"}` : (isAnimating ? "A calcular…" : "Lança o dado")}</strong></div>
+    <button class="button button-primary button-wide" id="btn-confirm-score" style="margin-top:20px" data-action="confirm-score" ${confirmDisabled ? "disabled" : ""}>Confirmar e continuar ${icon("arrow", 17)}</button>
     <p class="helper" style="margin-top:10px;text-align:center">Ou clica em 0, 1 ou 2 acima se estiverem a usar um dado físico.</p>
   </section></div>`;
 }
@@ -872,6 +1028,15 @@ function playerWaiting(room, me) {
   </section>${dock("room", `#/player/${encodeURIComponent(room.code)}`)}`);
 }
 
+function playerBoardDrawerMarkup(room) {
+  return `<div class="player-board-inline panel">
+    <div class="row space-between" style="margin-bottom:10px">
+      <span class="label-mono">Trilha · 35 casas</span>
+    </div>
+    ${mobileBoard(room)}
+  </div>`;
+}
+
 function playerInGame(room, me) {
   const teams = getTeams(room);
   const teamId = me.teamId;
@@ -882,7 +1047,7 @@ function playerInGame(room, me) {
 
   if (room.status === "finished") {
     const winner = teams[room.winner] || teams.leoes;
-    return playerShell(`<section class="player-content"><div class="winner-frame winner-frame-mobile"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória"></div><p class="eyebrow">Partida terminada</p><h1 class="page-title">${esc(winner.name)} venceu!</h1><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div><p class="helper" style="text-align:center">Se o anfitrião iniciar revanche, voltas automaticamente à sala.</p><a class="button button-secondary button-wide" style="margin-top:12px" href="#/home">Voltar ao início</a></section>`);
+    return playerShell(`<section class="player-content"><div class="winner-frame winner-frame-mobile"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória"></div><p class="eyebrow">Partida terminada</p><h1 class="page-title">${esc(winner.name)} venceu!</h1><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>${playerBoardDrawerMarkup(room)}<p class="helper" style="text-align:center">Se o anfitrião iniciar revanche, voltas automaticamente à sala.</p><a class="button button-secondary button-wide" style="margin-top:12px" href="#/home">Voltar ao início</a></section>`);
   }
 
   if (room.status === "turnReady") {
@@ -892,8 +1057,9 @@ function playerInGame(room, me) {
         <p class="eyebrow">Ronda ${String(room.roundNumber).padStart(2, "0")} · É a tua vez</p>
         <h1 class="page-title">Prepara-te, ${esc(me.name)}!</h1>
         <p class="lede">Carta <strong>${color === "blue" ? "azul" : "amarela"}</strong> pronta. O relógio de 30s só arranca quando tocares no botão.</p>
-        <button class="button button-primary button-wide" data-action="turn-start">${icon("play", 18)}Começar 30s</button>
+        <button class="button button-primary button-wide" data-action="turn-start">${icon("play", 18)}Abrir carta (inicia 30s)</button>
         <p class="card-privacy" style="margin-top:16px">Certifica-te de que ninguém está a olhar para o teu ecrã.</p>
+        ${playerBoardDrawerMarkup(room)}
       </section>${dock("room", href)}`);
     }
     return playerShell(`<section class="player-content">
@@ -901,12 +1067,13 @@ function playerInGame(room, me) {
       <h1 class="page-title">${isSameTeam ? "Prepara-te para adivinhar!" : "A equipa adversária prepara-se."}</h1>
       <p class="lede">${isSameTeam ? `${esc(room.activePlayerName)} vai descrever para a tua equipa assim que tocar em começar.` : `${esc(room.activePlayerName)} (${esc(activeTeam.name)}) vai jogar a seguir.`}</p>
       <div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>
+      ${playerBoardDrawerMarkup(room)}
     </section>${dock("room", href)}`);
   }
 
   if (room.status === "roundResult" || room.status === "paused") {
     const waitingText = room.status === "paused" ? "A partida está pausada" : "Fim da ronda";
-    return playerShell(`<section class="player-content"><p class="eyebrow">Sala ${esc(room.code)}</p><h1 class="page-title">${waitingText}.</h1><p class="lede">${room.status === "paused" ? "O tempo está guardado. Aguarda o anfitrião retomar." : `Acertos: ${room.roundSummary?.correct ?? 0}/5. A aguardar o dado de handicap.`}</p><div class="waiting-box">${icon("clock", 19)}<div><strong>${esc(activeTeam.name)}</strong><p>${esc(room.activePlayerName || "Próximo jogador")}</p></div></div><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div></section>${dock("room", href)}`);
+    return playerShell(`<section class="player-content"><p class="eyebrow">Sala ${esc(room.code)}</p><h1 class="page-title">${waitingText}.</h1><p class="lede">${room.status === "paused" ? "O tempo está guardado. Aguarda o anfitrião retomar." : `Acertos: ${room.roundSummary?.correct ?? 0}/5. A aguardar o dado de handicap.`}</p><div class="waiting-box">${icon("clock", 19)}<div><strong>${esc(activeTeam.name)}</strong><p>${esc(room.activePlayerName || "Próximo jogador")}</p></div></div><div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>${playerBoardDrawerMarkup(room)}</section>${dock("room", href)}`);
   }
 
   if (!room.isActivePlayer) {
@@ -919,6 +1086,7 @@ function playerInGame(room, me) {
       <div class="row" style="margin:22px 0">${avatar(room.activePlayerName, activeTeam.color)}<div><strong>${esc(room.activePlayerName)}</strong><div class="${activeTeam.color}-text" style="font-size:12px;margin-top:3px">${esc(activeTeam.name)} · a descrever</div></div></div>
       <div class="mobile-clock"><span class="label-mono">Tempo da ronda</span><strong data-clock>${label}</strong><div class="progress-track"><div class="progress-fill" data-progress style="width:${progress}%;background:${activeTeam.hex}"></div></div></div>
       <div class="phone-score-list">${Object.keys(teams).map((id) => `<div class="phone-score-row"><span class="${teams[id].color}-text">${esc(teams[id].name)}</span><strong>Casa ${room.positions[id]}</strong></div>`).join("")}</div>
+      ${playerBoardDrawerMarkup(room)}
     </section>${dock("room", href)}`);
   }
 
@@ -930,6 +1098,7 @@ function playerInGame(room, me) {
     ${interactiveCardMarkup(room)}
     <p class="card-privacy">Só tu vês estas palavras. Marca ou desmarca em qualquer ordem.</p>
     <button class="button button-success button-wide" data-action="turn-end">${icon("check", 18)}Concluir ronda</button>
+    ${playerBoardDrawerMarkup(room)}
   </section>${dock("room", href)}`);
 }
 
@@ -971,6 +1140,38 @@ function updateClock() {
   }
 }
 
+function destroyDiceStage() {
+  if (diceInstance) {
+    try { diceInstance.destroy(); } catch {}
+    diceInstance = null;
+  }
+  diceStageEl = null;
+}
+
+function mountOrReuseDiceStage(room) {
+  const slot = document.getElementById("dice-stage-slot");
+  if (!slot || !window.TrintinhaDice?.mount) return;
+  const roundKey = `${room.code}:${room.roundNumber}:${room.activeTeamId}`;
+  const summary = room.roundSummary || {};
+  const val = summary.handicapRolled && summary.handicap !== null ? summary.handicap : null;
+
+  if (diceStageEl && diceInstance) {
+    slot.replaceWith(diceStageEl);
+    if (diceAnimState.roundKey !== roundKey) {
+      diceAnimState = { phase: val !== null ? "settled" : "idle", value: val, roundKey };
+      diceInstance.setStatic(val);
+    }
+    return;
+  }
+
+  diceStageEl = document.createElement("div");
+  diceStageEl.id = "dice-stage-slot";
+  diceStageEl.className = "dice-stage-slot";
+  slot.replaceWith(diceStageEl);
+  diceAnimState = { phase: val !== null ? "settled" : "idle", value: val, roundKey };
+  diceInstance = window.TrintinhaDice.mount(diceStageEl, { value: val });
+}
+
 function renderRoomState(room, role) {
   const turnKey = `${room.roundNumber}:${room.activePlayerName || ""}:${room.status}`;
   if (turnKey !== hostCardTurnKey) {
@@ -980,6 +1181,15 @@ function renderRoomState(room, role) {
   if (room.status !== "lobby" && lobbySettingsDraft?.code === room.code) {
     lobbySettingsDraft = null;
   }
+
+  // Preserve active 3D dice stage during SSE/WS updates
+  const roundKey = `${room.code}:${room.roundNumber}:${room.activeTeamId}`;
+  if (role === "host" && room.status === "roundResult" && diceAnimState.roundKey === roundKey && (diceAnimState.phase === "spinning" || diceAnimState.phase === "landing")) {
+    recordBoardMove(room);
+  syncClockAnchor(room);
+    return;
+  }
+
   const activeEl = document.activeElement;
   const focusId = activeEl && app.contains(activeEl) && ["team-leoes-name", "team-panteras-name", "lobby-deck-select", "lobby-practice"].includes(activeEl.id)
     ? activeEl.id
@@ -987,8 +1197,18 @@ function renderRoomState(room, role) {
   const selStart = focusId && typeof activeEl.selectionStart === "number" ? activeEl.selectionStart : null;
   const selEnd = focusId && typeof activeEl.selectionEnd === "number" ? activeEl.selectionEnd : null;
 
+  if (!(role === "host" && room.status === "roundResult")) {
+    destroyDiceStage();
+  }
+
+  recordBoardMove(room);
   syncClockAnchor(room);
   app.innerHTML = role === "host" ? hostView(room) : playerView(room);
+
+  if (role === "host" && room.status === "roundResult") {
+    mountOrReuseDiceStage(room);
+  }
+
   if (focusId) {
     const restored = document.getElementById(focusId);
     if (restored) {
@@ -1264,6 +1484,16 @@ app.addEventListener("click", async (event) => {
   const action = button.dataset.action;
 
   try {
+    if (action === "scroll-howto") {
+      const target = document.getElementById("como-jogar");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (action === "toggle-player-board") {
+      showPlayerBoardDrawer = !showPlayerBoardDrawer;
+      if (currentRoom) renderRoomState(currentRoom, currentRole);
+      return;
+    }
     if (action === "toggle-sound") {
       soundEnabled = !soundEnabled;
       localStorage.setItem("trintinha:sound", soundEnabled ? "on" : "off");
@@ -1376,6 +1606,7 @@ app.addEventListener("click", async (event) => {
     }
     if (action === "turn-start") {
       ensureAudio();
+      hostCardRevealed = true;
       button.disabled = true;
       await postRoom(currentCode, "turn/start");
       return;
@@ -1395,8 +1626,38 @@ app.addEventListener("click", async (event) => {
       return;
     }
     if (action === "roll-handicap") {
+      if (!currentRoom || !currentCode) return;
+      const roundKey = `${currentRoom.code}:${currentRoom.roundNumber}:${currentRoom.activeTeamId}`;
+      diceAnimState = { phase: "spinning", value: null, roundKey };
       button.disabled = true;
-      await postRoom(currentCode, "roll-handicap");
+      button.textContent = "A rodar…";
+      const confirmBtn = document.getElementById("btn-confirm-score");
+      if (confirmBtn) confirmBtn.disabled = true;
+      document.querySelectorAll(".handicap-option").forEach((el) => { el.disabled = true; });
+      const statusEl = document.getElementById("dice-status-text");
+      if (statusEl) statusEl.innerHTML = `<span class="dice-rolling-label">A lançar dado…</span>`;
+      const projEl = document.getElementById("dice-projected-text");
+      if (projEl) projEl.textContent = "A calcular…";
+      ensureAudio();
+      playDiceRollSound();
+      if (diceInstance) diceInstance.startSpin();
+      try {
+        const res = await postRoom(currentCode, "roll-handicap");
+        const nextRoom = res?.room || res;
+        const val = nextRoom?.roundSummary?.handicap ?? 0;
+        currentRoom = nextRoom;
+        diceAnimState = { phase: "landing", value: val, roundKey };
+        if (diceInstance) await diceInstance.landOn(val);
+        playDiceLandSound();
+        if (navigator.vibrate) navigator.vibrate(40);
+        diceAnimState = { phase: "settled", value: val, roundKey };
+        renderRoomState(currentRoom, currentRole);
+      } catch (err) {
+        diceAnimState = { phase: "idle", value: null, roundKey };
+        if (diceInstance) diceInstance.setStatic(null);
+        if (currentRoom) renderRoomState(currentRoom, currentRole);
+        throw err;
+      }
       return;
     }
     if (action === "confirm-score") {
@@ -1405,6 +1666,7 @@ app.addEventListener("click", async (event) => {
       return;
     }
     if (action === "confirm-score-manual") {
+      if (diceAnimState.phase === "spinning" || diceAnimState.phase === "landing") return;
       button.disabled = true;
       await postRoom(currentCode, "score", { handicap: Number(button.dataset.value) });
       return;

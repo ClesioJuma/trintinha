@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trintinha.clesio.me/schemas/card-deck.schema.json",
+  "title": "Baralho de Cartas TRINTINHA",
+  "description": "Formato oficial para adicionar cartas aos baralhos JSON do TRINTINHA.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "words"],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Identificador inteiro positivo único dentro do baralho."
+      },
+      "words": {
+        "type": "array",
+        "minItems": 5,
+        "maxItems": 5,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": "Exatamente 5 pistas não vazias e sem duplicados na mesma carta."
+      }
+    }
+  }
+}

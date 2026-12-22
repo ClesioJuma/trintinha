@@ -313,7 +313,7 @@ function createAppServer(options = {}) {
       return sendJson(res, 405, { error: "Método não permitido." });
     }
     const pathname = decodeURIComponent(url.pathname);
-    const allowed = new Set(["/", "/index.html", "/style.css", "/app.js", "/qr.js"]);
+    const allowed = new Set(["/", "/index.html", "/style.css", "/app.js", "/qr.js", "/dice3d.js"]);
     let filename;
     if (allowed.has(pathname)) {
       filename = pathname === "/" ? "index.html" : pathname.slice(1);

@@ -9,7 +9,7 @@ test("buildPublic copies only allowlisted public assets and writes _headers", ()
   buildPublic();
 
   const entries = fs.readdirSync(PUBLIC_DIR).sort();
-  assert.deepEqual(entries, ["_headers", "app.js", "assets", "index.html", "qr.js", "style.css"]);
+  assert.deepEqual(entries, ["_headers", "app.js", "assets", "dice3d.js", "index.html", "qr.js", "style.css"]);
 
   const assets = fs.readdirSync(path.join(PUBLIC_DIR, "assets")).sort();
   assert.deepEqual(assets, [
