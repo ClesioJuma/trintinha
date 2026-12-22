@@ -39,7 +39,51 @@ let serverInfo = null;
 let sseStatus = "idle"; // idle | connected | reconnecting
 let chosenTeam = null;
 let toastTimer;
-let deckIdView = "mz";
+const DEFAULT_DECK_ID = "intl-pt";
+const DECK_META = {
+  "intl-pt": {
+    id: "intl-pt",
+    label: "Internacional (PT)",
+    short: "PT",
+    count: 500,
+    selectLabel: "Internacional (PT) · 500 cartas",
+    title: "Internacional em Português",
+    description: "500 cartas (2.500 pistas) de cinema, música, desporto, ciência, comida, viagens e cultura pop, feitas para jogar em grupo.",
+  },
+  intl: {
+    id: "intl",
+    label: "Internacional (EN)",
+    short: "EN",
+    count: 500,
+    selectLabel: "Internacional (EN) · 500 cartas",
+    title: "Baralho clássico em inglês",
+    description: "500 cartas em inglês do baralho clássico, sorteadas para qualquer equipa.",
+  },
+  mix: {
+    id: "mix",
+    label: "Mix (PT + EN)",
+    short: "Mix",
+    count: 1000,
+    selectLabel: "Mix (PT + EN) · 1.000 cartas",
+    title: "Mix Internacional (PT + EN)",
+    description: "1.000 cartas equilibradas 50/50 entre português e inglês. Cada carta mostra o selo PT ou EN antes de descrever.",
+  },
+};
+
+function deckLabel(id) {
+  if (DECK_META[id]) return DECK_META[id].short;
+  if (id === "mz") return "PT-MZ";
+  return "PT";
+}
+
+function deckOptionsHtml(selectedId) {
+  const current = DECK_META[selectedId] ? selectedId : DEFAULT_DECK_ID;
+  return Object.values(DECK_META)
+    .map((deck) => `<option value="${deck.id}" ${current === deck.id ? "selected" : ""}>${esc(deck.selectLabel)}</option>`)
+    .join("");
+}
+
+let deckIdView = DEFAULT_DECK_ID;
 let deckDataCache = {};
 let deckCardIndex = 0;
 let hostCardRevealed = false;
@@ -328,7 +372,7 @@ function homePage() {
         <h1 class="page-title">30 segundos.<br>Cinco pistas.</h1>
         <p class="lede">Descreve sem dizer a palavra. A tua equipa tenta adivinhar; cada acerto move o peão até à meta.</p>
         <div class="hero-actions"><a class="button button-primary" href="#/create">Criar sala</a><a class="button button-secondary" href="#/join">Entrar com código</a></div>
-        <p class="hero-meta">30s por turno · 2 equipas · Casa 35 · PT-MZ &amp; Internacional</p>
+        <p class="hero-meta">30s por turno · 2 equipas · Casa 35 · Internacional PT, EN &amp; Mix</p>
       </div>
       <div class="hero-art">
         <picture>
@@ -360,8 +404,7 @@ function createPage() {
       <div class="field">
         <label for="deck-select">Baralho inicial</label>
         <select id="deck-select" name="deckId" class="input">
-          <option value="mz" selected>PT-MZ · 60 cartas (30 azuis + 30 amarelas)</option>
-          <option value="intl">Internacional · 500 cartas (inglês)</option>
+          ${deckOptionsHtml(DEFAULT_DECK_ID)}
         </select>
       </div>
       <button class="button button-primary button-wide" type="submit">Criar sala ${icon("arrow", 17)}</button>
@@ -412,31 +455,27 @@ async function decksPage() {
     return shell(`<section class="content-page"><p class="eyebrow">Baralhos</p><h1 class="page-title">As cartas não carregaram.</h1><p class="lede">${esc(error.message)}</p><a class="button button-secondary" href="#/home">Voltar</a></section>`);
   }
   const cards = info.cards || [];
-  let blueCard;
-  let yellowCard;
-  if (deckIdView === "mz") {
-    const blues = cards.filter((c) => c.color === "blue");
-    const yellows = cards.filter((c) => c.color === "yellow");
-    blueCard = blues[deckCardIndex % blues.length];
-    yellowCard = yellows[deckCardIndex % yellows.length];
-  } else {
-    blueCard = cards[(deckCardIndex * 2) % cards.length];
-    yellowCard = cards[(deckCardIndex * 2 + 1) % cards.length];
-  }
-  const deckLabel = deckIdView === "mz" ? "PT-MZ" : "Internacional";
-  const cardMarkup = (card, color) => `<article class="playing-card ${color}"><small>Carta ${color === "blue" ? "azul" : "amarela"} · ${deckLabel}</small><ol class="word-list">${card.words.map((word, i) => `<li><span class="word-index">${String(i + 1).padStart(2, "0")}</span><span>${esc(word)}</span></li>`).join("")}</ol></article>`;
+  const meta = DECK_META[deckIdView] || DECK_META[DEFAULT_DECK_ID];
+  const blueCard = cards[(deckCardIndex * 2) % cards.length];
+  const yellowCard = cards[(deckCardIndex * 2 + 1) % cards.length];
+  const cardMarkup = (card, color) => {
+    const langTag = card.lang ? `<span class="card-lang-badge">${esc(card.lang.toUpperCase())}</span>` : "";
+    return `<article class="playing-card card-enter ${color}"><div class="card-top-meta"><small>Carta ${color === "blue" ? "azul" : "amarela"} · ${esc(meta.short)}</small>${langTag}</div><ol class="word-list">${card.words.map((word, i) => `<li><span class="word-index">${String(i + 1).padStart(2, "0")}</span><span>${esc(word)}</span></li>`).join("")}</ol></article>`;
+  };
+  const switcherHtml = Object.values(DECK_META)
+    .map((deck) => `<button class="button button-small ${deckIdView === deck.id ? "button-primary" : "button-secondary"}" data-action="switch-deck-view" data-deck="${deck.id}">${esc(deck.label)} (${deck.count})</button>`)
+    .join("");
   return shell(`<section class="content-page">
-    <div class="content-heading row space-between" style="flex-wrap:wrap;gap:16px">
-      <div><p class="eyebrow">Baralhos disponíveis</p><h1 class="page-title">Duas cores. Uma cidade inteira.</h1><p class="lede">Cada carta junta cinco pistas. A cor acompanha a paridade da casa na trilha.</p></div>
+    <div class="content-heading row space-between decks-heading">
+      <div><p class="eyebrow">Baralhos disponíveis</p><h1 class="page-title">Duas cores. Mil possibilidades.</h1><p class="lede">Cada carta junta cinco pistas. A cor acompanha a paridade da casa na trilha.</p></div>
       <div class="deck-switcher" role="group" aria-label="Escolher baralho">
-        <button class="button button-small ${deckIdView === "mz" ? "button-primary" : "button-secondary"}" data-action="switch-deck-view" data-deck="mz">PT-MZ (60)</button>
-        <button class="button button-small ${deckIdView === "intl" ? "button-primary" : "button-secondary"}" data-action="switch-deck-view" data-deck="intl">Internacional (500)</button>
+        ${switcherHtml}
       </div>
     </div>
     <div class="deck-grid">${cardMarkup(blueCard, "blue")}${cardMarkup(yellowCard, "yellow")}
-      <aside class="deck-feature"><div class="deck-art-frame"><img src="/assets/mozambique-deck.jpg" alt="Varanda moçambicana ao pôr do sol com cartas do TRINTINHA"></div><h3>${deckIdView === "mz" ? "Sabor de Moçambique" : "Baralho clássico"}</h3><p>${deckIdView === "mz" ? "30 cartas azuis e 30 amarelas com música, bairros, gastronomia e expressões locais. Reembaralha automaticamente cada cor." : "500 cartas em inglês do baralho clássico, sorteadas para qualquer equipa."}</p><div class="panel privacy-note">${icon("book", 18)}<strong>A carta aparece só para quem descreve em jogo.</strong></div></aside>
+      <aside class="deck-feature"><div class="deck-art-frame"><img src="/assets/mozambique-deck.jpg" alt="Varanda ao pôr do sol com cartas do TRINTINHA"></div><h3>${esc(meta.title)}</h3><p>${esc(meta.description)}</p><div class="panel privacy-note">${icon("book", 18)}<strong>A carta aparece só para quem descreve em jogo.</strong></div></aside>
     </div>
-    <div class="content-footer"><span class="muted">${info.total} cartas (${deckLabel})</span><button class="button button-secondary button-small" data-action="next-deck">Ver outras cartas ${icon("arrow", 16)}</button></div>
+    <div class="content-footer"><span class="muted">${info.total} cartas (${esc(meta.label)})</span><button class="button button-secondary button-small" data-action="next-deck">Ver outras cartas ${icon("arrow", 16)}</button></div>
   </section>${dock("decks")}`);
 }
 
@@ -533,7 +572,7 @@ function hostLobby(room) {
       <div class="settings-grid">
         <div class="field"><label for="team-leoes-name">Equipa 1</label><input id="team-leoes-name" class="input input-sm" maxlength="24" value="${esc(leoesNameDraft)}"></div>
         <div class="field"><label for="team-panteras-name">Equipa 2</label><input id="team-panteras-name" class="input input-sm" maxlength="24" value="${esc(panterasNameDraft)}"></div>
-        <div class="field"><label for="lobby-deck-select">Baralho</label><select id="lobby-deck-select" class="input input-sm"><option value="mz" ${deckIdDraft === "mz" ? "selected" : ""}>PT-MZ (60 cartas)</option><option value="intl" ${deckIdDraft === "intl" ? "selected" : ""}>Internacional (500)</option></select></div>
+        <div class="field"><label for="lobby-deck-select">Baralho</label><select id="lobby-deck-select" class="input input-sm">${deckOptionsHtml(deckIdDraft)}</select></div>
         <label class="inline-toggle" style="align-self:end;min-height:44px" for="lobby-practice"><input id="lobby-practice" type="checkbox" ${practiceDraft ? "checked" : ""}><span>Modo treino (1/equipa)</span></label>
       </div>
       <div class="row" style="margin-top:14px;gap:10px;justify-content:flex-end">
@@ -604,9 +643,16 @@ function board(room) {
         : n === 35
           ? `<span class="tile-flag finish-flag">${icon("trophy", 11)}META</span>`
           : "";
+      const isEndOfRow = (reversed && col === 0) || (!reversed && col === 6);
+      const connector = n === 35
+        ? ""
+        : isEndOfRow
+          ? `<span class="tile-arrow is-down" aria-hidden="true">↓</span>`
+          : `<span class="tile-arrow ${reversed ? "is-left" : "is-right"}" aria-hidden="true">${reversed ? "←" : "→"}</span>`;
       return `<div class="board-tile ${parity} ${current ? "current" : ""} ${n === 35 ? "finish" : ""}">
         <span class="tile-head"><span class="tile-num">${String(n).padStart(2, "0")}</span>${badge}</span>
         <span class="pawn-rack">${tokens}</span>
+        ${connector}
       </div>`;
     }).join("");
     rowsHtml += `<div class="board-row ${reversed ? "is-rev" : ""}">${rowTiles}</div>`;
@@ -619,11 +665,12 @@ function interactiveCardMarkup(room) {
   const checked = room.checked || [false, false, false, false, false];
   const color = room.cardColor || (room.positions[room.activeTeamId] % 2 === 1 ? "blue" : "yellow");
   const doneCount = checked.filter(Boolean).length;
+  const langBadge = room.cardLang ? `<span class="card-lang-badge">${esc(room.cardLang.toUpperCase())}</span>` : "";
   return `
-    <article class="mobile-card ${color}">
+    <article class="mobile-card card-enter ${color}">
       <div class="row space-between">
-        <span class="label-mono" style="color:inherit">Carta ${color === "blue" ? "azul" : "amarela"} · ${room.deckId === "mz" ? "PT-MZ" : "Intl"}</span>
-        <span class="mono" style="font-size:12px;font-weight:700">${doneCount}/5 acertadas</span>
+        <span class="card-top-label">Carta ${color === "blue" ? "azul" : "amarela"} · ${esc(deckLabel(room.deckId))}${langBadge}</span>
+        <span class="mono card-progress-pill">${doneCount}/5 acertadas</span>
       </div>
       <div class="word-toggle-list" role="group" aria-label="Palavras da carta">
         ${words.map((word, index) => `
@@ -1111,7 +1158,7 @@ app.addEventListener("submit", async (event) => {
   try {
     if (form.id === "create-form") {
       const hostPlays = Boolean(values.get("hostPlays"));
-      const deckId = String(values.get("deckId") || "mz");
+      const deckId = String(values.get("deckId") || DEFAULT_DECK_ID);
       const result = await api("/api/rooms", {
         method: "POST",
         body: JSON.stringify({ hostName: values.get("hostName"), hostPlays, deckId }),
