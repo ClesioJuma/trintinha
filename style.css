@@ -685,28 +685,35 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 .classic-board-rail .pawn.emerald { background: #10b981; color: #052e1f; }
 @media (max-width: 720px) {
   .classic-board-rail {
-    gap: 4px;
-    padding: 8px;
+    gap: 3px;
+    padding: 6px;
     border-radius: 12px;
+    border-width: 1.5px;
   }
   .classic-board-rail .board-tile {
     padding: 2px;
-    border-width: 1.5px;
-    border-radius: 6px;
+    border-width: 1px;
+    border-radius: 5px;
+    gap: 1px;
   }
   .classic-board-rail .tile-num {
-    font-size: 8px;
+    font-size: 7px;
     top: 2px;
     left: 3px;
   }
-  .tile-center-label { font-size: 6.5px; letter-spacing: 0.02em; }
+  .classic-board-rail .tile-center-label { font-size: 6px; letter-spacing: 0.02em; }
   .tile-center-label svg { display: none; }
   .classic-board-rail .board-tile.is-start .tile-num,
   .classic-board-rail .board-tile.is-finish .tile-num { display: none; }
   .classic-board-rail .board-tile.is-start .tile-center-label { margin-top: -2px; }
   .classic-board-rail .board-tile.is-start .pawn-rack { margin-top: 1px; gap: 1px; }
-  .board-wing span { font-size: 10px; letter-spacing: 0.1em; }
+  .classic-board-rail .board-wing span { font-size: clamp(9px, 2.8vw, 14px); letter-spacing: 0.1em; }
   .classic-board-rail .pawn { width: 14px; height: 14px; font-size: 8px; border-width: 1px; }
+  .player-board-inline { padding: 8px; }
+}
+@media (max-width: 420px) {
+  .classic-board-rail .tile-stamp { display: none; }
+  .classic-board-rail .pawn { width: 12px; height: 12px; font-size: 7px; border-width: 1px; }
 }
 .page-title { letter-spacing: -0.035em; }
 .code-ticket { background: var(--surface); border: 1px solid var(--line-strong); }
@@ -962,8 +969,7 @@ h1, h2, h3, .page-title, .brand { font-family: var(--display); }
 }
 
 @media (max-width: 720px) {
-  .classic-board-rail { display: none; }
-  .mobile-board-track { display: flex; }
+  .mobile-board-track { display: none; }
   .howto-steps { grid-template-columns: 1fr; }
   .howto-example { flex-direction: column; align-items: flex-start; }
   .hero-actions { gap: 8px; }

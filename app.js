@@ -847,7 +847,7 @@ function board(room) {
     <div class="board-wing left-wing" aria-hidden="true"><span>TRINTINHA</span></div>
     <div class="board-wing right-wing" aria-hidden="true"><span>TRINTINHA</span></div>
     ${tilesHtml}
-  </div>${mobileBoard(room)}`;
+  </div>`;
 }
 
 function interactiveCardMarkup(room) {
@@ -917,6 +917,7 @@ function hostPlay(room) {
           <button class="button button-quiet button-wide" data-action="turn-skip">${icon("skip", 16)}Saltar este turno</button>
         </div>
       </section>
+      <article class="panel board-panel" style="margin-top:16px"><span class="label-mono">Percurso · 35 casas</span><div class="board-grid">${board(room)}</div></article>
       ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}
     </div>`;
   }
@@ -985,7 +986,9 @@ function hostResult(room) {
     <div class="panel panel-elevated result-detail"><span>Avanço de ${esc(team.name)}</span><strong id="dice-projected-text" class="${team.color}-text">${projected !== null ? `${projected} ${projected === 1 ? "casa" : "casas"}` : (isAnimating ? "A calcular…" : "Lança o dado")}</strong></div>
     <button class="button button-primary button-wide" id="btn-confirm-score" style="margin-top:20px" data-action="confirm-score" ${confirmDisabled ? "disabled" : ""}>Confirmar e continuar ${icon("arrow", 17)}</button>
     <p class="helper" style="margin-top:10px;text-align:center">Ou clica em 0, 1 ou 2 acima se estiverem a usar um dado físico.</p>
-  </section>${dock("room", `#/host/${encodeURIComponent(room.code)}`)}</div>`;
+  </section>
+  <article class="panel board-panel" style="margin-top:16px"><span class="label-mono">Percurso · 35 casas</span><div class="board-grid">${board(room)}</div></article>
+  ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}</div>`;
 }
 
 function hostFinished(room) {
@@ -999,7 +1002,9 @@ function hostFinished(room) {
         <a class="button button-secondary" href="#/create">Nova sala</a>
         <a class="button button-secondary" href="#/home">Início</a>
       </div>
-    </div><div class="winner-frame"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória do TRINTINHA"></div></section>${dock("room", `#/host/${encodeURIComponent(room.code)}`)}</div>`;
+    </div><div class="winner-frame"><img class="winner-image" src="/assets/victory.jpg" alt="Amigos a celebrar a vitória do TRINTINHA"></div></section>
+    <article class="panel board-panel" style="margin-top:16px"><span class="label-mono">Percurso final · 35 casas</span><div class="board-grid">${board(room)}</div></article>
+    ${dock("room", `#/host/${encodeURIComponent(room.code)}`)}</div>`;
 }
 
 function playerTeamPicker(room, code) {
@@ -1038,9 +1043,9 @@ function playerWaiting(room, me) {
 function playerBoardDrawerMarkup(room) {
   return `<div class="player-board-inline panel">
     <div class="row space-between" style="margin-bottom:10px">
-      <span class="label-mono">Trilha · 35 casas</span>
+      <span class="label-mono">Tabuleiro · 35 casas</span>
     </div>
-    ${mobileBoard(room)}
+    <div class="board-grid">${board(room)}</div>
   </div>`;
 }
 
