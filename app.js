@@ -30,6 +30,8 @@ const icons = {
 
 let roomStream = null;
 let currentStreamKey = "";
+let wsReconnectTimer = null;
+let wsReconnectAttempt = 0;
 let currentRoom = null;
 let currentRole = null;
 let currentCode = null;
@@ -890,12 +892,102 @@ function renderRoomState(room, role) {
   updateClock();
 }
 
+function closeRoomStream() {
+  currentStreamKey = "";
+  if (wsReconnectTimer) {
+    clearTimeout(wsReconnectTimer);
+    wsReconnectTimer = null;
+  }
+  wsReconnectAttempt = 0;
+  if (roomStream) {
+    try {
+      roomStream.close();
+    } catch {}
+    roomStream = null;
+  }
+  sseStatus = "idle";
+}
+
+function updateReconnectingBadge() {
+  if (!currentRoom) return;
+  const badge = document.querySelector(".sse-badge");
+  if (badge) {
+    badge.className = "sse-badge sse-warn";
+    const span = badge.querySelector("span");
+    if (span) span.textContent = "A reconectar…";
+  }
+}
+
 function openRoomStream(code, session) {
   const key = `${session.role}:${code}:${session.id}`;
   if (currentStreamKey === key && roomStream) return;
-  if (roomStream) roomStream.close();
+  closeRoomStream();
   currentStreamKey = key;
   sseStatus = "reconnecting";
+
+  if (serverInfo?.transport === "ws") {
+    const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const wsUrl = `${protocol}//${location.host}/api/rooms/${encodeURIComponent(code)}/ws`;
+
+    const connectWs = () => {
+      if (currentStreamKey !== key) return;
+      const ws = new WebSocket(wsUrl);
+      roomStream = ws;
+
+      ws.onopen = () => {
+        if (currentStreamKey !== key) return;
+        wsReconnectAttempt = 0;
+        const authPayload = session.role === "host"
+          ? { type: "auth", hostId: session.id }
+          : { type: "auth", playerId: session.id };
+        ws.send(JSON.stringify(authPayload));
+      };
+
+      ws.onmessage = (event) => {
+        if (currentStreamKey !== key) return;
+        let msg;
+        try {
+          msg = JSON.parse(event.data);
+        } catch {
+          return;
+        }
+        if (msg.type === "state" && msg.room) {
+          sseStatus = "connected";
+          currentRoom = msg.room;
+          renderRoomState(currentRoom, session.role);
+        } else if (msg.type === "error" && msg.error) {
+          showToast(msg.error);
+        }
+      };
+
+      ws.onerror = () => {
+        if (currentStreamKey !== key) return;
+        sseStatus = "reconnecting";
+        updateReconnectingBadge();
+      };
+
+      ws.onclose = (event) => {
+        if (currentStreamKey !== key) return;
+        roomStream = null;
+        if (event.code === 4404 || event.code === 4410) {
+          sseStatus = "idle";
+          return;
+        }
+        sseStatus = "reconnecting";
+        updateReconnectingBadge();
+        const delay = Math.min(10_000, 1000 * 2 ** wsReconnectAttempt);
+        wsReconnectAttempt += 1;
+        wsReconnectTimer = setTimeout(() => {
+          wsReconnectTimer = null;
+          connectWs();
+        }, delay);
+      };
+    };
+
+    connectWs();
+    return;
+  }
+
   const query = session.role === "host"
     ? `hostId=${encodeURIComponent(session.id)}`
     : `playerId=${encodeURIComponent(session.id)}`;
@@ -914,14 +1006,7 @@ function openRoomStream(code, session) {
   roomStream.onerror = () => {
     if (currentStreamKey !== key) return;
     sseStatus = "reconnecting";
-    if (currentRoom) {
-      const badge = document.querySelector(".sse-badge");
-      if (badge) {
-        badge.className = "sse-badge sse-warn";
-        const span = badge.querySelector("span");
-        if (span) span.textContent = "A reconectar…";
-      }
-    }
+    updateReconnectingBadge();
   };
 }
 
@@ -947,10 +1032,7 @@ async function openRoom(role, code) {
     renderRoomState(currentRoom, role);
     openRoomStream(norm, session);
   } catch (error) {
-    currentStreamKey = "";
-    sseStatus = "idle";
-    if (roomStream) roomStream.close();
-    roomStream = null;
+    closeRoomStream();
     app.innerHTML = shell(`<section class="panel form-card"><p class="eyebrow">Ligação à sala</p><h1 class="page-title">Não foi possível entrar.</h1><p class="lede" style="font-size:14px">${esc(error.message)}</p><a class="button button-primary button-wide" href="#/home">Voltar ao início</a></section>`);
   }
 }
@@ -971,13 +1053,10 @@ async function render() {
     return;
   }
 
-  currentStreamKey = "";
+  closeRoomStream();
   currentRoom = null;
   currentRole = null;
   currentCode = null;
-  sseStatus = "idle";
-  if (roomStream) roomStream.close();
-  roomStream = null;
 
   if (!route || route === "home") app.innerHTML = homePage();
   else if (route === "create") app.innerHTML = createPage();
