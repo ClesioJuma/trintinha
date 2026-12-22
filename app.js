@@ -619,45 +619,85 @@ function hostLobby(room) {
   </div>`;
 }
 
+const BOARD_PATH = [
+  [1, 3, 4], [2, 3, 5], [3, 3, 6], [4, 2, 6], [5, 1, 6], [6, 0, 6],
+  [7, 0, 5], [8, 0, 4], [9, 0, 3], [10, 0, 2], [11, 0, 1], [12, 0, 0],
+  [13, 1, 0], [14, 2, 0], [15, 3, 0], [16, 3, 1], [17, 3, 2], [18, 4, 2],
+  [19, 5, 2], [20, 5, 1], [21, 5, 0], [22, 6, 0], [23, 7, 0], [24, 8, 0],
+  [25, 8, 1], [26, 8, 2], [27, 8, 3], [28, 8, 4], [29, 8, 5], [30, 8, 6],
+  [31, 7, 6], [32, 6, 6], [33, 5, 6], [34, 5, 5], [35, 5, 4],
+];
+
+const TILE_ICONS = {
+  2: `<path d="M5 17h14l-1.5-5h-11L5 17zm2-5 1-3h8l1 3"/><circle cx="12" cy="14" r="1.5"/>`, // chapéu / moda
+  3: `<circle cx="12" cy="12" r="8"/><path d="M4.5 9.5h15M4.5 14.5h15M12 4v16"/>`, // globo
+  4: `<path d="M3 16l3-8 4 4 2-6 2 6 4-4 3 8H3z"/><path d="M4 19h16"/>`, // coroa
+  5: `<path d="M12 3l3 7h-6l3-7zm-3 7v7l-2 3h10l-2-3v-7"/><circle cx="12" cy="13" r="1.5"/>`, // foguete
+  6: `<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>`, // música
+  7: `<path d="M4 11h16v3H4zM6 14v5M18 14v5M8 11l2-5h4l2 5"/><circle cx="12" cy="16.5" r="1.4"/>`, // estádio / bola
+  8: `<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/>`, // microfone
+  9: `<path d="M4 7h16v12H4z"/><path d="M4 11h16M8 7l2 4M14 7l2 4"/>`, // claquete cinema
+  10: `<circle cx="12" cy="12" r="7"/><path d="M9 9c1 2 5 2 6 0M8 14h8M12 5v14"/>`, // basquete
+  11: `<path d="M5 13v5a2 2 0 0 0 2 2h1v-7H7a2 2 0 0 0-2 2zm14 0v5a2 2 0 0 1-2 2h-1v-7h1a2 2 0 0 1 2 2z"/><path d="M5 13a7 7 0 0 1 14 0"/>`, // auscultadores
+  12: `<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>`, // coração
+  13: `<path d="M3 18h18M5 18l3-9h8l3 9M9 9l3-5 3 5M12 13v5"/>`, // barco
+  14: `<path d="M3 15h18M5 15l2-5h10l2 5M7 15v3M17 15v3"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/>`, // carro
+  15: `<circle cx="7" cy="16" r="3"/><circle cx="17" cy="16" r="3"/><path d="M7 16l4-7h4l2 7M10 9l-1-3h3"/>`, // bicicleta
+  16: `<path d="M4 16l4-9 4 5 4-6 4 10H4z"/><circle cx="18" cy="6" r="1.5"/>`, // montanha / vulcão
+  17: `<path d="M12 3l1.8 4.6L19 9l-4 3.4 1.3 5.1L12 14.8 7.7 17.5 9 12.4 5 9l5.2-1.4L12 3z"/>`, // estrela
+  18: `<path d="M4 19h16M7 19V9l5-4 5 4v10M10 19v-4h4v4"/>`, // monumento / casa
+  19: `<path d="M12 3c3 0 5 2 5 5 0 2-1 3.5-2.2 4.5-.5.5-.8 1.2-.8 2H10c0-.8-.3-1.5-.8-2C8 11.5 7 10 7 8c0-3 2-5 5-5z"/><path d="M10 18h4M10.5 21h3"/>`, // lâmpada
+  20: `<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5zm16 0h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6V5z"/>`, // livro
+  21: `<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 6-4 2 2-6 4-2z"/>`, // bússola
+  22: `<path d="M12 3v12M8 7h8M6 13a6 6 0 0 0 12 0"/><circle cx="12" cy="4" r="1"/>`, // âncora
+  23: `<path d="M12 3l4 8-3 1 5 6H6l5-6-3-1 4-8z"/>`, // avião / nave
+  24: `<path d="M6 18h12M8 18v-2a4 4 0 0 1 8 0v2"/><path d="M6 11a3 3 0 0 1 2-5.2A4 4 0 0 1 16 5.8 3 3 0 0 1 18 11v2H6v-2z"/>`, // chapéu chef
+  25: `<path d="M5 9h10v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M15 10h2a2 2 0 0 1 0 4h-2M8 5v2M11 4v3"/>`, // café
+  26: `<path d="M4 6l16 3-11 11L4 6z"/><circle cx="9.5" cy="10.5" r="1.2"/><circle cx="13" cy="12" r="1.2"/>`, // pizza
+  27: `<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>`, // ampulheta
+  28: `<rect x="5" y="5" width="14" height="14" rx="2.5"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="9" cy="15" r="1.1"/><circle cx="15" cy="15" r="1.1"/>`, // dado
+  29: `<path d="M5 6h14v9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V6z"/><path d="M9 10v1M15 10v1M9 14c1.5 1.5 4.5 1.5 6 0"/>`, // máscara teatro
+  30: `<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>`, // sol
+  31: `<path d="M6 19h12M7 19l2-7h6l2 7M12 3v9M9 6h6"/>`, // torre / troféu
+  32: `<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>`, // pin viagem
+  33: `<path d="M7 14l5-9 5 9M9 14v5h6v-5"/><path d="M5 19h14"/>`, // palmeira / monumento
+  34: `<path d="M4 17l4-10 4 5 4-6 4 11M7 17h10"/>`, // ponte / horizonte
+};
+
 function board(room) {
   const teams = getTeams(room);
-  let rowsHtml = "";
-  for (let row = 0; row < 5; row += 1) {
-    const start = row * 7 + 1;
-    const nums = [];
-    for (let i = 0; i < 7; i += 1) nums.push(start + i);
-    const reversed = row % 2 === 1;
-    const displayNums = reversed ? nums.reverse() : nums;
-    const rowTiles = displayNums.map((n) => {
-      const tokens = Object.keys(teams)
-        .filter((teamId) => room.positions[teamId] === n)
-        .map((teamId) => {
-          const initial = (teams[teamId].name || teamId).trim().replace(/^Os\s+|^As\s+/i, "").charAt(0).toUpperCase() || "?";
-          return `<span class="pawn ${teams[teamId].color}" title="${esc(teams[teamId].name)}">${esc(initial)}</span>`;
-        })
-        .join("");
-      const current = Object.keys(teams).includes(room.activeTeamId) && room.positions[room.activeTeamId] === n;
-      const parity = n % 2 === 1 ? "tile-blue" : "tile-yellow";
-      const badge = n === 1
-        ? `<span class="tile-flag">INÍCIO</span>`
-        : n === 35
-          ? `<span class="tile-flag finish-flag">${icon("trophy", 11)}META</span>`
-          : "";
-      const isEndOfRow = (reversed && col === 0) || (!reversed && col === 6);
-      const connector = n === 35
-        ? ""
-        : isEndOfRow
-          ? `<span class="tile-arrow is-down" aria-hidden="true">↓</span>`
-          : `<span class="tile-arrow ${reversed ? "is-left" : "is-right"}" aria-hidden="true">${reversed ? "←" : "→"}</span>`;
-      return `<div class="board-tile ${parity} ${current ? "current" : ""} ${n === 35 ? "finish" : ""}">
-        <span class="tile-head"><span class="tile-num">${String(n).padStart(2, "0")}</span>${badge}</span>
-        <span class="pawn-rack">${tokens}</span>
-        ${connector}
-      </div>`;
-    }).join("");
-    rowsHtml += `<div class="board-row ${reversed ? "is-rev" : ""}">${rowTiles}</div>`;
-  }
-  return rowsHtml;
+  const tilesHtml = BOARD_PATH.map(([n, col, row]) => {
+    const tokens = Object.keys(teams)
+      .filter((teamId) => room.positions[teamId] === n)
+      .map((teamId) => {
+        const initial = (teams[teamId].name || teamId).trim().replace(/^Os\s+|^As\s+/i, "").charAt(0).toUpperCase() || "?";
+        return `<span class="pawn ${teams[teamId].color}" title="${esc(teams[teamId].name)}">${esc(initial)}</span>`;
+      })
+      .join("");
+    const current = Object.keys(teams).includes(room.activeTeamId) && room.positions[room.activeTeamId] === n;
+    const parity = n % 2 === 1 ? "tile-blue" : "tile-yellow";
+    const isStart = n === 1;
+    const isFinish = n === 35;
+    const stampSvg = (!isStart && !isFinish && TILE_ICONS[n])
+      ? `<svg class="tile-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_ICONS[n]}</svg>`
+      : "";
+    const centerLabel = isStart
+      ? `<span class="tile-center-label">INÍCIO</span>`
+      : isFinish
+        ? `<span class="tile-center-label">${icon("trophy", 12)}<span>META</span></span>`
+        : "";
+    return `<div class="board-tile ${parity} ${current ? "current" : ""} ${isStart ? "is-start" : ""} ${isFinish ? "finish is-finish" : ""}" style="grid-column:${col + 1};grid-row:${row + 1}" aria-label="Casa ${n}${isStart ? " início" : isFinish ? " meta" : ""}">
+      <span class="tile-num">${String(n).padStart(2, "0")}</span>
+      ${stampSvg}
+      ${centerLabel}
+      <span class="pawn-rack">${tokens}</span>
+    </div>`;
+  }).join("");
+  return `<div class="classic-board-rail">
+    <div class="board-wing left-wing" aria-hidden="true"><span>TRINTINHA</span></div>
+    <div class="board-wing right-wing" aria-hidden="true"><span>TRINTINHA</span></div>
+    ${tilesHtml}
+  </div>`;
 }
 
 function interactiveCardMarkup(room) {
