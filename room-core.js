@@ -51,10 +51,13 @@ function validTeamName(value, fallback) {
   return name;
 }
 
-function validDeckId(value, fallback = "mz") {
+const DEFAULT_DECK_ID = "intl-pt";
+const DECK_IDS = ["intl-pt", "intl", "mix", "mz"];
+
+function validDeckId(value, fallback = DEFAULT_DECK_ID) {
   if (value === undefined || value === null || value === "") return fallback;
-  if (value !== "mz" && value !== "intl") {
-    throw httpError("Baralho inválido. Escolhe PT-MZ ou Internacional.", 400);
+  if (!DECK_IDS.includes(value)) {
+    throw httpError("Baralho inválido. Escolhe Internacional (PT), Internacional (EN) ou Mix (PT + EN).", 400);
   }
   return value;
 }
@@ -63,10 +66,11 @@ function cardColorForPosition(position) {
   return position % 2 === 1 ? "blue" : "yellow";
 }
 
-function buildDeckCatalog(rawIntlCards, rawMzDeck) {
-  const blue = rawMzDeck.blue.map((card) => ({ id: card.id, color: "blue", words: card.words }));
-  const yellow = rawMzDeck.yellow.map((card) => ({ id: card.id, color: "yellow", words: card.words }));
-  const intl = rawIntlCards.map((card) => ({ id: card.id, color: null, words: card.words }));
+function buildDeckCatalog(rawIntlCards, rawMzDeck, rawIntlPtCards = []) {
+  const blue = rawMzDeck.blue.map((card) => ({ id: card.id, color: "blue", lang: "pt", words: card.words }));
+  const yellow = rawMzDeck.yellow.map((card) => ({ id: card.id, color: "yellow", lang: "pt", words: card.words }));
+  const intl = rawIntlCards.map((card) => ({ id: `en-${card.id}`, rawId: card.id, color: null, lang: "en", words: card.words }));
+  const intlPt = rawIntlPtCards.map((card) => ({ id: `pt-${card.id}`, rawId: card.id, color: null, lang: "pt", words: card.words }));
   return {
     mz: {
       blue,
@@ -76,11 +80,14 @@ function buildDeckCatalog(rawIntlCards, rawMzDeck) {
     intl: {
       all: intl,
     },
+    intlPt: {
+      all: intlPt,
+    },
   };
 }
 
 function cardsResponse(deckCatalog, deckId) {
-  const valid = validDeckId(deckId, "mz");
+  const valid = validDeckId(deckId, DEFAULT_DECK_ID);
   if (valid === "mz") {
     return {
       deckId: "mz",
@@ -88,6 +95,30 @@ function cardsResponse(deckCatalog, deckId) {
       blue: deckCatalog.mz.blue.length,
       yellow: deckCatalog.mz.yellow.length,
       cards: deckCatalog.mz.all,
+    };
+  }
+  if (valid === "intl-pt") {
+    return {
+      deckId: "intl-pt",
+      total: deckCatalog.intlPt.all.length,
+      blue: 0,
+      yellow: 0,
+      cards: deckCatalog.intlPt.all,
+    };
+  }
+  if (valid === "mix") {
+    const combined = [];
+    const maxLen = Math.max(deckCatalog.intlPt.all.length, deckCatalog.intl.all.length);
+    for (let i = 0; i < maxLen; i += 1) {
+      if (i < deckCatalog.intlPt.all.length) combined.push(deckCatalog.intlPt.all[i]);
+      if (i < deckCatalog.intl.all.length) combined.push(deckCatalog.intl.all[i]);
+    }
+    return {
+      deckId: "mix",
+      total: combined.length,
+      blue: 0,
+      yellow: 0,
+      cards: combined,
     };
   }
   return {
@@ -108,6 +139,10 @@ function shuffle(items, rng = randomInt) {
   return list;
 }
 
+function buildMixQueue(rng = randomInt) {
+  return shuffle(["intl-pt", "intl-pt", "intl", "intl"], rng);
+}
+
 function initDeckState(deckId, deckCatalog, rng = randomInt) {
   if (deckId === "mz") {
     return {
@@ -117,6 +152,38 @@ function initDeckState(deckId, deckCatalog, rng = randomInt) {
       yellowIndex: 0,
       intl: [],
       intlIndex: 0,
+      intlPt: [],
+      intlPtIndex: 0,
+      mixQueue: [],
+      mixIndex: 0,
+    };
+  }
+  if (deckId === "intl-pt") {
+    return {
+      blue: [],
+      blueIndex: 0,
+      yellow: [],
+      yellowIndex: 0,
+      intl: [],
+      intlIndex: 0,
+      intlPt: shuffle(deckCatalog.intlPt.all.map((c) => c.id), rng),
+      intlPtIndex: 0,
+      mixQueue: [],
+      mixIndex: 0,
+    };
+  }
+  if (deckId === "mix") {
+    return {
+      blue: [],
+      blueIndex: 0,
+      yellow: [],
+      yellowIndex: 0,
+      intl: shuffle(deckCatalog.intl.all.map((c) => c.id), rng),
+      intlIndex: 0,
+      intlPt: shuffle(deckCatalog.intlPt.all.map((c) => c.id), rng),
+      intlPtIndex: 0,
+      mixQueue: buildMixQueue(rng),
+      mixIndex: 0,
     };
   }
   return {
@@ -126,30 +193,44 @@ function initDeckState(deckId, deckCatalog, rng = randomInt) {
     yellowIndex: 0,
     intl: shuffle(deckCatalog.intl.all.map((c) => c.id), rng),
     intlIndex: 0,
+    intlPt: [],
+    intlPtIndex: 0,
+    mixQueue: [],
+    mixIndex: 0,
   };
+}
+
+function drawFromLinearPool(deckState, poolKey, source, cardColor, lang, rng) {
+  const idxKey = `${poolKey}Index`;
+  if (!Array.isArray(deckState[poolKey]) || !deckState[poolKey].length || deckState[idxKey] >= deckState[poolKey].length) {
+    deckState[poolKey] = shuffle(source.map((c) => c.id), rng);
+    deckState[idxKey] = 0;
+  }
+  const cardId = deckState[poolKey][deckState[idxKey]++];
+  const found = source.find((c) => c.id === cardId);
+  return { id: found.id, color: cardColor, lang, words: found.words };
 }
 
 function drawCard(room, cardColor, deckCatalog, rng = randomInt) {
   if (room.deckId === "mz") {
     const poolKey = cardColor === "yellow" ? "yellow" : "blue";
-    const idxKey = `${poolKey}Index`;
-    const source = deckCatalog.mz[poolKey];
-    if (!room.deckState[poolKey].length || room.deckState[idxKey] >= room.deckState[poolKey].length) {
-      room.deckState[poolKey] = shuffle(source.map((c) => c.id), rng);
-      room.deckState[idxKey] = 0;
+    return drawFromLinearPool(room.deckState, poolKey, deckCatalog.mz[poolKey], poolKey, "pt", rng);
+  }
+  if (room.deckId === "intl-pt") {
+    return drawFromLinearPool(room.deckState, "intlPt", deckCatalog.intlPt.all, cardColor, "pt", rng);
+  }
+  if (room.deckId === "mix") {
+    if (!Array.isArray(room.deckState.mixQueue) || !room.deckState.mixQueue.length || room.deckState.mixIndex >= room.deckState.mixQueue.length) {
+      room.deckState.mixQueue = buildMixQueue(rng);
+      room.deckState.mixIndex = 0;
     }
-    const cardId = room.deckState[poolKey][room.deckState[idxKey]++];
-    const found = source.find((c) => c.id === cardId);
-    return { id: found.id, color: poolKey, words: found.words };
+    const chosen = room.deckState.mixQueue[room.deckState.mixIndex++];
+    if (chosen === "intl-pt" && deckCatalog.intlPt.all.length) {
+      return drawFromLinearPool(room.deckState, "intlPt", deckCatalog.intlPt.all, cardColor, "pt", rng);
+    }
+    return drawFromLinearPool(room.deckState, "intl", deckCatalog.intl.all, cardColor, "en", rng);
   }
-  const source = deckCatalog.intl.all;
-  if (!room.deckState.intl.length || room.deckState.intlIndex >= room.deckState.intl.length) {
-    room.deckState.intl = shuffle(source.map((c) => c.id), rng);
-    room.deckState.intlIndex = 0;
-  }
-  const cardId = room.deckState.intl[room.deckState.intlIndex++];
-  const found = source.find((c) => c.id === cardId);
-  return { id: found.id, color: cardColor, words: found.words };
+  return drawFromLinearPool(room.deckState, "intl", deckCatalog.intl.all, cardColor, "en", rng);
 }
 
 function cloneTeams() {
@@ -172,13 +253,13 @@ function createRoomState({
   code,
   hostName,
   hostPlays = true,
-  deckId = "mz",
+  deckId = DEFAULT_DECK_ID,
   deckCatalog,
   now = Date.now(),
   rng = randomInt,
   uuid = () => globalThis.crypto.randomUUID(),
 }) {
-  const validDeck = validDeckId(deckId, "mz");
+  const validDeck = validDeckId(deckId, DEFAULT_DECK_ID);
   const normalizedHostName = validName(hostName);
   const hostId = uuid();
   const shouldPlay = hostPlays !== false;
@@ -307,6 +388,7 @@ function snapshotRoom(room, viewer = {}, onlineSet = new Set(), options = {}) {
     activePlayerId: turn && (isHost || effectivePlayerId === turn.playerId) ? turn.playerId : null,
     activePlayerName: turn?.playerName || null,
     cardColor: turn?.cardColor || null,
+    cardLang: turn?.cardLang || null,
     remainingMs,
     deadline: turn?.deadline || null,
     correct: correctCount,
@@ -371,6 +453,7 @@ function prepareTurn(room, teamId, context) {
     playerId: speaker.id,
     playerName: speaker.name,
     cardColor,
+    cardLang: card.lang || null,
     cardId: card.id,
     words: card.words,
     checked: [false, false, false, false, false],
@@ -758,6 +841,8 @@ function applyRoomAction(room, action, payload = {}, auth = {}, context = {}) {
 
 module.exports = {
   DEFAULT_TEAMS,
+  DEFAULT_DECK_ID,
+  DECK_IDS,
   DEFAULT_TURN_DURATION_MS,
   DEFAULT_FINISHED_TTL_MS,
   DEFAULT_IDLE_TTL_MS,

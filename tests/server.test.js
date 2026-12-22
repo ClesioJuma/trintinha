@@ -374,6 +374,19 @@ test("7. baralhos mz (cor por paridade da casa) e intl (500 cartas)", async () =
     assert.equal(intlCards.status, 200);
     assert.equal(intlCards.data.total, 500);
 
+    const intlPtCards = await req("GET", "/api/cards?deck=intl-pt");
+    assert.equal(intlPtCards.status, 200);
+    assert.equal(intlPtCards.data.total, 500);
+
+    const mixCards = await req("GET", "/api/cards?deck=mix");
+    assert.equal(mixCards.status, 200);
+    assert.equal(mixCards.data.total, 1000);
+
+    const defaultCards = await req("GET", "/api/cards");
+    assert.equal(defaultCards.status, 200);
+    assert.equal(defaultCards.data.deckId, "intl-pt");
+    assert.equal(defaultCards.data.total, 500);
+
     // Casa 1 (ímpar) -> blue; após avançar +1 para casa 2 (par) -> yellow
     const created = await req("POST", "/api/rooms", { hostName: "Host", hostPlays: false, deckId: "mz" });
     const code = created.data.room.code;

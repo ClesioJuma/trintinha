@@ -5,6 +5,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 
 const {
+  DEFAULT_DECK_ID,
   DEFAULT_FINISHED_TTL_MS,
   DEFAULT_IDLE_TTL_MS,
   DEFAULT_TURN_DURATION_MS,
@@ -26,8 +27,9 @@ const ROOT = __dirname;
 const DEFAULT_PORT = Number(process.env.PORT || 4173);
 
 const RAW_INTL_CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, "30-seconds-cards.json"), "utf8"));
+const RAW_INTL_PT_CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, "deck-intl-pt.json"), "utf8"));
 const RAW_MZ_DECK = JSON.parse(fs.readFileSync(path.join(ROOT, "deck-mz.json"), "utf8"));
-const DECK_CATALOG = buildDeckCatalog(RAW_INTL_CARDS, RAW_MZ_DECK);
+const DECK_CATALOG = buildDeckCatalog(RAW_INTL_CARDS, RAW_MZ_DECK, RAW_INTL_PT_CARDS);
 
 const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
@@ -188,7 +190,7 @@ function createAppServer(options = {}) {
     }
 
     if (req.method === "GET" && url.pathname === "/api/cards") {
-      const deckId = validDeckId(url.searchParams.get("deck"), "mz");
+      const deckId = validDeckId(url.searchParams.get("deck"), DEFAULT_DECK_ID);
       return sendJson(res, 200, cardsResponse(DECK_CATALOG, deckId));
     }
 

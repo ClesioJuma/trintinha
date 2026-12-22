@@ -25,6 +25,7 @@ test("buildPublic copies only allowlisted public assets and writes _headers", ()
     "room-core.js",
     "worker.js",
     "30-seconds-cards.json",
+    "deck-intl-pt.json",
     "deck-mz.json",
     "docs",
     "tests",

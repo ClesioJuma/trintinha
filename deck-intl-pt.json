@@ -1,0 +1,5002 @@
+[
+  {
+    "id": 1,
+    "words": [
+      "Westworld",
+      "Fado",
+      "Moscovo",
+      "Surf",
+      "Alface"
+    ]
+  },
+  {
+    "id": 2,
+    "words": [
+      "Jeff Bezos",
+      "Rena",
+      "Bruxa",
+      "Piscina",
+      "Xbox"
+    ]
+  },
+  {
+    "id": 3,
+    "words": [
+      "Al Pacino",
+      "BTS",
+      "Rio Tejo",
+      "Nado Livre",
+      "Pizza"
+    ]
+  },
+  {
+    "id": 4,
+    "words": [
+      "Supernova",
+      "Garça",
+      "Cleópatra",
+      "Chaleira",
+      "Foguetão de Jardim"
+    ]
+  },
+  {
+    "id": 5,
+    "words": [
+      "Guião",
+      "Celta",
+      "Deserto de Atacama",
+      "Chelsea",
+      "Abacate"
+    ]
+  },
+  {
+    "id": 6,
+    "words": [
+      "Saturno",
+      "Ornitorrinco",
+      "Agatha Christie",
+      "Campismo",
+      "Jenga"
+    ]
+  },
+  {
+    "id": 7,
+    "words": [
+      "Ficção Científica",
+      "Pandeiro",
+      "Polónia",
+      "FC Porto",
+      "Ostra"
+    ]
+  },
+  {
+    "id": 8,
+    "words": [
+      "Ultrassom",
+      "Jasmim",
+      "A Noite Estrelada",
+      "Rotunda",
+      "Convite"
+    ]
+  },
+  {
+    "id": 9,
+    "words": [
+      "Will Smith",
+      "Acoustic",
+      "Canadá",
+      "Pré-Época",
+      "Molho de Soja"
+    ]
+  },
+  {
+    "id": 10,
+    "words": [
+      "Audição",
+      "Corvo",
+      "Cruz Vermelha",
+      "Locutor",
+      "Valorant"
+    ]
+  },
+  {
+    "id": 11,
+    "words": [
+      "Dwayne Johnson",
+      "Coluna de Som",
+      "Alpes",
+      "Substituição",
+      "Canja de Galinha"
+    ]
+  },
+  {
+    "id": 12,
+    "words": [
+      "Thomas Edison",
+      "Búfalo",
+      "William Shakespeare",
+      "Escada Rolante",
+      "Escondidas"
+    ]
+  },
+  {
+    "id": 13,
+    "words": [
+      "Family Guy",
+      "Bilhete de Concerto",
+      "Torre Eiffel",
+      "Guarda-Redes",
+      "Falafel"
+    ]
+  },
+  {
+    "id": 14,
+    "words": [
+      "Elon Musk",
+      "Estação das Chuvas",
+      "Fogo de Artifício",
+      "Casa de Banho",
+      "Globo de Espelhos"
+    ]
+  },
+  {
+    "id": 15,
+    "words": [
+      "The Last of Us",
+      "Miriam Makeba",
+      "Amesterdão",
+      "Transferência",
+      "Queijo Brie"
+    ]
+  },
+  {
+    "id": 16,
+    "words": [
+      "Webcam",
+      "Arara",
+      "Provérbio",
+      "Chuveiro",
+      "Scrabble"
+    ]
+  },
+  {
+    "id": 17,
+    "words": [
+      "Harry Potter",
+      "Palco",
+      "Ucrânia",
+      "Valentino Rossi",
+      "Tosta Mista"
+    ]
+  },
+  {
+    "id": 18,
+    "words": [
+      "Eclipse Solar",
+      "Lavanda",
+      "Jornal",
+      "Cozinheiro",
+      "Paciência"
+    ]
+  },
+  {
+    "id": 19,
+    "words": [
+      "Matrix",
+      "Eletrónica",
+      "Oceano Ártico",
+      "Voleibol",
+      "Tarte"
+    ]
+  },
+  {
+    "id": 20,
+    "words": [
+      "Ferro",
+      "Praia",
+      "Eleição",
+      "Escova de Dentes",
+      "Pepsi"
+    ]
+  },
+  {
+    "id": 21,
+    "words": [
+      "Narcos",
+      "David Guetta",
+      "Maurícia",
+      "Bilhar",
+      "Matapa"
+    ]
+  },
+  {
+    "id": 22,
+    "words": [
+      "Prata",
+      "Beija-Flor",
+      "Cristóvão Colombo",
+      "Semáforo",
+      "Audi"
+    ]
+  },
+  {
+    "id": 23,
+    "words": [
+      "Naruto",
+      "Nota Musical",
+      "Mapa-Múndi",
+      "Michael Jordan",
+      "Sorvete"
+    ]
+  },
+  {
+    "id": 24,
+    "words": [
+      "Neurónio",
+      "Camaleão",
+      "Psicologia",
+      "Calças",
+      "IKEA"
+    ]
+  },
+  {
+    "id": 25,
+    "words": [
+      "Suits",
+      "Tiësto",
+      "Porto",
+      "Inter Milão",
+      "Parmesão"
+    ]
+  },
+  {
+    "id": 26,
+    "words": [
+      "Streaming",
+      "Geada",
+      "Enciclopédia",
+      "Mochila",
+      "Boia"
+    ]
+  },
+  {
+    "id": 27,
+    "words": [
+      "Walt Disney",
+      "Frank Sinatra",
+      "Vancouver",
+      "Manchester United",
+      "Granola"
+    ]
+  },
+  {
+    "id": 28,
+    "words": [
+      "Neil Armstrong",
+      "Gafanhoto",
+      "Monarquia",
+      "Barista",
+      "Soluço"
+    ]
+  },
+  {
+    "id": 29,
+    "words": [
+      "A Lista de Schindler",
+      "Elton John",
+      "Santiago",
+      "Tiro com Arco",
+      "Amendoim"
+    ]
+  },
+  {
+    "id": 30,
+    "words": [
+      "Ecossistema",
+      "Primavera",
+      "Bolo de Noiva",
+      "Agrafador",
+      "Google"
+    ]
+  },
+  {
+    "id": 31,
+    "words": [
+      "Forrest Gump",
+      "Rolling Stones",
+      "Seul",
+      "Novak Djokovic",
+      "Kiwi"
+    ]
+  },
+  {
+    "id": 32,
+    "words": [
+      "Nevoeiro",
+      "Grilo",
+      "República",
+      "Toalha",
+      "Nintendo"
+    ]
+  },
+  {
+    "id": 33,
+    "words": [
+      "Brad Pitt",
+      "Kendrick Lamar",
+      "Bruxelas",
+      "Sadio Mané",
+      "Nachos"
+    ]
+  },
+  {
+    "id": 34,
+    "words": [
+      "Stephen Hawking",
+      "Galo",
+      "Pirata",
+      "Frigorífico",
+      "Minecraft"
+    ]
+  },
+  {
+    "id": 35,
+    "words": [
+      "Peaky Blinders",
+      "Beatles",
+      "Amazónia",
+      "Aquecimento",
+      "Donut"
+    ]
+  },
+  {
+    "id": 36,
+    "words": [
+      "Mark Zuckerberg",
+      "Raiz",
+      "Filosofia",
+      "Compasso Escolar",
+      "Amuleto"
+    ]
+  },
+  {
+    "id": 37,
+    "words": [
+      "Lost",
+      "U2",
+      "Antártida",
+      "Rafael Nadal",
+      "Melão"
+    ]
+  },
+  {
+    "id": 38,
+    "words": [
+      "Bússola Digital",
+      "Touro",
+      "Halloween",
+      "Biólogo",
+      "Marshmallow"
+    ]
+  },
+  {
+    "id": 39,
+    "words": [
+      "Band of Brothers",
+      "Spotify",
+      "Bélgica",
+      "Wimbledon",
+      "Grão-de-Bico"
+    ]
+  },
+  {
+    "id": 40,
+    "words": [
+      "Smartwatch",
+      "Borboleta",
+      "Telegrama",
+      "Laço",
+      "Meio-Dia"
+    ]
+  },
+  {
+    "id": 41,
+    "words": [
+      "Encanto",
+      "Stevie Wonder",
+      "São Francisco",
+      "Salto em Comprimento",
+      "Açafrão"
+    ]
+  },
+  {
+    "id": 42,
+    "words": [
+      "Disco Rígido",
+      "Crocodilo",
+      "Renascimento",
+      "Ténis Calçado",
+      "FIFA Jogo"
+    ]
+  },
+  {
+    "id": 43,
+    "words": [
+      "Charlie Chaplin",
+      "John Lennon",
+      "Nova Deli",
+      "Placar",
+      "Bife"
+    ]
+  },
+  {
+    "id": 44,
+    "words": [
+      "Atualização",
+      "Migração",
+      "Vincent van Gogh",
+      "Polícia",
+      "Bungee Jump"
+    ]
+  },
+  {
+    "id": 45,
+    "words": [
+      "James Bond",
+      "Anitta",
+      "Jamaica",
+      "Vela",
+      "Ramen"
+    ]
+  },
+  {
+    "id": 46,
+    "words": [
+      "Paraquedas",
+      "Morcego",
+      "Mitologia Grega",
+      "Bicicleta",
+      "Doritos"
+    ]
+  },
+  {
+    "id": 47,
+    "words": [
+      "O Fantasma da Ópera",
+      "Trap",
+      "Arquipélago",
+      "Jogos Olímpicos",
+      "Água de Coco"
+    ]
+  },
+  {
+    "id": 48,
+    "words": [
+      "Átomo",
+      "Baleia Azul",
+      "Natal",
+      "Gravata",
+      "Cruzeiro"
+    ]
+  },
+  {
+    "id": 49,
+    "words": [
+      "Clube de Combate",
+      "Violino",
+      "Doha",
+      "Canoagem",
+      "Chá de Camomila"
+    ]
+  },
+  {
+    "id": 50,
+    "words": [
+      "Motor de Busca",
+      "Cheia",
+      "George Orwell",
+      "Fogão",
+      "Binóculos"
+    ]
+  },
+  {
+    "id": 51,
+    "words": [
+      "The Crown",
+      "Chico Buarque",
+      "Bali",
+      "Tom Brady",
+      "Kebab"
+    ]
+  },
+  {
+    "id": 52,
+    "words": [
+      "Neptuno",
+      "Bambu",
+      "Museu do Louvre",
+      "Sandálias",
+      "Twitch"
+    ]
+  },
+  {
+    "id": 53,
+    "words": [
+      "Batman",
+      "Playlist",
+      "Cataratas do Niágara",
+      "Manny Pacquiao",
+      "Sobremesa"
+    ]
+  },
+  {
+    "id": 54,
+    "words": [
+      "Coluna Vertebral",
+      "Chacal",
+      "Rainha Vitória",
+      "Óculos de Ver",
+      "Aventura"
+    ]
+  },
+  {
+    "id": 55,
+    "words": [
+      "Animação",
+      "Reggae",
+      "Indonésia",
+      "Golo",
+      "Fermento"
+    ]
+  },
+  {
+    "id": 56,
+    "words": [
+      "Cobre",
+      "Pantera",
+      "Buquê",
+      "Cobertor",
+      "Trocadilho"
+    ]
+  },
+  {
+    "id": 57,
+    "words": [
+      "Sandra Bullock",
+      "Seu Jorge",
+      "Pequim",
+      "Tiger Woods",
+      "Beringela"
+    ]
+  },
+  {
+    "id": 58,
+    "words": [
+      "Servidor",
+      "Abutre",
+      "Caricatura",
+      "Agricultor",
+      "Bilhete de Museu"
+    ]
+  },
+  {
+    "id": 59,
+    "words": [
+      "Avatar",
+      "Mick Jagger",
+      "Alfândega",
+      "Atletismo",
+      "Brigadeiro"
+    ]
+  },
+  {
+    "id": 60,
+    "words": [
+      "ADN",
+      "Golfinho",
+      "J.K. Rowling",
+      "Sapateiro",
+      "Pinterest"
+    ]
+  },
+  {
+    "id": 61,
+    "words": [
+      "Scarlett Johansson",
+      "Spice Girls",
+      "Dublim",
+      "Cesta de Três Pontos",
+      "Sashimi"
+    ]
+  },
+  {
+    "id": 62,
+    "words": [
+      "Código QR",
+      "Carnívoro",
+      "Fotografia",
+      "Máquina de Lavar",
+      "Berlinde"
+    ]
+  },
+  {
+    "id": 63,
+    "words": [
+      "Tim Burton",
+      "Louis Armstrong",
+      "Cracóvia",
+      "Boxe",
+      "Croissant"
+    ]
+  },
+  {
+    "id": 64,
+    "words": [
+      "Cibersegurança",
+      "Centopeia",
+      "Viking",
+      "Abre-Latas",
+      "Canoa"
+    ]
+  },
+  {
+    "id": 65,
+    "words": [
+      "Attack on Titan",
+      "Andrea Bocelli",
+      "Luanda",
+      "Ajax",
+      "Pepino"
+    ]
+  },
+  {
+    "id": 66,
+    "words": [
+      "Astronauta",
+      "Pato",
+      "Lua de Mel",
+      "Lâmpada",
+      "Autógrafo"
+    ]
+  },
+  {
+    "id": 67,
+    "words": [
+      "South Park",
+      "Drake",
+      "Muralha da China",
+      "Hóquei no Gelo",
+      "Aveia"
+    ]
+  },
+  {
+    "id": 68,
+    "words": [
+      "Rover de Marte",
+      "Cavalo",
+      "Fiódor Dostoiévski",
+      "Isqueiro",
+      "Aposta"
+    ]
+  },
+  {
+    "id": 69,
+    "words": [
+      "Sexto Sentido",
+      "Folk",
+      "Rio Amazonas",
+      "Safety Car",
+      "Risoto"
+    ]
+  },
+  {
+    "id": 70,
+    "words": [
+      "Charles Darwin",
+      "Peixe",
+      "Postal",
+      "Lápis",
+      "Prancha de Surf"
+    ]
+  },
+  {
+    "id": 71,
+    "words": [
+      "Seinfeld",
+      "Pink Floyd",
+      "Marraquexe",
+      "Badminton de Praia",
+      "Aperitivo"
+    ]
+  },
+  {
+    "id": 72,
+    "words": [
+      "Mercúrio",
+      "Pegada",
+      "Michelangelo",
+      "Jardim",
+      "Pesadelo"
+    ]
+  },
+  {
+    "id": 73,
+    "words": [
+      "YouTube",
+      "Maestro",
+      "Petra",
+      "Bandeira Axadrezada",
+      "Cenoura"
+    ]
+  },
+  {
+    "id": 74,
+    "words": [
+      "Foguetão",
+      "Tucano",
+      "Lobisomem",
+      "Iate",
+      "Chanel"
+    ]
+  },
+  {
+    "id": 75,
+    "words": [
+      "Cinema 3D",
+      "Banjo",
+      "Dacar",
+      "Escalada",
+      "Caldo Verde"
+    ]
+  },
+  {
+    "id": 76,
+    "words": [
+      "Energia Térmica",
+      "Fósseis Marinhos",
+      "Fernão de Magalhães",
+      "Talho",
+      "Riso"
+    ]
+  },
+  {
+    "id": 77,
+    "words": [
+      "Friends",
+      "The Weeknd",
+      "Latitude",
+      "Golden State Warriors",
+      "Margarita"
+    ]
+  },
+  {
+    "id": 78,
+    "words": [
+      "Smartphone",
+      "Andorinha",
+      "Mona Lisa",
+      "Padaria",
+      "Polaroid"
+    ]
+  },
+  {
+    "id": 79,
+    "words": [
+      "Morgan Freeman",
+      "Cavaquinho",
+      "Dinamarca",
+      "Ronaldo Fenómeno",
+      "Cozido"
+    ]
+  },
+  {
+    "id": 80,
+    "words": [
+      "Voltagem",
+      "Pântano",
+      "Fábula",
+      "Carteiro",
+      "Oreo"
+    ]
+  },
+  {
+    "id": 81,
+    "words": [
+      "Pocahontas",
+      "Eminem",
+      "Washington",
+      "Ténis",
+      "Churrasco"
+    ]
+  },
+  {
+    "id": 82,
+    "words": [
+      "Arco-Íris",
+      "Cobra Naja",
+      "Selo Postal",
+      "Farmácia",
+      "Pac-Man"
+    ]
+  },
+  {
+    "id": 83,
+    "words": [
+      "Crítico de Cinema",
+      "J Balvin",
+      "Bissau",
+      "CAN",
+      "Vinho Tinto"
+    ]
+  },
+  {
+    "id": 84,
+    "words": [
+      "Sistema Solar",
+      "Hipopótamo",
+      "ONU",
+      "Peneira",
+      "Criatividade"
+    ]
+  },
+  {
+    "id": 85,
+    "words": [
+      "Bob Esponja",
+      "Acorde",
+      "Munique",
+      "Corinthians",
+      "Crème Brûlée"
+    ]
+  },
+  {
+    "id": 86,
+    "words": [
+      "Painel Solar",
+      "Caracol",
+      "J.R.R. Tolkien",
+      "Taxista",
+      "Gibson"
+    ]
+  },
+  {
+    "id": 87,
+    "words": [
+      "Angelina Jolie",
+      "Whitney Houston",
+      "Hong Kong",
+      "Chicago Bulls",
+      "Baunilha"
+    ]
+  },
+  {
+    "id": 88,
+    "words": [
+      "Pi",
+      "Vespa",
+      "Etnia",
+      "Apicultor",
+      "The Sims"
+    ]
+  },
+  {
+    "id": 89,
+    "words": [
+      "Chernobyl",
+      "Hip Hop",
+      "Portugal",
+      "LeBron James",
+      "Ratatouille Francês"
+    ]
+  },
+  {
+    "id": 90,
+    "words": [
+      "Antibiótico",
+      "Lobo",
+      "Carnaval",
+      "Pasteleiro",
+      "Yoga"
+    ]
+  },
+  {
+    "id": 91,
+    "words": [
+      "O Rei Leão",
+      "Auscultadores",
+      "Pantanal",
+      "Judô",
+      "Whisky"
+    ]
+  },
+  {
+    "id": 92,
+    "words": [
+      "Prismas",
+      "Outono",
+      "Património Mundial",
+      "T-Shirt",
+      "Leme"
+    ]
+  },
+  {
+    "id": 93,
+    "words": [
+      "Homem-Aranha",
+      "Metal",
+      "Singapura",
+      "George Weah",
+      "Ameixa"
+    ]
+  },
+  {
+    "id": 94,
+    "words": [
+      "Motor Elétrico",
+      "Pinguim",
+      "Romance",
+      "Pasta",
+      "Windows"
+    ]
+  },
+  {
+    "id": 95,
+    "words": [
+      "Alien",
+      "Ray Charles",
+      "Milão",
+      "Kickboxing",
+      "Água com Gás"
+    ]
+  },
+  {
+    "id": 96,
+    "words": [
+      "Pen Drive",
+      "Falésia",
+      "Escriba",
+      "Farmacêutico",
+      "Azar"
+    ]
+  },
+  {
+    "id": 97,
+    "words": [
+      "Projeção",
+      "Bob Marley",
+      "Cânion",
+      "Esgrima",
+      "Costela"
+    ]
+  },
+  {
+    "id": 98,
+    "words": [
+      "Músculo",
+      "Tartaruga",
+      "Claude Monet",
+      "Saia",
+      "Mágico"
+    ]
+  },
+  {
+    "id": 99,
+    "words": [
+      "Better Call Saul",
+      "Gira-Discos",
+      "Áustria",
+      "Venus Williams",
+      "Chá Preto"
+    ]
+  },
+  {
+    "id": 100,
+    "words": [
+      "Contagem Decrescente",
+      "Escaravelho",
+      "Júlio César",
+      "Bombeiro",
+      "Turbulência"
+    ]
+  },
+  {
+    "id": 101,
+    "words": [
+      "Os Flintstones",
+      "Mesa de Mistura",
+      "Teerão",
+      "Críquete",
+      "Batata Doce"
+    ]
+  },
+  {
+    "id": 102,
+    "words": [
+      "Planador",
+      "Estrela-do-Mar",
+      "Sinagoga",
+      "Veterinário",
+      "Selfie"
+    ]
+  },
+  {
+    "id": 103,
+    "words": [
+      "John Wick",
+      "Enrique Iglesias",
+      "Auckland",
+      "Fora de Jogo",
+      "Empada"
+    ]
+  },
+  {
+    "id": 104,
+    "words": [
+      "Fração",
+      "Castor",
+      "Prémio Nobel",
+      "Mala de Viagem",
+      "Montanha-Russa"
+    ]
+  },
+  {
+    "id": 105,
+    "words": [
+      "La La Land",
+      "Jazz",
+      "Estuário",
+      "Pódio",
+      "Tofu"
+    ]
+  },
+  {
+    "id": 106,
+    "words": [
+      "Programação",
+      "Eucalipto",
+      "Afrodite",
+      "Pastora",
+      "Lotaria"
+    ]
+  },
+  {
+    "id": 107,
+    "words": [
+      "Predador",
+      "Vinil",
+      "Trópico de Capricórnio",
+      "River Plate",
+      "Vapor"
+    ]
+  },
+  {
+    "id": 108,
+    "words": [
+      "Balão de Ar Quente",
+      "Cão",
+      "Dia dos Namorados",
+      "Pintor",
+      "PowerPoint"
+    ]
+  },
+  {
+    "id": 109,
+    "words": [
+      "Rambo",
+      "Ópera",
+      "Chichén Itzá",
+      "VAR",
+      "Biscoito"
+    ]
+  },
+  {
+    "id": 110,
+    "words": [
+      "Trovão",
+      "Cavalo-Marinho",
+      "Ampulheta",
+      "Anel",
+      "Prada"
+    ]
+  },
+  {
+    "id": 111,
+    "words": [
+      "Johnny Depp",
+      "Letra de Música",
+      "Argel",
+      "AC Milan",
+      "Sangria"
+    ]
+  },
+  {
+    "id": 112,
+    "words": [
+      "Submarino",
+      "Ramo",
+      "Marco Polo",
+      "Trotinete",
+      "Damas"
+    ]
+  },
+  {
+    "id": 113,
+    "words": [
+      "Plot Twist",
+      "Marrabenta",
+      "Pentágono",
+      "Polo",
+      "Esparguete"
+    ]
+  },
+  {
+    "id": 114,
+    "words": [
+      "Barómetro",
+      "Enguia",
+      "Aliança",
+      "Fita-Cola",
+      "Fogueira"
+    ]
+  },
+  {
+    "id": 115,
+    "words": [
+      "Estúdio de Cinema",
+      "Blues",
+      "Açores",
+      "US Open",
+      "Beterraba"
+    ]
+  },
+  {
+    "id": 116,
+    "words": [
+      "Processador",
+      "Lagartixa",
+      "Dia da Mãe",
+      "Rececionista",
+      "Garrafa de Água"
+    ]
+  },
+  {
+    "id": 117,
+    "words": [
+      "Monstros e Companhia",
+      "Jay-Z",
+      "Melbourne",
+      "Halterofilismo",
+      "Marinado"
+    ]
+  },
+  {
+    "id": 118,
+    "words": [
+      "Glóbulo Branco",
+      "Porco",
+      "Ponte Romana",
+      "Banqueiro",
+      "M&Ms"
+    ]
+  },
+  {
+    "id": 119,
+    "words": [
+      "Pulp Fiction",
+      "Coro",
+      "Coliseu",
+      "Snowboard",
+      "Shawarma"
+    ]
+  },
+  {
+    "id": 120,
+    "words": [
+      "Laboratório",
+      "Ninho",
+      "Brinde",
+      "Lancheira",
+      "Balão de Hélio"
+    ]
+  },
+  {
+    "id": 121,
+    "words": [
+      "A Vida é Bela",
+      "Oasis",
+      "Seychelles",
+      "Cronómetro",
+      "Hortelã"
+    ]
+  },
+  {
+    "id": 122,
+    "words": [
+      "Isaac Newton",
+      "Jiboia",
+      "Primeira Guerra Mundial",
+      "Ator",
+      "Bilhete de Avião"
+    ]
+  },
+  {
+    "id": 123,
+    "words": [
+      "Moana",
+      "Rádio",
+      "Selva",
+      "Dardos",
+      "Moqueca"
+    ]
+  },
+  {
+    "id": 124,
+    "words": [
+      "Impressora 3D",
+      "Pradaria",
+      "Pablo Picasso",
+      "Tomada",
+      "Solidariedade"
+    ]
+  },
+  {
+    "id": 125,
+    "words": [
+      "Maquilhagem",
+      "AC/DC",
+      "Lisboa",
+      "Max Verstappen",
+      "Ananás"
+    ]
+  },
+  {
+    "id": 126,
+    "words": [
+      "Hidrogénio",
+      "Tronco",
+      "Revista",
+      "Corretor",
+      "Toalha Xadrez"
+    ]
+  },
+  {
+    "id": 127,
+    "words": [
+      "O Quinto Elemento",
+      "Adele",
+      "Países Baixos",
+      "Patinagem de Velocidade",
+      "Lentilhas"
+    ]
+  },
+  {
+    "id": 128,
+    "words": [
+      "Tiranossauro",
+      "Coruja",
+      "Fénix",
+      "Médico",
+      "Safari"
+    ]
+  },
+  {
+    "id": 129,
+    "words": [
+      "Sylvester Stallone",
+      "Lo-Fi",
+      "México",
+      "Paraquedismo",
+      "Maionese"
+    ]
+  },
+  {
+    "id": 130,
+    "words": [
+      "Criptomoeda",
+      "Tempestade",
+      "Grafíti",
+      "Boné",
+      "Bocejo"
+    ]
+  },
+  {
+    "id": 131,
+    "words": [
+      "Zootopia",
+      "Banda de Garagem",
+      "Vietname",
+      "Real Madrid",
+      "Muffin"
+    ]
+  },
+  {
+    "id": 132,
+    "words": [
+      "Fóssil",
+      "Ave",
+      "Arqueologia",
+      "Luvas",
+      "Telegram"
+    ]
+  },
+  {
+    "id": 133,
+    "words": [
+      "Jim Carrey",
+      "Cabo de Áudio",
+      "Miami",
+      "Equitação",
+      "Mel"
+    ]
+  },
+  {
+    "id": 134,
+    "words": [
+      "Galáxia",
+      "Libélula",
+      "Napoleão Bonaparte",
+      "Enfermeiro",
+      "Word"
+    ]
+  },
+  {
+    "id": 135,
+    "words": [
+      "Velocidade Furiosa",
+      "Nina Simone",
+      "Monte Evereste",
+      "Suplente",
+      "Caju"
+    ]
+  },
+  {
+    "id": 136,
+    "words": [
+      "Yuri Gagarin",
+      "Leão-Marinho",
+      "Trono",
+      "Óculos de Sol",
+      "Serpentina"
+    ]
+  },
+  {
+    "id": 137,
+    "words": [
+      "Exterminador Implacável",
+      "Country",
+      "Líbano",
+      "Tie-Break",
+      "Jantar"
+    ]
+  },
+  {
+    "id": 138,
+    "words": [
+      "Camada de Ozono",
+      "Morsa",
+      "Calendário",
+      "Cola",
+      "Amazon"
+    ]
+  },
+  {
+    "id": 139,
+    "words": [
+      "Os Outros",
+      "Flamenco",
+      "Monte Fuji",
+      "Taça",
+      "Lanche"
+    ]
+  },
+  {
+    "id": 140,
+    "words": [
+      "Magnetismo",
+      "Lago",
+      "Samora Machel",
+      "Arquiteto",
+      "Acrobata"
+    ]
+  },
+  {
+    "id": 141,
+    "words": [
+      "Regresso ao Futuro",
+      "Ed Sheeran",
+      "Meridiano",
+      "Árbitro",
+      "Cuscuz"
+    ]
+  },
+  {
+    "id": 142,
+    "words": [
+      "Upload",
+      "Alce",
+      "Banda Desenhada",
+      "Advogada",
+      "Aula de Dança"
+    ]
+  },
+  {
+    "id": 143,
+    "words": [
+      "A Pequena Sereia",
+      "Red Hot Chili Peppers",
+      "Glaciar",
+      "Troféu",
+      "Bolo de Aniversário"
+    ]
+  },
+  {
+    "id": 144,
+    "words": [
+      "Steve Jobs",
+      "Gaivota",
+      "Gigante",
+      "Pousada",
+      "Puma"
+    ]
+  },
+  {
+    "id": 145,
+    "words": [
+      "Super-Homem",
+      "Punk",
+      "Canal do Panamá",
+      "E-Sports",
+      "Batata Frita"
+    ]
+  },
+  {
+    "id": 146,
+    "words": [
+      "Radar",
+      "Tulipa",
+      "Idade do Bronze",
+      "Mesa de Jantar",
+      "Starbucks"
+    ]
+  },
+  {
+    "id": 147,
+    "words": [
+      "O Senhor dos Anéis",
+      "Hino Nacional",
+      "Oceano Pacífico",
+      "Taekwondo",
+      "Sésamo"
+    ]
+  },
+  {
+    "id": 148,
+    "words": [
+      "Wi-Fi",
+      "Cacto",
+      "Salvador Dalí",
+      "Agenda",
+      "Pringles"
+    ]
+  },
+  {
+    "id": 149,
+    "words": [
+      "Psico",
+      "Jennifer Lopez",
+      "Rio Tamisa",
+      "Manchester City",
+      "Minestrone"
+    ]
+  },
+  {
+    "id": 150,
+    "words": [
+      "Paladar",
+      "Escorpião",
+      "Unicórnio",
+      "Juíza",
+      "Bingo"
+    ]
+  },
+  {
+    "id": 151,
+    "words": [
+      "Taxi Driver",
+      "Nirvana",
+      "Mar Mediterrâneo",
+      "Super Bowl",
+      "Sumo de Laranja"
+    ]
+  },
+  {
+    "id": 152,
+    "words": [
+      "Coração",
+      "Cágado",
+      "Cavaleiro Medieval",
+      "Pijama",
+      "Zelda"
+    ]
+  },
+  {
+    "id": 153,
+    "words": [
+      "Robert De Niro",
+      "Gilberto Gil",
+      "Copenhaga",
+      "Prolongamento",
+      "Waffle"
+    ]
+  },
+  {
+    "id": 154,
+    "words": [
+      "Navegador",
+      "Salamandra",
+      "Duende",
+      "Hospital",
+      "Bikini"
+    ]
+  },
+  {
+    "id": 155,
+    "words": [
+      "Pipoca",
+      "Bach",
+      "Coreia do Sul",
+      "Luvas de Boxe",
+      "Gengibre"
+    ]
+  },
+  {
+    "id": 156,
+    "words": [
+      "Cadeia Alimentar",
+      "Falcão",
+      "Cavalo de Troia",
+      "Cadeira",
+      "Domino's"
+    ]
+  },
+  {
+    "id": 157,
+    "words": [
+      "Pantera Negra",
+      "Milton Nascimento",
+      "Nova Zelândia",
+      "Doping",
+      "Páprica"
+    ]
+  },
+  {
+    "id": 158,
+    "words": [
+      "Computador",
+      "Antílope",
+      "Sereia",
+      "Chapéu",
+      "iPad"
+    ]
+  },
+  {
+    "id": 159,
+    "words": [
+      "Guarda-Roupa",
+      "Pavarotti",
+      "Península",
+      "Badminton",
+      "Açúcar"
+    ]
+  },
+  {
+    "id": 160,
+    "words": [
+      "Evolução",
+      "Coral",
+      "Aguarela",
+      "Elevador",
+      "Aulas de Música"
+    ]
+  },
+  {
+    "id": 161,
+    "words": [
+      "Série de TV",
+      "Microfone",
+      "Acra",
+      "Michael Phelps",
+      "Ovos Mexidos"
+    ]
+  },
+  {
+    "id": 162,
+    "words": [
+      "Efeito de Estufa",
+      "Tubarão Branco",
+      "Hieróglifo",
+      "Carro",
+      "Aplauso"
+    ]
+  },
+  {
+    "id": 163,
+    "words": [
+      "Caça-Fantasmas",
+      "Soundcheck",
+      "Uruguai",
+      "McLaren",
+      "Tempero"
+    ]
+  },
+  {
+    "id": 164,
+    "words": [
+      "Cromossoma",
+      "Urso Pardo",
+      "Palácio",
+      "Fósforos",
+      "Carrossel"
+    ]
+  },
+  {
+    "id": 165,
+    "words": [
+      "Curta-Metragem",
+      "Reggaeton",
+      "Noruega",
+      "Bota de Ouro",
+      "Couve-Flor"
+    ]
+  },
+  {
+    "id": 166,
+    "words": [
+      "5G",
+      "Colmeia",
+      "Parabéns",
+      "Despertador",
+      "Trava-Línguas"
+    ]
+  },
+  {
+    "id": 167,
+    "words": [
+      "Dumbo",
+      "Remix",
+      "Sagrada Família",
+      "Beckenbauer",
+      "Canela"
+    ]
+  },
+  {
+    "id": 168,
+    "words": [
+      "Tabela Periódica",
+      "Floresta Tropical",
+      "Escultura",
+      "Copo",
+      "Gamão"
+    ]
+  },
+  {
+    "id": 169,
+    "words": [
+      "Madagáscar",
+      "Merengue",
+      "Cancún",
+      "Kobe Bryant",
+      "Prato Principal"
+    ]
+  },
+  {
+    "id": 170,
+    "words": [
+      "Portátil",
+      "Maré Alta",
+      "Armadura",
+      "Designer",
+      "Marvel"
+    ]
+  },
+  {
+    "id": 171,
+    "words": [
+      "Ratatouille",
+      "Avicii",
+      "Córsega",
+      "Trampolim",
+      "Ervilhas"
+    ]
+  },
+  {
+    "id": 172,
+    "words": [
+      "Automóvel Autónomo",
+      "Pelicano",
+      "Fada",
+      "Físico",
+      "Massagem"
+    ]
+  },
+  {
+    "id": 173,
+    "words": [
+      "Festival de Cannes",
+      "Serenata",
+      "Pirenéus",
+      "Afundanço",
+      "Goiaba"
+    ]
+  },
+  {
+    "id": 174,
+    "words": [
+      "Sol",
+      "Montanha",
+      "Zodíaco",
+      "Garagem",
+      "Pista de Dança"
+    ]
+  },
+  {
+    "id": 175,
+    "words": [
+      "Antagonista",
+      "Tambor",
+      "Nova Iorque",
+      "NBA",
+      "Wasabi"
+    ]
+  },
+  {
+    "id": 176,
+    "words": [
+      "Marte",
+      "Orquídea",
+      "Abraham Lincoln",
+      "Cineasta",
+      "Fanta"
+    ]
+  },
+  {
+    "id": 177,
+    "words": [
+      "Dirty Dancing",
+      "Violoncelo",
+      "Fronteira",
+      "MotoGP",
+      "Café"
+    ]
+  },
+  {
+    "id": 178,
+    "words": [
+      "Câmara Fotográfica",
+      "Lua Cheia",
+      "Machado de Assis",
+      "Universidade",
+      "Aniversariante"
+    ]
+  },
+  {
+    "id": 179,
+    "words": [
+      "Biografia",
+      "Kizomba",
+      "Chicago",
+      "Futebol",
+      "Sardinha Assada"
+    ]
+  },
+  {
+    "id": 180,
+    "words": [
+      "Olfato",
+      "Babuíno",
+      "Fernando Pessoa",
+      "Pescador",
+      "Slot Machine"
+    ]
+  },
+  {
+    "id": 181,
+    "words": [
+      "Mulher-Maravilha",
+      "Turnê Mundial",
+      "Globo Terrestre",
+      "PSG",
+      "Espinafre"
+    ]
+  },
+  {
+    "id": 182,
+    "words": [
+      "Modem",
+      "Pavão",
+      "Coroa",
+      "Parque Infantil",
+      "Moldura"
+    ]
+  },
+  {
+    "id": 183,
+    "words": [
+      "E.T.",
+      "Elis Regina",
+      "Polo Norte",
+      "Jesse Owens",
+      "Tomate"
+    ]
+  },
+  {
+    "id": 184,
+    "words": [
+      "Tablet",
+      "Musgo",
+      "Descobrimentos",
+      "Barbeiro",
+      "Excel"
+    ]
+  },
+  {
+    "id": 185,
+    "words": [
+      "Scarface",
+      "Rock",
+      "Reino Unido",
+      "Maldini",
+      "Maçã"
+    ]
+  },
+  {
+    "id": 186,
+    "words": [
+      "Tato",
+      "Orangotango",
+      "Templo",
+      "Detetive",
+      "Angry Birds"
+    ]
+  },
+  {
+    "id": 187,
+    "words": [
+      "Jurassic Park",
+      "Soul",
+      "Cidade do México",
+      "Stephen Curry",
+      "Cereais"
+    ]
+  },
+  {
+    "id": 188,
+    "words": [
+      "Buraco Negro",
+      "Jaguar",
+      "Vasco da Gama",
+      "Caderno",
+      "Spa"
+    ]
+  },
+  {
+    "id": 189,
+    "words": [
+      "Divertidamente",
+      "Valência",
+      "Ópera de Sidney",
+      "Fernando Alonso",
+      "Queijo Cheddar"
+    ]
+  },
+  {
+    "id": 190,
+    "words": [
+      "Reator Nuclear",
+      "Pôr do Sol",
+      "Segunda Guerra Mundial",
+      "Poltrona",
+      "Beco sem Saída"
+    ]
+  },
+  {
+    "id": 191,
+    "words": [
+      "Hollywood",
+      "Notorious BIG",
+      "Andes",
+      "Mergulho",
+      "Macaron"
+    ]
+  },
+  {
+    "id": 192,
+    "words": [
+      "Cabo USB",
+      "Alpaca",
+      "Odisseia",
+      "Elétrico",
+      "Meditação"
+    ]
+  },
+  {
+    "id": 193,
+    "words": [
+      "Futurama",
+      "Ritmo",
+      "Angola",
+      "Lionel Messi",
+      "Laranja"
+    ]
+  },
+  {
+    "id": 194,
+    "words": [
+      "Nikola Tesla",
+      "Polvo Gigante",
+      "Chegada à Lua",
+      "Cientista",
+      "Bússola Naval"
+    ]
+  },
+  {
+    "id": 195,
+    "words": [
+      "Bilheteira",
+      "Karaoke",
+      "Taj Mahal",
+      "Ginástica Artística",
+      "Piña Colada"
+    ]
+  },
+  {
+    "id": 196,
+    "words": [
+      "Pixel",
+      "Elefante",
+      "Tribunal",
+      "Cinema",
+      "Ironia"
+    ]
+  },
+  {
+    "id": 197,
+    "words": [
+      "Tom Hanks",
+      "Tchaikovsky",
+      "Cabo Verde",
+      "Eusébio",
+      "Pimenta"
+    ]
+  },
+  {
+    "id": 198,
+    "words": [
+      "Neutrão",
+      "Raposa",
+      "Fortaleza",
+      "Jornalista",
+      "Puzzle"
+    ]
+  },
+  {
+    "id": 199,
+    "words": [
+      "Parasitas",
+      "Canção de Ninar",
+      "Linha do Equador",
+      "Muhammad Ali",
+      "Orégãos"
+    ]
+  },
+  {
+    "id": 200,
+    "words": [
+      "Laser",
+      "Burro",
+      "Esmeralda",
+      "Estacionamento",
+      "Aromaterapia"
+    ]
+  },
+  {
+    "id": 201,
+    "words": [
+      "House",
+      "Djembe",
+      "Fuso Horário",
+      "Mike Tyson",
+      "Pudim"
+    ]
+  },
+  {
+    "id": 202,
+    "words": [
+      "Ressonância Magnética",
+      "Semente",
+      "Teatro Nacional",
+      "Comboio",
+      "Heinz"
+    ]
+  },
+  {
+    "id": 203,
+    "words": [
+      "Margot Robbie",
+      "Sinfonia",
+      "Visto",
+      "Caneleiras",
+      "Samosa"
+    ]
+  },
+  {
+    "id": 204,
+    "words": [
+      "Arquimedes",
+      "Tubarão-Martelo",
+      "Rainha Isabel II",
+      "Banheira",
+      "Firefox"
+    ]
+  },
+  {
+    "id": 205,
+    "words": [
+      "The Mandalorian",
+      "Gospel",
+      "Finlândia",
+      "Medalha de Bronze",
+      "Gin"
+    ]
+  },
+  {
+    "id": 206,
+    "words": [
+      "Triângulo Retângulo",
+      "Dromedário",
+      "Bússola Antiga",
+      "Cama",
+      "Sarcasmo"
+    ]
+  },
+  {
+    "id": 207,
+    "words": [
+      "Premiere",
+      "Davido",
+      "Varsóvia",
+      "Clássico",
+      "Feijão"
+    ]
+  },
+  {
+    "id": 208,
+    "words": [
+      "Fibra Ótica",
+      "Caranguejo",
+      "Voto",
+      "Mecânico",
+      "Gucci"
+    ]
+  },
+  {
+    "id": 209,
+    "words": [
+      "Bohemian Rhapsody",
+      "Clave de Sol",
+      "Torre de Pisa",
+      "Carl Lewis",
+      "Ovo"
+    ]
+  },
+  {
+    "id": 210,
+    "words": [
+      "Eclipse Lunar",
+      "Avestruz",
+      "Liev Tolstói",
+      "Colher",
+      "Homenagem"
+    ]
+  },
+  {
+    "id": 211,
+    "words": [
+      "Game of Thrones",
+      "Roberto Carlos",
+      "Oceano Atlântico",
+      "Modric",
+      "Almoço"
+    ]
+  },
+  {
+    "id": 212,
+    "words": [
+      "Logaritmo",
+      "Aracnídeo",
+      "Atena",
+      "Paramédico",
+      "Reebok"
+    ]
+  },
+  {
+    "id": 213,
+    "words": [
+      "Jackie Chan",
+      "Tom Jobim",
+      "Boston",
+      "Roger Federer",
+      "Açaí"
+    ]
+  },
+  {
+    "id": 214,
+    "words": [
+      "Eletricidade",
+      "Toupeira",
+      "Pintura a Óleo",
+      "Bailarino",
+      "Sudoku"
+    ]
+  },
+  {
+    "id": 215,
+    "words": [
+      "Interestelar",
+      "Green Day",
+      "Zanzibar",
+      "Los Angeles Lakers",
+      "Mandioca"
+    ]
+  },
+  {
+    "id": 216,
+    "words": [
+      "Aquecimento Global",
+      "Leão",
+      "Arco e Flecha",
+      "Pasta de Dentes",
+      "Jacuzzi"
+    ]
+  },
+  {
+    "id": 217,
+    "words": [
+      "Robin Williams",
+      "Aretha Franklin",
+      "Berlim",
+      "Râguebi",
+      "Entrada"
+    ]
+  },
+  {
+    "id": 218,
+    "words": [
+      "Círculo",
+      "Inverno",
+      "Samurai",
+      "Cinto",
+      "Preguiça"
+    ]
+  },
+  {
+    "id": 219,
+    "words": [
+      "Piratas das Caraíbas",
+      "Estúdio de Gravação",
+      "Havana",
+      "Copa América",
+      "Mojito"
+    ]
+  },
+  {
+    "id": 220,
+    "words": [
+      "Plutão",
+      "Gorila",
+      "Nelson Mandela",
+      "Tábua de Corte",
+      "Jantar à Luz de Velas"
+    ]
+  },
+  {
+    "id": 221,
+    "words": [
+      "O Iluminado",
+      "Kanye West",
+      "Monte Kilimanjaro",
+      "Hat-Trick",
+      "Noz"
+    ]
+  },
+  {
+    "id": 222,
+    "words": [
+      "Realidade Virtual",
+      "Vale",
+      "Catedral",
+      "Salva-Vidas",
+      "Visa"
+    ]
+  },
+  {
+    "id": 223,
+    "words": [
+      "Jennifer Aniston",
+      "Mozart",
+      "Peru",
+      "Mariposa",
+      "Vinagre"
+    ]
+  },
+  {
+    "id": 224,
+    "words": [
+      "Lua",
+      "Ovelha",
+      "Juiz",
+      "Restaurante",
+      "Pixar"
+    ]
+  },
+  {
+    "id": 225,
+    "words": [
+      "Braveheart",
+      "Mariah Carey",
+      "Addis Abeba",
+      "Cartão Vermelho",
+      "Pêra"
+    ]
+  },
+  {
+    "id": 226,
+    "words": [
+      "Júpiter",
+      "Orvalho",
+      "Dia do Pai",
+      "Garrafa Térmica",
+      "DC Comics"
+    ]
+  },
+  {
+    "id": 227,
+    "words": [
+      "Documentário",
+      "Linkin Park",
+      "Grécia",
+      "Squash",
+      "Caramelo"
+    ]
+  },
+  {
+    "id": 228,
+    "words": [
+      "Furacão",
+      "Gnu",
+      "Zeus",
+      "Brincos",
+      "Piscina de Ondas"
+    ]
+  },
+  {
+    "id": 229,
+    "words": [
+      "Grease",
+      "Blackpink",
+      "Farol",
+      "Carlos Alcaraz",
+      "Coxinha"
+    ]
+  },
+  {
+    "id": 230,
+    "words": [
+      "Tim Berners-Lee",
+      "Oliveira",
+      "Castelo",
+      "Florista",
+      "Tetris"
+    ]
+  },
+  {
+    "id": 231,
+    "words": [
+      "James Cameron",
+      "Triângulo",
+      "Casa Branca",
+      "Canto",
+      "Pão de Queijo"
+    ]
+  },
+  {
+    "id": 232,
+    "words": [
+      "Telescópio",
+      "Flamingo",
+      "Ano Novo",
+      "Cachecol",
+      "Snapchat"
+    ]
+  },
+  {
+    "id": 233,
+    "words": [
+      "Missão Impossível",
+      "K-Pop",
+      "Praga",
+      "Médio",
+      "Manteiga"
+    ]
+  },
+  {
+    "id": 234,
+    "words": [
+      "Tornado",
+      "Tigre",
+      "Biblioteca",
+      "Fato",
+      "Íman de Frigorífico"
+    ]
+  },
+  {
+    "id": 235,
+    "words": [
+      "Mamma Mia",
+      "Concerto",
+      "São Paulo",
+      "Buffon",
+      "Azeite"
+    ]
+  },
+  {
+    "id": 236,
+    "words": [
+      "Termómetro",
+      "Cascata",
+      "Parlamento",
+      "Educador",
+      "Buzina"
+    ]
+  },
+  {
+    "id": 237,
+    "words": [
+      "Frozen",
+      "Rap",
+      "Veneza",
+      "Lesão",
+      "Buffet"
+    ]
+  },
+  {
+    "id": 238,
+    "words": [
+      "Potássio",
+      "Rato-do-Campo",
+      "UNESCO",
+      "Engenheiro",
+      "Seiko"
+    ]
+  },
+  {
+    "id": 239,
+    "words": [
+      "Christopher Nolan",
+      "Wizkid",
+      "Metrópole",
+      "Remo",
+      "Pavlova"
+    ]
+  },
+  {
+    "id": 240,
+    "words": [
+      "Terramoto",
+      "Minhoca",
+      "Dia dos Trabalhadores",
+      "Relógio de Parede",
+      "Acampamento"
+    ]
+  },
+  {
+    "id": 241,
+    "words": [
+      "O Lobo de Wall Street",
+      "Podcast",
+      "Turquia",
+      "Ginástica Rítmica",
+      "Cachorro-Quente"
+    ]
+  },
+  {
+    "id": 242,
+    "words": [
+      "Tsunami",
+      "Ganso",
+      "Revolução Industrial",
+      "Notário",
+      "Reflexo"
+    ]
+  },
+  {
+    "id": 243,
+    "words": [
+      "Homens de Negro",
+      "Bruno Mars",
+      "Casablanca",
+      "Polo Aquático",
+      "Soro de Leite"
+    ]
+  },
+  {
+    "id": 244,
+    "words": [
+      "Órbita",
+      "Rinoceronte",
+      "Júri",
+      "Panela",
+      "Feira do Livro"
+    ]
+  },
+  {
+    "id": 245,
+    "words": [
+      "Breaking Bad",
+      "Amplificador",
+      "Big Ben",
+      "Mbappé",
+      "Pão Integral"
+    ]
+  },
+  {
+    "id": 246,
+    "words": [
+      "Metabolismo",
+      "Papagaio",
+      "Saudade",
+      "Ginásio",
+      "Hora de Ponta"
+    ]
+  },
+  {
+    "id": 247,
+    "words": [
+      "Tom e Jerry",
+      "Michael Jackson",
+      "África do Sul",
+      "Medalha de Ouro",
+      "Receita"
+    ]
+  },
+  {
+    "id": 248,
+    "words": [
+      "Meteoro",
+      "Coelho",
+      "Museu Britânico",
+      "Frigideira",
+      "Nike"
+    ]
+  },
+  {
+    "id": 249,
+    "words": [
+      "Viola Davis",
+      "Flauta",
+      "Medellín",
+      "Usain Bolt",
+      "Omelete"
+    ]
+  },
+  {
+    "id": 250,
+    "words": [
+      "Aplicação",
+      "Galinha",
+      "Julio Verne",
+      "Centro Comercial",
+      "Casa Assombrada"
+    ]
+  },
+  {
+    "id": 251,
+    "words": [
+      "Rocky",
+      "Queen",
+      "Nápoles",
+      "Corrida de Obstáculos",
+      "Ketchup"
+    ]
+  },
+  {
+    "id": 252,
+    "words": [
+      "Velocidade da Luz",
+      "Peixe-Palhaço",
+      "Gladiador Romano",
+      "Portagem",
+      "The Witcher"
+    ]
+  },
+  {
+    "id": 253,
+    "words": [
+      "Goonies",
+      "MP3",
+      "São Tomé",
+      "Futebol Americano",
+      "Arroz Frito"
+    ]
+  },
+  {
+    "id": 254,
+    "words": [
+      "Estação Espacial",
+      "Neve",
+      "Vampiro",
+      "Empregado de Mesa",
+      "Apple"
+    ]
+  },
+  {
+    "id": 255,
+    "words": [
+      "Protagonista",
+      "Afinador",
+      "Genebra",
+      "Xavi",
+      "Espargos"
+    ]
+  },
+  {
+    "id": 256,
+    "words": [
+      "Pirâmide",
+      "Urso Polar",
+      "Caravela",
+      "Ferro de Engomar",
+      "Roblox"
+    ]
+  },
+  {
+    "id": 257,
+    "words": [
+      "Gravidade",
+      "DJ",
+      "Cristo Redentor",
+      "Decatlo",
+      "Chá Verde"
+    ]
+  },
+  {
+    "id": 258,
+    "words": [
+      "Resolução 4K",
+      "Toca",
+      "Faraó",
+      "Tesoura",
+      "Sorte"
+    ]
+  },
+  {
+    "id": 259,
+    "words": [
+      "Scooby-Doo",
+      "Partitura",
+      "Marrocos",
+      "Triatlo",
+      "Burrito"
+    ]
+  },
+  {
+    "id": 260,
+    "words": [
+      "Cálcio",
+      "Gelo",
+      "O Grito",
+      "Post-it",
+      "Gargalhada"
+    ]
+  },
+  {
+    "id": 261,
+    "words": [
+      "Sailor Moon",
+      "Grammy",
+      "Sardenha",
+      "Tocha Olímpica",
+      "Polvo"
+    ]
+  },
+  {
+    "id": 262,
+    "words": [
+      "Estômago",
+      "Foca",
+      "Pergaminho",
+      "Fotógrafo",
+      "Trevo de Quatro Folhas"
+    ]
+  },
+  {
+    "id": 263,
+    "words": [
+      "Banda Sonora",
+      "Ricky Martin",
+      "Madrid",
+      "Euro",
+      "Limonada"
+    ]
+  },
+  {
+    "id": 264,
+    "words": [
+      "Monitor",
+      "Feto",
+      "Frida Kahlo",
+      "Sabonete",
+      "Férias"
+    ]
+  },
+  {
+    "id": 265,
+    "words": [
+      "Mulan",
+      "Indie",
+      "Cairo",
+      "CrossFit",
+      "Tajine"
+    ]
+  },
+  {
+    "id": 266,
+    "words": [
+      "Asteroide",
+      "Pica-Pau",
+      "Pena e Tinteiro",
+      "Banco",
+      "Colgate"
+    ]
+  },
+  {
+    "id": 267,
+    "words": [
+      "Star Wars",
+      "Palmas",
+      "Estreito de Gibraltar",
+      "Treinador",
+      "Ingrediente"
+    ]
+  },
+  {
+    "id": 268,
+    "words": [
+      "Fórmula",
+      "Seca",
+      "Victor Hugo",
+      "Liquidificador",
+      "Canva"
+    ]
+  },
+  {
+    "id": 269,
+    "words": [
+      "Bruce Lee",
+      "Mariachi",
+      "Irlanda",
+      "Floyd Mayweather",
+      "Lagosta"
+    ]
+  },
+  {
+    "id": 270,
+    "words": [
+      "Paralelo",
+      "Gazela",
+      "Aniversário",
+      "Funil",
+      "Sussurro"
+    ]
+  },
+  {
+    "id": 271,
+    "words": [
+      "A Rede Social",
+      "Tupac",
+      "Istambul",
+      "Wayne Gretzky",
+      "Almôndegas"
+    ]
+  },
+  {
+    "id": 272,
+    "words": [
+      "Turbina Eólica",
+      "Dragão de Komodo",
+      "Edgar Allan Poe",
+      "Cortina",
+      "Counter-Strike"
+    ]
+  },
+  {
+    "id": 273,
+    "words": [
+      "Cadeira de Realizador",
+      "Burna Boy",
+      "Tundra",
+      "FIFA",
+      "Mozzarella"
+    ]
+  },
+  {
+    "id": 274,
+    "words": [
+      "Ada Lovelace",
+      "Fruto",
+      "Imprensa",
+      "Prato",
+      "WhatsApp"
+    ]
+  },
+  {
+    "id": 275,
+    "words": [
+      "Microfone Boom",
+      "Duet",
+      "Jacarta",
+      "Zidane",
+      "Estrogonofe"
+    ]
+  },
+  {
+    "id": 276,
+    "words": [
+      "Bitcoin",
+      "Videira",
+      "Brasão",
+      "Caneta",
+      "Disney"
+    ]
+  },
+  {
+    "id": 277,
+    "words": [
+      "Meu Malvado Favorito",
+      "Piano",
+      "Savana",
+      "Nadia Comaneci",
+      "Coentros"
+    ]
+  },
+  {
+    "id": 278,
+    "words": [
+      "Relâmpago",
+      "Folha",
+      "Múmia",
+      "Túnel",
+      "Ponte de Feriado"
+    ]
+  },
+  {
+    "id": 279,
+    "words": [
+      "Kung Fu Panda",
+      "Calvin Harris",
+      "Roma",
+      "Australian Open",
+      "Biryani"
+    ]
+  },
+  {
+    "id": 280,
+    "words": [
+      "Cérebro",
+      "Réptil",
+      "Sociologia",
+      "Cabeleireiro",
+      "Liberdade"
+    ]
+  },
+  {
+    "id": 281,
+    "words": [
+      "Câmara de Filmar",
+      "Mariza",
+      "Bogotá",
+      "Penálti",
+      "Abóbora"
+    ]
+  },
+  {
+    "id": 282,
+    "words": [
+      "GPS",
+      "Esquilo",
+      "Grécia Antiga",
+      "Barco",
+      "Porsche"
+    ]
+  },
+  {
+    "id": 283,
+    "words": [
+      "Tarzan",
+      "Metrónomo",
+      "Suécia",
+      "Padel",
+      "Caipirinha"
+    ]
+  },
+  {
+    "id": 284,
+    "words": [
+      "Esqueleto",
+      "Hibernação",
+      "Minotauro",
+      "Autocarro",
+      "Baralho de Cartas"
+    ]
+  },
+  {
+    "id": 285,
+    "words": [
+      "Titanic",
+      "Bee Gees",
+      "Nigéria",
+      "Karting",
+      "Ceviche"
+    ]
+  },
+  {
+    "id": 286,
+    "words": [
+      "Realidade Aumentada",
+      "Pinheiro",
+      "Mesquita",
+      "Congelador",
+      "Exposição"
+    ]
+  },
+  {
+    "id": 287,
+    "words": [
+      "Wall-E",
+      "Bachata",
+      "Japão",
+      "Salah",
+      "Puré de Batata"
+    ]
+  },
+  {
+    "id": 288,
+    "words": [
+      "Oxigénio",
+      "Baleia Orca",
+      "Espada",
+      "Champô",
+      "Estreia"
+    ]
+  },
+  {
+    "id": 289,
+    "words": [
+      "Up Altamente",
+      "Xilofone",
+      "Grand Canyon",
+      "Babe Ruth",
+      "Latte"
+    ]
+  },
+  {
+    "id": 290,
+    "words": [
+      "Energia Cinética",
+      "Mamífero",
+      "Fantasma",
+      "Camisola",
+      "Rumor"
+    ]
+  },
+  {
+    "id": 291,
+    "words": [
+      "Cinema ao Ar Livre",
+      "Disco",
+      "Rússia",
+      "Roland Garros",
+      "Rabanete"
+    ]
+  },
+  {
+    "id": 292,
+    "words": [
+      "Algoritmo",
+      "Louva-a-Deus",
+      "A Última Ceia",
+      "Carteira",
+      "Bolo de Chocolate"
+    ]
+  },
+  {
+    "id": 293,
+    "words": [
+      "Joker",
+      "Snoop Dogg",
+      "Aeroporto",
+      "Bancada",
+      "Sal Marinho"
+    ]
+  },
+  {
+    "id": 294,
+    "words": [
+      "Bug",
+      "Zebra",
+      "Constituição",
+      "Astrónomo",
+      "Cadeira de Praia"
+    ]
+  },
+  {
+    "id": 295,
+    "words": [
+      "Cavaleiros do Zodíaco",
+      "Martin Garrix",
+      "Paris",
+      "Lançamento do Peso",
+      "Figo"
+    ]
+  },
+  {
+    "id": 296,
+    "words": [
+      "Marie Curie",
+      "Jacaré",
+      "Aqueduto",
+      "Programador",
+      "Fato de Banho"
+    ]
+  },
+  {
+    "id": 297,
+    "words": [
+      "Como Treinar o Teu Dragão",
+      "Amapiano",
+      "Himalaias",
+      "Futsal",
+      "Cogumelos"
+    ]
+  },
+  {
+    "id": 298,
+    "words": [
+      "Router",
+      "Chimpanzé",
+      "Poema",
+      "Faca",
+      "Clash Royale"
+    ]
+  },
+  {
+    "id": 299,
+    "words": [
+      "Filme de Terror",
+      "Baquetas",
+      "Consulado",
+      "Desempate por Penáltis",
+      "Vodka"
+    ]
+  },
+  {
+    "id": 300,
+    "words": [
+      "Equação",
+      "Água-Viva",
+      "Idade Média",
+      "Meias",
+      "Overwatch"
+    ]
+  },
+  {
+    "id": 301,
+    "words": [
+      "Arnold Schwarzenegger",
+      "Polca",
+      "Maputo",
+      "Michael Schumacher",
+      "Piri-Piri"
+    ]
+  },
+  {
+    "id": 302,
+    "words": [
+      "Rim",
+      "Formiga",
+      "Império Romano",
+      "Máquina de Café",
+      "Miragem"
+    ]
+  },
+  {
+    "id": 303,
+    "words": [
+      "Maratona de Séries",
+      "Beethoven",
+      "Rio Mississipi",
+      "Maradona",
+      "Cheesecake"
+    ]
+  },
+  {
+    "id": 304,
+    "words": [
+      "Download",
+      "Verão",
+      "José Saramago",
+      "Lençol",
+      "Recorde"
+    ]
+  },
+  {
+    "id": 305,
+    "words": [
+      "Martin Scorsese",
+      "Taylor Swift",
+      "Acrópole",
+      "Fórmula 1",
+      "Barbecue"
+    ]
+  },
+  {
+    "id": 306,
+    "words": [
+      "Balança",
+      "Mocho",
+      "Cofre",
+      "Saco-Cama",
+      "Castelo de Areia"
+    ]
+  },
+  {
+    "id": 307,
+    "words": [
+      "Meryl Streep",
+      "Ivete Sangalo",
+      "Fronteira Seca",
+      "Golfe",
+      "Guacamole"
+    ]
+  },
+  {
+    "id": 308,
+    "words": [
+      "Vacina",
+      "Teia de Aranha",
+      "Winston Churchill",
+      "Tenda",
+      "Assassin's Creed"
+    ]
+  },
+  {
+    "id": 309,
+    "words": [
+      "Looney Tunes",
+      "Freestyle",
+      "Canal de Suez",
+      "Costas",
+      "Sushi"
+    ]
+  },
+  {
+    "id": 310,
+    "words": [
+      "Placa Gráfica",
+      "Lémure",
+      "Constelação",
+      "Colchão",
+      "Guarda-Sol"
+    ]
+  },
+  {
+    "id": 311,
+    "words": [
+      "Procurando Nemo",
+      "Semba",
+      "Deserto do Namibe",
+      "Pole Position",
+      "Caril"
+    ]
+  },
+  {
+    "id": 312,
+    "words": [
+      "Microscópio",
+      "Abelha",
+      "Pérola",
+      "Estilista",
+      "Honda"
+    ]
+  },
+  {
+    "id": 313,
+    "words": [
+      "CSI",
+      "Cesária Évora",
+      "Sicília",
+      "Boca Juniors",
+      "Refrigerante"
+    ]
+  },
+  {
+    "id": 314,
+    "words": [
+      "Encriptação",
+      "Águia",
+      "Casamento",
+      "Botas",
+      "BMW"
+    ]
+  },
+  {
+    "id": 315,
+    "words": [
+      "The Walking Dead",
+      "Pulseira VIP",
+      "Capital",
+      "Capitão de Equipa",
+      "Crepe"
+    ]
+  },
+  {
+    "id": 316,
+    "words": [
+      "Louis Pasteur",
+      "Mangal",
+      "Carta",
+      "Empreendedor",
+      "Mercado de Pulgas"
+    ]
+  },
+  {
+    "id": 317,
+    "words": [
+      "Duplo de Ação",
+      "Walkman",
+      "Passaporte",
+      "Ferrari",
+      "Pêssego"
+    ]
+  },
+  {
+    "id": 318,
+    "words": [
+      "Articulação",
+      "Gato",
+      "Andy Warhol",
+      "Padeiro",
+      "Noite de Jogos"
+    ]
+  },
+  {
+    "id": 319,
+    "words": [
+      "Black Mirror",
+      "Freddie Mercury",
+      "Florença",
+      "Taco de Golfe",
+      "Sanduíche"
+    ]
+  },
+  {
+    "id": 320,
+    "words": [
+      "Dinossauro",
+      "Girassol",
+      "Rubi",
+      "Colar",
+      "Rapel"
+    ]
+  },
+  {
+    "id": 321,
+    "words": [
+      "Dexter",
+      "Radiohead",
+      "Longitude",
+      "Box",
+      "Baguete"
+    ]
+  },
+  {
+    "id": 322,
+    "words": [
+      "Bactéria",
+      "Sapo",
+      "Peste Negra",
+      "Contabilista",
+      "Burger King"
+    ]
+  },
+  {
+    "id": 323,
+    "words": [
+      "Cinderela",
+      "Samba",
+      "Porto Rico",
+      "Red Bull Racing",
+      "Grelhado"
+    ]
+  },
+  {
+    "id": 324,
+    "words": [
+      "Backup",
+      "Hibisco",
+      "Banksy",
+      "Torradeira",
+      "Coca-Cola"
+    ]
+  },
+  {
+    "id": 325,
+    "words": [
+      "How I Met Your Mother",
+      "Madonna",
+      "Sidney",
+      "Bola de Ouro",
+      "Brownie"
+    ]
+  },
+  {
+    "id": 326,
+    "words": [
+      "Aurora Boreal",
+      "Coiote",
+      "George Washington",
+      "Relógio de Pulso",
+      "PayPal"
+    ]
+  },
+  {
+    "id": 327,
+    "words": [
+      "Netflix",
+      "Carlos Paredes",
+      "Helsínquia",
+      "Basebol",
+      "Fondue"
+    ]
+  },
+  {
+    "id": 328,
+    "words": [
+      "Célula",
+      "Cravo",
+      "Baú",
+      "Segurança",
+      "Street Fighter"
+    ]
+  },
+  {
+    "id": 329,
+    "words": [
+      "Emma Stone",
+      "Baixo",
+      "Dubai",
+      "Liga dos Campeões",
+      "Caril em Pó"
+    ]
+  },
+  {
+    "id": 330,
+    "words": [
+      "Comboio Bala",
+      "Maré Baixa",
+      "Mia Couto",
+      "Interruptor",
+      "Super Mario"
+    ]
+  },
+  {
+    "id": 331,
+    "words": [
+      "O Pianista",
+      "Pop",
+      "Laguna",
+      "Skate",
+      "Manjericão"
+    ]
+  },
+  {
+    "id": 332,
+    "words": [
+      "Palavra-Passe",
+      "Lontra",
+      "O Pensador",
+      "Escola",
+      "Sonic"
+    ]
+  },
+  {
+    "id": 333,
+    "words": [
+      "Keanu Reeves",
+      "Celine Dion",
+      "Cidade do Cabo",
+      "Cristiano Ronaldo",
+      "Geleia"
+    ]
+  },
+  {
+    "id": 334,
+    "words": [
+      "Alan Turing",
+      "Carvalho",
+      "Tesouro",
+      "Motorista",
+      "Nikon"
+    ]
+  },
+  {
+    "id": 335,
+    "words": [
+      "Bambi",
+      "Forró",
+      "Deserto do Saara",
+      "Larry Bird",
+      "Caramelizado"
+    ]
+  },
+  {
+    "id": 336,
+    "words": [
+      "Carregador",
+      "Cegonha",
+      "Mahatma Gandhi",
+      "Aquecedor",
+      "Nestlé"
+    ]
+  },
+  {
+    "id": 337,
+    "words": [
+      "Carros",
+      "Kuduro",
+      "Galápagos",
+      "Maratona",
+      "Compota"
+    ]
+  },
+  {
+    "id": 338,
+    "words": [
+      "Traje Espacial",
+      "Aranha",
+      "Idade da Pedra",
+      "Clips",
+      "Suspiro"
+    ]
+  },
+  {
+    "id": 339,
+    "words": [
+      "Os Simpsons",
+      "Teclado",
+      "Embaixada",
+      "Serena Williams",
+      "Banana"
+    ]
+  },
+  {
+    "id": 340,
+    "words": [
+      "Reciclagem",
+      "Chita",
+      "Catapulta",
+      "Dentista",
+      "Ferrero Rocher"
+    ]
+  },
+  {
+    "id": 341,
+    "words": [
+      "Quentin Tarantino",
+      "Clarinete",
+      "Mar das Caraíbas",
+      "Salto à Vara",
+      "Sidra"
+    ]
+  },
+  {
+    "id": 342,
+    "words": [
+      "Raio-X",
+      "Rã",
+      "Raphael",
+      "Micro-Ondas",
+      "Duty Free"
+    ]
+  },
+  {
+    "id": 343,
+    "words": [
+      "Dragon Ball",
+      "Tina Turner",
+      "Montreal",
+      "Iniesta",
+      "Melancia"
+    ]
+  },
+  {
+    "id": 344,
+    "words": [
+      "Antivírus",
+      "Granizo",
+      "Bandeira",
+      "Batedeira",
+      "Pictionary"
+    ]
+  },
+  {
+    "id": 345,
+    "words": [
+      "Zendaya",
+      "Solo de Guitarra",
+      "Lima",
+      "Cartão Amarelo",
+      "Tacos"
+    ]
+  },
+  {
+    "id": 346,
+    "words": [
+      "Eletrão",
+      "Margarida",
+      "Jorge Amado",
+      "Tradutor",
+      "Cantil"
+    ]
+  },
+  {
+    "id": 347,
+    "words": [
+      "A Idade do Gelo",
+      "Marisa Monte",
+      "Arábia Saudita",
+      "Bayern Munique",
+      "Pimento"
+    ]
+  },
+  {
+    "id": 348,
+    "words": [
+      "Cometa",
+      "Lírio",
+      "Gabriel García Márquez",
+      "Passadeira",
+      "Trilho"
+    ]
+  },
+  {
+    "id": 349,
+    "words": [
+      "Claquete",
+      "Beatbox",
+      "Ilha de Páscoa",
+      "Boston Celtics",
+      "Cardamomo"
+    ]
+  },
+  {
+    "id": 350,
+    "words": [
+      "Bill Gates",
+      "Pólen",
+      "Democracia",
+      "Personal Trainer",
+      "Rolex"
+    ]
+  },
+  {
+    "id": 351,
+    "words": [
+      "Comédia Romântica",
+      "Marshmello",
+      "Banguecoque",
+      "Round",
+      "Brunch"
+    ]
+  },
+  {
+    "id": 352,
+    "words": [
+      "Estetoscópio",
+      "Gruta",
+      "Diamante",
+      "Sofá",
+      "Disfarce"
+    ]
+  },
+  {
+    "id": 353,
+    "words": [
+      "Alfred Hitchcock",
+      "Autotune",
+      "Mar Morto",
+      "Nocaute",
+      "Brócolos"
+    ]
+  },
+  {
+    "id": 354,
+    "words": [
+      "Silício",
+      "Pardal",
+      "Alexandre o Grande",
+      "Ourives",
+      "Bola de Cristal"
+    ]
+  },
+  {
+    "id": 355,
+    "words": [
+      "Tom Cruise",
+      "A Capella",
+      "Jordânia",
+      "Ciclismo",
+      "Cappuccino"
+    ]
+  },
+  {
+    "id": 356,
+    "words": [
+      "SSD",
+      "Nascente",
+      "Moeda Antiga",
+      "Correios",
+      "Piscina Natural"
+    ]
+  },
+  {
+    "id": 357,
+    "words": [
+      "Sherlock",
+      "Lady Gaga",
+      "Beira",
+      "Simone Biles",
+      "Cereja"
+    ]
+  },
+  {
+    "id": 358,
+    "words": [
+      "HDMI",
+      "Camuflagem",
+      "Revolução Francesa",
+      "Esfregona",
+      "Casio"
+    ]
+  },
+  {
+    "id": 359,
+    "words": [
+      "Julia Roberts",
+      "Tenor",
+      "Colômbia",
+      "Derbi",
+      "Paella"
+    ]
+  },
+  {
+    "id": 360,
+    "words": [
+      "Internet",
+      "Caverna",
+      "Centauro",
+      "Ponte",
+      "Linux"
+    ]
+  },
+  {
+    "id": 361,
+    "words": [
+      "Round 6",
+      "Salsa",
+      "Oceano Índico",
+      "Arsenal",
+      "Mousse de Chocolate"
+    ]
+  },
+  {
+    "id": 362,
+    "words": [
+      "Via Láctea",
+      "Iguana",
+      "Posídon",
+      "Vassoura",
+      "Tomb Raider"
+    ]
+  },
+  {
+    "id": 363,
+    "words": [
+      "Spoiler",
+      "Compasso",
+      "Islândia",
+      "Andebol",
+      "Frito"
+    ]
+  },
+  {
+    "id": 364,
+    "words": [
+      "Pitágoras",
+      "Brisa",
+      "Lei",
+      "Árbitra",
+      "Sombra"
+    ]
+  },
+  {
+    "id": 365,
+    "words": [
+      "One Piece",
+      "Funk",
+      "Hawaii",
+      "Shaquille O'Neal",
+      "Feijoada"
+    ]
+  },
+  {
+    "id": 366,
+    "words": [
+      "Molécula",
+      "Nascer do Sol",
+      "Conto",
+      "Ar Condicionado",
+      "Mapa Turístico"
+    ]
+  },
+  {
+    "id": 367,
+    "words": [
+      "Os Incríveis",
+      "Harpa",
+      "Suíça",
+      "Estádio",
+      "Quiche"
+    ]
+  },
+  {
+    "id": 368,
+    "words": [
+      "Sonar",
+      "Cabra",
+      "Egito Antigo",
+      "Metro",
+      "GoPro"
+    ]
+  },
+  {
+    "id": 369,
+    "words": [
+      "Bollywood",
+      "Backstreet Boys",
+      "Nairobi",
+      "Defesa",
+      "Mostarda"
+    ]
+  },
+  {
+    "id": 370,
+    "words": [
+      "Satélite",
+      "Panda",
+      "Formatura",
+      "Carpinteiro",
+      "KitKat"
+    ]
+  },
+  {
+    "id": 371,
+    "words": [
+      "Episódio Piloto",
+      "Pedal de Efeitos",
+      "Gronelândia",
+      "Didier Drogba",
+      "Atum"
+    ]
+  },
+  {
+    "id": 372,
+    "words": [
+      "Galileu Galilei",
+      "Embondeiro",
+      "Arquitetura",
+      "Varanda",
+      "Catan"
+    ]
+  },
+  {
+    "id": 373,
+    "words": [
+      "Death Note",
+      "Coldplay",
+      "Brasil",
+      "Benzema",
+      "Natas"
+    ]
+  },
+  {
+    "id": 374,
+    "words": [
+      "Vénus",
+      "Duna",
+      "Escudo",
+      "Gerente",
+      "Sesta"
+    ]
+  },
+  {
+    "id": 375,
+    "words": [
+      "Branca de Neve",
+      "Hugh Masekela",
+      "Canárias",
+      "Natação",
+      "Gaspacho"
+    ]
+  },
+  {
+    "id": 376,
+    "words": [
+      "Vírus",
+      "Mosca",
+      "Joana d'Arc",
+      "Lanterna",
+      "Âncora"
+    ]
+  },
+  {
+    "id": 377,
+    "words": [
+      "The Office",
+      "Eurovisão",
+      "Buenos Aires",
+      "Tiro Desportivo",
+      "Húmus"
+    ]
+  },
+  {
+    "id": 378,
+    "words": [
+      "Memória RAM",
+      "Veado",
+      "Martin Luther King",
+      "Mercado",
+      "Espirro"
+    ]
+  },
+  {
+    "id": 379,
+    "words": [
+      "Eddie Murphy",
+      "Prince",
+      "Quénia",
+      "Estafeta",
+      "Tiramisu"
+    ]
+  },
+  {
+    "id": 380,
+    "words": [
+      "Código-Fonte",
+      "Canguru",
+      "Páscoa",
+      "Pilha",
+      "Palavras Cruzadas"
+    ]
+  },
+  {
+    "id": 381,
+    "words": [
+      "A Bela e o Monstro",
+      "Fã-Clube",
+      "França",
+      "Tour de France",
+      "Uva"
+    ]
+  },
+  {
+    "id": 382,
+    "words": [
+      "Email",
+      "Cisne",
+      "Feriado",
+      "Chave",
+      "Ford"
+    ]
+  },
+  {
+    "id": 383,
+    "words": [
+      "Blade Runner",
+      "Daft Punk",
+      "Porto Marítimo",
+      "Medalha de Prata",
+      "Cebola"
+    ]
+  },
+  {
+    "id": 384,
+    "words": [
+      "Terra",
+      "Macaco",
+      "Luís de Camões",
+      "Ralador",
+      "Honestidade"
+    ]
+  },
+  {
+    "id": 385,
+    "words": [
+      "Shrek",
+      "Paul McCartney",
+      "Mar Vermelho",
+      "Ayrton Senna",
+      "Pesto"
+    ]
+  },
+  {
+    "id": 386,
+    "words": [
+      "Protão",
+      "Joaninha",
+      "Dicionário",
+      "Guarda-Chuva",
+      "Nivea"
+    ]
+  },
+  {
+    "id": 387,
+    "words": [
+      "Vilão",
+      "Gaita de Foles",
+      "Vulcão",
+      "Sporting",
+      "Noz-Moscada"
+    ]
+  },
+  {
+    "id": 388,
+    "words": [
+      "Azoto",
+      "Ouriço",
+      "Dia da Criança",
+      "Guardanapo",
+      "Cinto de Segurança"
+    ]
+  },
+  {
+    "id": 389,
+    "words": [
+      "Dune",
+      "Bateria",
+      "Londres",
+      "Haaland",
+      "Churros"
+    ]
+  },
+  {
+    "id": 390,
+    "words": [
+      "Hipótese",
+      "Lama",
+      "Queda do Muro de Berlim",
+      "Cave",
+      "Twitter"
+    ]
+  },
+  {
+    "id": 391,
+    "words": [
+      "Temporada",
+      "Grunge",
+      "Pirâmides do Egito",
+      "Ténis de Mesa",
+      "Salada Grega"
+    ]
+  },
+  {
+    "id": 392,
+    "words": [
+      "Bluetooth",
+      "Néctar",
+      "Ruínas",
+      "Capitão de Navio",
+      "Candy Crush"
+    ]
+  },
+  {
+    "id": 393,
+    "words": [
+      "Hayao Miyazaki",
+      "Amália Rodrigues",
+      "Los Angeles",
+      "Pelé",
+      "Alho"
+    ]
+  },
+  {
+    "id": 394,
+    "words": [
+      "Podcast Digital",
+      "Leopardo",
+      "Lenda",
+      "Bibliotecário",
+      "Marinha"
+    ]
+  },
+  {
+    "id": 395,
+    "words": [
+      "Western",
+      "Cassete",
+      "Caracas",
+      "Curling",
+      "Torrada"
+    ]
+  },
+  {
+    "id": 396,
+    "words": [
+      "Leonardo da Vinci",
+      "Vaca",
+      "Mago",
+      "Sala de Estar",
+      "Pinhata"
+    ]
+  },
+  {
+    "id": 397,
+    "words": [
+      "A Origem",
+      "CD",
+      "Xangai",
+      "Balneário",
+      "Manga"
+    ]
+  },
+  {
+    "id": 398,
+    "words": [
+      "Firewall",
+      "Rosa",
+      "Urna",
+      "Hotel",
+      "Leilão"
+    ]
+  },
+  {
+    "id": 399,
+    "words": [
+      "Musical",
+      "Tango",
+      "Cataratas Vitória",
+      "Lewis Hamilton",
+      "Frango Grelhado"
+    ]
+  },
+  {
+    "id": 400,
+    "words": [
+      "Ecrã Tátil",
+      "Omnívoro",
+      "Rembrandt",
+      "Camisa",
+      "KFC"
+    ]
+  },
+  {
+    "id": 401,
+    "words": [
+      "Django",
+      "Vivaldi",
+      "Tóquio",
+      "Magic Johnson",
+      "Expresso"
+    ]
+  },
+  {
+    "id": 402,
+    "words": [
+      "Ouro",
+      "Palmeira",
+      "Guernica",
+      "Eletricista",
+      "Trapezista"
+    ]
+  },
+  {
+    "id": 403,
+    "words": [
+      "Prison Break",
+      "Backstage",
+      "Etiópia",
+      "Mercedes F1",
+      "Iogurte"
+    ]
+  },
+  {
+    "id": 404,
+    "words": [
+      "Biodiversidade",
+      "Mosquito",
+      "Desfile",
+      "Caçarola",
+      "Asa Delta"
+    ]
+  },
+  {
+    "id": 405,
+    "words": [
+      "Vikings",
+      "Trompete",
+      "Joanesburgo",
+      "Bandeirinha",
+      "Maracujá"
+    ]
+  },
+  {
+    "id": 406,
+    "words": [
+      "Microchip",
+      "Girafa",
+      "Advogado",
+      "Assistente de Bordo",
+      "Bicicleta de Montanha"
+    ]
+  },
+  {
+    "id": 407,
+    "words": [
+      "La Casa de Papel",
+      "Violão",
+      "Chile",
+      "Bowling",
+      "Salmão"
+    ]
+  },
+  {
+    "id": 408,
+    "words": [
+      "Sódio",
+      "Anfíbio",
+      "Hércules",
+      "Espelho",
+      "Escala"
+    ]
+  },
+  {
+    "id": 409,
+    "words": [
+      "Óscares",
+      "Metallica",
+      "Emirados Árabes",
+      "Avançado",
+      "Smoothie"
+    ]
+  },
+  {
+    "id": 410,
+    "words": [
+      "Urânio",
+      "Dente-de-Leão",
+      "Guerra Fria",
+      "Guia Turístico",
+      "Mastercard"
+    ]
+  },
+  {
+    "id": 411,
+    "words": [
+      "Leonardo DiCaprio",
+      "Fela Kuti",
+      "Barcelona",
+      "Xadrez",
+      "Mirtilo"
+    ]
+  },
+  {
+    "id": 412,
+    "words": [
+      "Mercúrio Planeta",
+      "Inseto",
+      "Dragão",
+      "Moto",
+      "Sprite"
+    ]
+  },
+  {
+    "id": 413,
+    "words": [
+      "Grey's Anatomy",
+      "Saxofone",
+      "Estocolmo",
+      "Raquete",
+      "Milho"
+    ]
+  },
+  {
+    "id": 414,
+    "words": [
+      "Alexander Fleming",
+      "Salgueiro",
+      "Batizado",
+      "Supermercado",
+      "Máscara"
+    ]
+  },
+  {
+    "id": 415,
+    "words": [
+      "Câmara Lenta",
+      "Produtor Musical",
+      "Lagos",
+      "Cruyff",
+      "Sopa de Pedra"
+    ]
+  },
+  {
+    "id": 416,
+    "words": [
+      "Albert Einstein",
+      "Coqueiro",
+      "Vestido",
+      "Elogio",
+      "O Padrinho"
+    ]
+  },
+  {
+    "id": 417,
+    "words": [
+      "Led Zeppelin",
+      "Estados Unidos",
+      "Kevin Durant",
+      "Cocktail",
+      "Avião"
+    ]
+  },
+  {
+    "id": 418,
+    "words": [
+      "Coala",
+      "Ferry",
+      "Roleta",
+      "Cinema Paraíso",
+      "Guns N' Roses"
+    ]
+  },
+  {
+    "id": 419,
+    "words": [
+      "Madeira",
+      "Campeonato do Mundo",
+      "Farinha",
+      "Rato",
+      "Hiena"
+    ]
+  },
+  {
+    "id": 420,
+    "words": [
+      "Jardineiro",
+      "Circo",
+      "Stanley Kubrick",
+      "Acordeão",
+      "Baía"
+    ]
+  },
+  {
+    "id": 421,
+    "words": [
+      "Pontapé de Baliza",
+      "Sopa de Tomate",
+      "Inteligência Artificial",
+      "Pombo",
+      "Quarto"
+    ]
+  },
+  {
+    "id": 422,
+    "words": [
+      "Mochileiro",
+      "Steven Spielberg",
+      "Youssou N'Dour",
+      "Jerusalém",
+      "Alongamentos"
+    ]
+  },
+  {
+    "id": 423,
+    "words": [
+      "Milkshake",
+      "Nuvem",
+      "Camelo",
+      "Economista",
+      "Canivete"
+    ]
+  },
+  {
+    "id": 424,
+    "words": [
+      "Tapete Vermelho",
+      "Camarim",
+      "Budapeste",
+      "Poker",
+      "Francesinha"
+    ]
+  },
+  {
+    "id": 425,
+    "words": [
+      "Robô",
+      "Presa",
+      "Vendedor",
+      "Fender",
+      "It A Coisa"
+    ]
+  },
+  {
+    "id": 426,
+    "words": [
+      "Balada",
+      "Rio Danúbio",
+      "Samuel Eto'o",
+      "Cerveja",
+      "Sensor"
+    ]
+  },
+  {
+    "id": 427,
+    "words": [
+      "Víbora",
+      "Sobretudo",
+      "Cluedo",
+      "Gladiador",
+      "Cumbia"
+    ]
+  },
+  {
+    "id": 428,
+    "words": [
+      "Polo Sul",
+      "Bobsleigh",
+      "Pequeno-Almoço",
+      "Cubo",
+      "Herbívoro"
+    ]
+  },
+  {
+    "id": 429,
+    "words": [
+      "Fisioterapeuta",
+      "Vela Náutica",
+      "Indiana Jones",
+      "Bossa Nova",
+      "Rio de Janeiro"
+    ]
+  },
+  {
+    "id": 430,
+    "words": [
+      "Livre Direto",
+      "Leite",
+      "Corrente Elétrica",
+      "Raia",
+      "Candeeiro"
+    ]
+  },
+  {
+    "id": 431,
+    "words": [
+      "Bose",
+      "Pokémon",
+      "Bad Bunny",
+      "Ilha Deserta",
+      "Flamengo"
+    ]
+  },
+  {
+    "id": 432,
+    "words": [
+      "Lula",
+      "Pulmão",
+      "Flor",
+      "Afia",
+      "Coincidência"
+    ]
+  },
+  {
+    "id": 433,
+    "words": [
+      "Pinóquio",
+      "Videoclip",
+      "Abu Dhabi",
+      "Patinagem Artística",
+      "Xima"
+    ]
+  },
+  {
+    "id": 434,
+    "words": [
+      "Radiação",
+      "Saca-Rolhas",
+      "Atalho",
+      "Kill Bill",
+      "Elvis Presley"
+    ]
+  },
+  {
+    "id": 435,
+    "words": [
+      "Israel",
+      "Benfica",
+      "Gelado",
+      "Base de Dados",
+      "Cirurgião"
+    ]
+  },
+  {
+    "id": 436,
+    "words": [
+      "Estrela Cadente",
+      "Mad Max",
+      "Afrobeat",
+      "Stonehenge",
+      "Maria Sharapova"
+    ]
+  },
+  {
+    "id": 437,
+    "words": [
+      "Salada César",
+      "Fotossíntese",
+      "Piloto de Avião",
+      "Ferradura",
+      "Figurante"
+    ]
+  },
+  {
+    "id": 438,
+    "words": [
+      "Caetano Veloso",
+      "Paraguai",
+      "Salto em Altura",
+      "Framboesa",
+      "Fígado"
+    ]
+  },
+  {
+    "id": 439,
+    "words": [
+      "Cozinha",
+      "Cubo de Rubik",
+      "Denzel Washington",
+      "Valsa",
+      "Mumbai"
+    ]
+  },
+  {
+    "id": 440,
+    "words": [
+      "Rally",
+      "Papaia",
+      "Úrano",
+      "Pedreiro",
+      "Red Dead Redemption"
+    ]
+  },
+  {
+    "id": 441,
+    "words": [
+      "Top Gun",
+      "Justin Bieber",
+      "Itália",
+      "Snooker",
+      "Amêndoa"
+    ]
+  },
+  {
+    "id": 442,
+    "words": [
+      "Teoria",
+      "Tapete",
+      "Crepúsculo",
+      "Trailer",
+      "Palheta"
+    ]
+  },
+  {
+    "id": 443,
+    "words": [
+      "Toronto",
+      "Juventus",
+      "Arroz Branco",
+      "Helicóptero",
+      "Forno"
+    ]
+  },
+  {
+    "id": 444,
+    "words": [
+      "Mala de Cabine",
+      "Minions",
+      "Ensaio",
+      "Estátua da Liberdade",
+      "Intervalo"
+    ]
+  },
+  {
+    "id": 445,
+    "words": [
+      "Hambúrguer",
+      "Visão",
+      "Ventoinha",
+      "Chrome",
+      "Toy Story"
+    ]
+  },
+  {
+    "id": 446,
+    "words": [
+      "Rumba",
+      "Nampula",
+      "MMA",
+      "Assado",
+      "Imunidade"
+    ]
+  },
+  {
+    "id": 447,
+    "words": [
+      "Pulseira",
+      "Coragem",
+      "Thriller",
+      "ABBA",
+      "Alemanha"
+    ]
+  },
+  {
+    "id": 448,
+    "words": [
+      "Basquetebol",
+      "Bacalhau",
+      "Carbono",
+      "Secador de Cabelo",
+      "Sonho"
+    ]
+  },
+  {
+    "id": 449,
+    "words": [
+      "Wandinha",
+      "Melodia",
+      "Moçambique",
+      "Ace",
+      "Morango"
+    ]
+  },
+  {
+    "id": 450,
+    "words": [
+      "Extinção",
+      "Tábua de Engomar",
+      "Halo",
+      "O Silêncio dos Inocentes",
+      "Assovio"
+    ]
+  },
+  {
+    "id": 451,
+    "words": [
+      "Autoestrada",
+      "Karaté",
+      "Camarão",
+      "Esfera",
+      "Chinelos"
+    ]
+  },
+  {
+    "id": 452,
+    "words": [
+      "Zoom",
+      "Tubarão",
+      "Bateria Eletrónica",
+      "Austrália",
+      "Lançamento do Dardo"
+    ]
+  },
+  {
+    "id": 453,
+    "words": [
+      "Lasanha",
+      "Hélio",
+      "Químico",
+      "Mortal Kombat",
+      "Karate Kid"
+    ]
+  },
+  {
+    "id": 454,
+    "words": [
+      "Orquestra",
+      "Oslo",
+      "UEFA",
+      "Tequila",
+      "Relatividade"
+    ]
+  },
+  {
+    "id": 455,
+    "words": [
+      "Jeans",
+      "Sauna",
+      "Stranger Things",
+      "David Bowie",
+      "Atenas"
+    ]
+  },
+  {
+    "id": 456,
+    "words": [
+      "Chuteiras",
+      "Piquenique",
+      "Hacker",
+      "Sapatos",
+      "Reddit"
+    ]
+  },
+  {
+    "id": 457,
+    "words": [
+      "Legendagem",
+      "Encore",
+      "Fjord",
+      "Hóquei em Patins",
+      "Limão"
+    ]
+  },
+  {
+    "id": 458,
+    "words": [
+      "Blockchain",
+      "Controlador Aéreo",
+      "Canon",
+      "Barbie",
+      "Jukebox"
+    ]
+  },
+  {
+    "id": 459,
+    "words": [
+      "Recife de Coral",
+      "Ronaldinho",
+      "Panqueca",
+      "Experiência",
+      "Canalizador"
+    ]
+  },
+  {
+    "id": 460,
+    "words": [
+      "Bússola de Mão",
+      "Coco",
+      "Soprano",
+      "Rio Zambeze",
+      "Apito"
+    ]
+  },
+  {
+    "id": 461,
+    "words": [
+      "Bolacha",
+      "Alumínio",
+      "Sótão",
+      "TikTok",
+      "Aladino"
+    ]
+  },
+  {
+    "id": 462,
+    "words": [
+      "Shakira",
+      "Palácio de Buckingham",
+      "Neymar",
+      "Avelã",
+      "Drone"
+    ]
+  },
+  {
+    "id": 463,
+    "words": [
+      "Chávena",
+      "Corda de Saltar",
+      "Efeitos Especiais",
+      "Rihanna",
+      "Espanha"
+    ]
+  },
+  {
+    "id": 464,
+    "words": [
+      "Liverpool",
+      "Vinho Branco",
+      "Escritor",
+      "Cesto de Palha",
+      "Oppenheimer"
+    ]
+  },
+  {
+    "id": 465,
+    "words": [
+      "Guitarra Elétrica",
+      "Maldivas",
+      "Conor McGregor",
+      "Champanhe",
+      "Garfo"
+    ]
+  },
+  {
+    "id": 466,
+    "words": [
+      "Coleta",
+      "Mr. Bean",
+      "Beyoncé",
+      "Índia",
+      "Esqui"
+    ]
+  },
+  {
+    "id": 467,
+    "words": [
+      "Pastel de Nata",
+      "Repórter",
+      "Algodão Doce",
+      "Vingadores",
+      "Tim Maia"
+    ]
+  },
+  {
+    "id": 468,
+    "words": [
+      "Zurique",
+      "Tâmara",
+      "Professor",
+      "Apanhada",
+      "Djavan"
+    ]
+  },
+  {
+    "id": 469,
+    "words": [
+      "Bússola",
+      "Pistácio",
+      "Roupão",
+      "League of Legends",
+      "Disco de Ouro"
+    ]
+  },
+  {
+    "id": 470,
+    "words": [
+      "Viena",
+      "Mexilhão",
+      "Táxi",
+      "Eco",
+      "Skrillex"
+    ]
+  },
+  {
+    "id": 471,
+    "words": [
+      "Argentina",
+      "Rum",
+      "Almofada",
+      "Need for Speed",
+      "Festival de Música"
+    ]
+  },
+  {
+    "id": 472,
+    "words": [
+      "Tailândia",
+      "Chocolate Quente",
+      "Maquilhador",
+      "Janela do Avião",
+      "Marimba"
+    ]
+  },
+  {
+    "id": 473,
+    "words": [
+      "Rio Nilo",
+      "Calções",
+      "Churrasqueira",
+      "Ukulele",
+      "Burj Khalifa"
+    ]
+  },
+  {
+    "id": 474,
+    "words": [
+      "Torneira",
+      "Zara",
+      "Refrão",
+      "Machu Picchu",
+      "Sommelier"
+    ]
+  },
+  {
+    "id": 475,
+    "words": [
+      "Pipa",
+      "Chopin",
+      "China",
+      "Aspirador",
+      "Desculpa"
+    ]
+  },
+  {
+    "id": 476,
+    "words": [
+      "Creta",
+      "Casaco",
+      "Destino",
+      "Las Vegas",
+      "Régua"
+    ]
+  },
+  {
+    "id": 477,
+    "words": [
+      "LEGO",
+      "Tunes",
+      "Alfaiate",
+      "Monopólio",
+      "Manila"
+    ]
+  },
+  {
+    "id": 478,
+    "words": [
+      "Cadeado",
+      "Engarrafamento",
+      "Baleares",
+      "Borracha",
+      "Mímica"
+    ]
+  },
+  {
+    "id": 479,
+    "words": [
+      "Egito",
+      "Notion",
+      "Fim de Semana",
+      "TripAdvisor",
+      "GTA"
+    ]
+  },
+  {
+    "id": 480,
+    "words": [
+      "Parque de Diversões",
+      "Caiaque",
+      "Pilates",
+      "Discord",
+      "Imaginação"
+    ]
+  },
+  {
+    "id": 481,
+    "words": [
+      "Barbatana",
+      "Nescafé",
+      "Microsoft",
+      "Fofoca",
+      "Promessa"
+    ]
+  },
+  {
+    "id": 482,
+    "words": [
+      "Bote Salva-Vidas",
+      "Curiosidade",
+      "Instagram",
+      "Festa Surpresa",
+      "JBL"
+    ]
+  },
+  {
+    "id": 483,
+    "words": [
+      "Nostalgia",
+      "Derrota",
+      "Check-in",
+      "Ferrari Marca",
+      "Photoshop"
+    ]
+  },
+  {
+    "id": 484,
+    "words": [
+      "Bolo com Velas",
+      "Óculos de Mergulho",
+      "Horizonte",
+      "Lanterna Chinesa",
+      "Charada"
+    ]
+  },
+  {
+    "id": 485,
+    "words": [
+      "Espumante",
+      "Piquenique no Parque",
+      "Barbie Boneca",
+      "Airbnb",
+      "Dominó"
+    ]
+  },
+  {
+    "id": 486,
+    "words": [
+      "iPhone",
+      "Vitória",
+      "Teleférico",
+      "Sony",
+      "Resident Evil"
+    ]
+  },
+  {
+    "id": 487,
+    "words": [
+      "Risco",
+      "Humor",
+      "LinkedIn",
+      "Booking",
+      "Rede de Descanso"
+    ]
+  },
+  {
+    "id": 488,
+    "words": [
+      "Palhaço",
+      "Call of Duty",
+      "Samsung",
+      "Uno",
+      "Insónia"
+    ]
+  },
+  {
+    "id": 489,
+    "words": [
+      "Diário de Viagem",
+      "Bonde",
+      "Dropbox",
+      "Concha",
+      "Mistério"
+    ]
+  },
+  {
+    "id": 490,
+    "words": [
+      "Tesla",
+      "Funicular",
+      "Pião",
+      "Dados",
+      "Malabarista"
+    ]
+  },
+  {
+    "id": 491,
+    "words": [
+      "Labirinto",
+      "Adivinha",
+      "Cais",
+      "Desvio",
+      "Desafio"
+    ]
+  },
+  {
+    "id": 492,
+    "words": [
+      "Desejo",
+      "Android",
+      "Toyota",
+      "Among Us",
+      "Meia-Noite"
+    ]
+  },
+  {
+    "id": 493,
+    "words": [
+      "Portal",
+      "Postcard",
+      "Pijama Party",
+      "PlayStation",
+      "Wikipedia"
+    ]
+  },
+  {
+    "id": 494,
+    "words": [
+      "H&M",
+      "Segredo",
+      "MacBook",
+      "Red Bull",
+      "Souvenir"
+    ]
+  },
+  {
+    "id": 495,
+    "words": [
+      "Clube do Livro",
+      "Volkswagen",
+      "L'Oréal",
+      "Fortnite",
+      "McDonald's"
+    ]
+  },
+  {
+    "id": 496,
+    "words": [
+      "Adidas",
+      "Álbum de Fotos",
+      "Subway",
+      "Cartão de Embarque",
+      "Confete"
+    ]
+  },
+  {
+    "id": 497,
+    "words": [
+      "Roda-Gigante",
+      "Pau de Selfie",
+      "Sala VIP",
+      "Protetor Solar",
+      "Kindle"
+    ]
+  },
+  {
+    "id": 498,
+    "words": [
+      "Repelente",
+      "Skyrim",
+      "Raspadinha",
+      "Guia de Bolso",
+      "Nutella"
+    ]
+  },
+  {
+    "id": 499,
+    "words": [
+      "Louis Vuitton",
+      "Amizade",
+      "Madrugada",
+      "Beats",
+      "God of War"
+    ]
+  },
+  {
+    "id": 500,
+    "words": [
+      "Facebook",
+      "Yamaha",
+      "Tirolina",
+      "Empate",
+      "Slack"
+    ]
+  }
+]

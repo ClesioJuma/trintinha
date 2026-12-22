@@ -4,10 +4,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const {
+  DEFAULT_DECK_ID,
   DEFAULT_FINISHED_TTL_MS,
   DEFAULT_IDLE_TTL_MS,
   DEFAULT_TURN_DURATION_MS,
   buildDeckCatalog,
+  cardsResponse,
   createRoomState,
   snapshotRoom,
   isRoomExpired,
@@ -18,8 +20,9 @@ const {
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW_INTL = JSON.parse(fs.readFileSync(path.join(ROOT, "30-seconds-cards.json"), "utf8"));
+const RAW_INTL_PT = JSON.parse(fs.readFileSync(path.join(ROOT, "deck-intl-pt.json"), "utf8"));
 const RAW_MZ = JSON.parse(fs.readFileSync(path.join(ROOT, "deck-mz.json"), "utf8"));
-const CATALOG = buildDeckCatalog(RAW_INTL, RAW_MZ);
+const CATALOG = buildDeckCatalog(RAW_INTL, RAW_MZ, RAW_INTL_PT);
 
 function makeCtx(now = 1_000_000, rng = () => 0) {
   let seq = 0;
@@ -257,4 +260,43 @@ test("applyRoomAction returns expected 400, 403, 404, 409 errors", () => {
     () => applyRoomAction(room, "score", { handicap: 9 }, { hostId: room.hostId }, ctx),
     (err) => err.status === 400
   );
+});
+
+test("intl-pt e mix funcionam com equilíbrio 50/50, cardLang e sem repetição", () => {
+  assert.equal(DEFAULT_DECK_ID, "intl-pt");
+  assert.equal(cardsResponse(CATALOG, "intl-pt").total, 500);
+  assert.equal(cardsResponse(CATALOG, "intl").total, 500);
+  assert.equal(cardsResponse(CATALOG, "mix").total, 1000);
+
+  const ctx = makeCtx(20_000);
+  const room = createRoomState({
+    code: "TR-5555",
+    hostName: "Clesio",
+    hostPlays: true,
+    deckId: "mix",
+    deckCatalog: CATALOG,
+    now: ctx.now,
+    rng: ctx.rng,
+    uuid: () => "hp-mix",
+  });
+  const ana = applyRoomAction(room, "join", { name: "Ana" }, {}, ctx).envelope.playerId;
+  applyRoomAction(room, "settings", { practiceMode: true }, { hostId: room.hostId }, ctx);
+  applyRoomAction(room, "team", { playerId: room.hostPlayerId, teamId: "leoes" }, { hostId: room.hostId }, ctx);
+  applyRoomAction(room, "team", { playerId: ana, teamId: "panteras" }, { playerId: ana }, ctx);
+  applyRoomAction(room, "start", {}, { hostId: room.hostId }, ctx);
+
+  const seenIds = new Set();
+  let ptCount = 0;
+  let enCount = 0;
+  for (let i = 0; i < 8; i += 1) {
+    const snap = snapshotRoom(room, { hostId: room.hostId }, new Set(), { now: ctx.now });
+    assert.ok(snap.cardLang === "pt" || snap.cardLang === "en");
+    assert.equal(seenIds.has(room.currentTurn.cardId), false);
+    seenIds.add(room.currentTurn.cardId);
+    if (snap.cardLang === "pt") ptCount += 1;
+    else enCount += 1;
+    applyRoomAction(room, "turn/skip", {}, { hostId: room.hostId }, ctx);
+  }
+  assert.equal(ptCount, 4);
+  assert.equal(enCount, 4);
 });

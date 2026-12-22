@@ -1,9 +1,11 @@
 import { DurableObject } from "cloudflare:workers";
 import roomCore from "./room-core.js";
 import rawIntlCards from "./30-seconds-cards.json";
+import rawIntlPtCards from "./deck-intl-pt.json";
 import rawMzDeck from "./deck-mz.json";
 
 const {
+  DEFAULT_DECK_ID,
   DEFAULT_FINISHED_TTL_MS,
   DEFAULT_IDLE_TTL_MS,
   DEFAULT_TURN_DURATION_MS,
@@ -21,7 +23,7 @@ const {
   applyRoomAction,
 } = roomCore;
 
-const DECK_CATALOG = buildDeckCatalog(rawIntlCards, rawMzDeck);
+const DECK_CATALOG = buildDeckCatalog(rawIntlCards, rawMzDeck, rawIntlPtCards);
 const MAX_CODE_RETRIES = 10;
 
 function jsonResponse(status, value) {
@@ -420,7 +422,7 @@ export default {
       }
 
       if (request.method === "GET" && url.pathname === "/api/cards") {
-        const deckId = validDeckId(url.searchParams.get("deck"), "mz");
+        const deckId = validDeckId(url.searchParams.get("deck"), DEFAULT_DECK_ID);
         return jsonResponse(200, cardsResponse(DECK_CATALOG, deckId));
       }
 
@@ -428,7 +430,7 @@ export default {
         const body = await readJsonBody(request);
         const hostName = validName(body.hostName);
         const hostPlays = body.hostPlays !== false;
-        const deckId = validDeckId(body.deckId, "mz");
+        const deckId = validDeckId(body.deckId, DEFAULT_DECK_ID);
 
         for (let attempt = 0; attempt < MAX_CODE_RETRIES; attempt += 1) {
           const code = generateRoomCode();
