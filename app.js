@@ -208,19 +208,41 @@ async function api(url, options = {}) {
   return data;
 }
 
+function isLoopbackHost(hostname = location.hostname) {
+  const h = String(hostname || "").toLowerCase();
+  return h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]";
+}
+
+function isLocalHostname(hostname = location.hostname) {
+  const h = String(hostname || "").toLowerCase();
+  return (
+    isLoopbackHost(h) ||
+    h.endsWith(".local") ||
+    /^10\./.test(h) ||
+    /^192\.168\./.test(h) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(h)
+  );
+}
+
+function isLanMode() {
+  if (serverInfo?.transport === "ws") return false;
+  return isLocalHostname();
+}
+
 async function loadServerInfo() {
   if (serverInfo) return serverInfo;
   try {
     serverInfo = await api("/api/server-info");
   } catch {
-    serverInfo = { port: location.port || "4173", urls: [] };
+    serverInfo = isLocalHostname()
+      ? { port: location.port || "4173", urls: [], transport: "sse" }
+      : { port: null, urls: [], transport: "ws" };
   }
   return serverInfo;
 }
 
 function lanBaseUrl() {
-  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-  if (!isLocal) return location.origin;
+  if (!isLoopbackHost()) return location.origin;
   if (serverInfo?.urls?.length) return serverInfo.urls[0];
   return location.origin;
 }
@@ -302,7 +324,7 @@ function homePage() {
     ${resumeBanner}
     <section class="hero hero-home">
       <div class="hero-copy">
-        <p class="eyebrow">Maputo · Rede local</p>
+        <p class="eyebrow">${isLanMode() ? "Maputo · Rede local" : "Maputo · Jogo de equipas"}</p>
         <h1 class="page-title">30 segundos.<br>Cinco pistas.</h1>
         <p class="lede">Descreve sem dizer a palavra. A tua equipa tenta adivinhar; cada acerto move o peão até à meta.</p>
         <div class="hero-actions"><a class="button button-primary" href="#/create">Criar sala</a><a class="button button-secondary" href="#/join">Entrar com código</a></div>
@@ -343,7 +365,7 @@ function createPage() {
         </select>
       </div>
       <button class="button button-primary button-wide" type="submit">Criar sala ${icon("arrow", 17)}</button>
-      <p class="helper">Até 12 jogadores. Para jogar em telemóveis, liga todos os dispositivos à mesma rede Wi-Fi.</p>
+      <p class="helper">${isLanMode() ? "Até 12 jogadores. Para jogar em telemóveis, liga todos os dispositivos à mesma rede Wi-Fi." : "Até 12 jogadores. Cada pessoa entra no seu telemóvel pelo código ou QR, em qualquer rede."}</p>
     </form>
   </section>`);
 }
@@ -412,7 +434,7 @@ async function decksPage() {
       </div>
     </div>
     <div class="deck-grid">${cardMarkup(blueCard, "blue")}${cardMarkup(yellowCard, "yellow")}
-      <aside class="deck-feature"><div class="deck-art-frame"><img src="/assets/mozambique-deck.jpg" alt="Varanda moçambicana ao pôr do sol com cartas do TRINTINHA"></div><h3>${deckIdView === "mz" ? "Sabor de Moçambique" : "Baralho clássico"}</h3><p>${deckIdView === "mz" ? "30 cartas azuis e 30 amarelas com música, bairros, gastronomia e expressões locais. Reembaralha automaticamente cada cor." : "As 500 cartas originais fornecidas (em inglês), sorteadas para qualquer equipa."}</p><div class="panel privacy-note">${icon("book", 18)}<strong>A carta aparece só para quem descreve em jogo.</strong></div></aside>
+      <aside class="deck-feature"><div class="deck-art-frame"><img src="/assets/mozambique-deck.jpg" alt="Varanda moçambicana ao pôr do sol com cartas do TRINTINHA"></div><h3>${deckIdView === "mz" ? "Sabor de Moçambique" : "Baralho clássico"}</h3><p>${deckIdView === "mz" ? "30 cartas azuis e 30 amarelas com música, bairros, gastronomia e expressões locais. Reembaralha automaticamente cada cor." : "500 cartas em inglês do baralho clássico, sorteadas para qualquer equipa."}</p><div class="panel privacy-note">${icon("book", 18)}<strong>A carta aparece só para quem descreve em jogo.</strong></div></aside>
     </div>
     <div class="content-footer"><span class="muted">${info.total} cartas (${deckLabel})</span><button class="button button-secondary button-small" data-action="next-deck">Ver outras cartas ${icon("arrow", 16)}</button></div>
   </section>${dock("decks")}`);
@@ -540,7 +562,7 @@ function hostLobby(room) {
               <strong class="room-code">${esc(room.code)}</strong>
               <button class="button button-icon button-secondary button-small" data-action="copy-room" aria-label="Copiar código">${icon("copy", 18)}</button>
             </div>
-            <p class="helper invite-wifi">${hasLan ? `Wi-Fi: <code class="mono">${esc(joinLink)}</code>` : "Sem IP Wi-Fi detetado. Liga ao Wi-Fi ou usa localhost:4173."}</p>
+            <p class="helper invite-wifi">${isLanMode() ? (hasLan ? `Wi-Fi: <code class="mono">${esc(joinLink)}</code>` : `Sem IP Wi-Fi detetado. Liga ao Wi-Fi ou usa <code class="mono">${esc(location.host)}</code>.`) : `Link: <code class="mono">${esc(joinLink)}</code>`}</p>
           </div>
           <div class="invite-qr-block">
             ${qrBlock(joinLink, "QR para entrar na sala")}
@@ -702,7 +724,7 @@ function hostResult(room) {
 
   return `<div class="shell">${hostTopbar(room)}<section class="panel result-panel">
     <p class="eyebrow">Fim da ronda · ${esc(team.name)}</p><h1>Boa ronda, ${esc(room.activePlayerName)}.</h1>
-    <p class="lede" style="font-size:14px">Lança o dado de handicap (0–2) no servidor e confirma o avanço na trilha.</p>
+    <p class="lede" style="font-size:14px">Lança o dado de handicap (0–2) e confirma o avanço na trilha.</p>
     <div class="result-detail"><span>Palavras acertadas</span><strong>${summary.correct} / ${summary.total}</strong></div>
     <div class="result-detail"><span>Não acertadas</span><strong>${summary.missed}</strong></div>
     <p class="label-mono" style="margin-top:24px">Dado de handicap</p>
@@ -1326,7 +1348,7 @@ window.addEventListener("hashchange", () => {
 window.addEventListener("online", () => showToast("Ligação restabelecida."));
 window.addEventListener("offline", () => {
   sseStatus = "idle";
-  showToast("Sem ligação à rede local.");
+  showToast(isLanMode() ? "Sem ligação à rede local." : "Sem ligação à internet.");
 });
 setInterval(updateClock, 150);
 render();
